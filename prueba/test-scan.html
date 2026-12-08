@@ -1,8 +1,0 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>test lector</title></head><body style="font:16px sans-serif;background:#fff">
-<img id="i" src="ean.png"><div id="o">probando…</div>
-<script>
-var F=['ean_13','ean_8','upc_a','upc_e'],o=document.getElementById('o');
-var u=['https://cdn.jsdelivr.net/npm/barcode-detector@3.2.4/dist/es/ponyfill.js/+esm','https://cdn.jsdelivr.net/npm/barcode-detector@3/ponyfill/+esm'];
-function t(i){if(i>=u.length){o.textContent='FALLO import';return}(new Function('u','return import(u)'))(u[i]).then(function(m){o.textContent='import OK '+i+' · leyendo…';var d=new m.BarcodeDetector({formats:F});var im=document.getElementById('i');return (im.complete?Promise.resolve():new Promise(function(r){im.onload=r})).then(function(){return d.detect(im)}).then(function(r){o.textContent='RESULTADO '+i+': '+JSON.stringify(r.map(function(x){return x.rawValue+' '+x.format}))})}).catch(function(e){o.textContent='error '+i+' '+e;setTimeout(function(){t(i+1)},500)})}
-t(0);
-</script></body></html>
