@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612081835';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612081851';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -2704,5 +2704,19 @@ function urlMia(){return location.origin+location.pathname+'?u='+encodeURICompon
  document.getElementById('pwabt').onclick=function(){var v=document.getElementById('pwain').value.trim(),u='',t='';try{var x=new URL(v);u=x.searchParams.get('u')||x.searchParams.get('cliente')||'';t=x.searchParams.get('t')||''}catch(e){}
   if(!u||!t){document.getElementById('pwaerr').innerText='Ese enlace no es válido. Cópialo entero del mensaje de tu entrenador.';return}
   try{localStorage.setItem('kt_pwa',JSON.stringify({u:u,t:t}))}catch(e){}location.replace(location.pathname+'?u='+encodeURIComponent(u)+'&t='+encodeURIComponent(t))}})();
+</script>
+<script>
+// guía de instalación de la app instalable (sin Firefox ni Google)
+var PWA_BIP=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();PWA_BIP=e;try{['insch','inscy'].forEach(function(i){var x=$(i);if(x)x.outerHTML=instalarCard(i==='insch')})}catch(x){}});
+window.addEventListener('appinstalled',function(){try{yaInstalada()}catch(e){}});
+function pwaInstalar(){if(!PWA_BIP)return;PWA_BIP.prompt();PWA_BIP.userChoice.then(function(r){if(r&&r.outcome==='accepted'){try{yaInstalada()}catch(e){}}PWA_BIP=null})}
+function instalarCard(inicio){if(instalada())return '';var x=lsG(inicio?'kt_inst_x':'kt_inst_xy');if(x&&Date.now()-x<17.5*864e5)return '';var d=dispositivo(),m=window.INSM||(d.ios?'I':'A'),id='insc'+(inicio?'h':'y');
+ var A=PWA_BIP?'<button class="btn o" onclick="pwaInstalar()">INSTALAR LA APP</button><div class="small" style="margin-top:8px">Se añadirá a tu pantalla de inicio con el icono JG.</div>':'<ol><li>Abre este enlace en <b>Chrome</b>. Si estás dentro de WhatsApp, Gmail o Instagram, toca los tres puntos <b>⋮</b> → <b>Abrir en Chrome</b>.</li><li>En Chrome toca los tres puntos <b>⋮</b> de arriba a la derecha.</li><li>Toca <b>Instalar aplicación</b> (en algunos móviles: <b>Añadir a pantalla de inicio</b>) → <b>Instalar</b>.</li></ol>';
+ var I='<ol><li>Abre este enlace en <b>Safari</b> (no dentro de WhatsApp o Gmail: toca <b>Abrir en Safari</b>).</li><li>Toca el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba; en iOS nuevos, primero los <b>···</b>).</li><li>Baja y toca <b>Añadir a pantalla de inicio</b> → <b>Añadir</b>.</li><li>Si al abrirla te pide tu enlace, pulsa <b>COPIAR MI ENLACE</b> aquí antes y pégalo allí.</li></ol><button class="btn g" onclick="copiarEnlace()">COPIAR MI ENLACE</button>';
+ return '<div class="card ins" id="'+id+'"><div style="display:flex;align-items:center;gap:10px"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#00e5ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10 18.5h4"/></svg><div style="flex:1"><b>'+(N1()?esc(N1().toUpperCase())+', PON LA APP EN TU MÓVIL':'PON LA APP EN TU MÓVIL')+'</b><div class="small">Se abre con un toque y funciona aunque no tengas cobertura.</div></div><button onclick="quitarInst('+(inicio?'true':'false')+')" aria-label="Quitar" style="background:#1f1f1f;border:0;color:#ddd;width:32px;height:32px;border-radius:50%;font-size:18px">×</button></div>'+
+  (d.inapp?'<div class="sug" style="margin-top:10px">Ahora estás dentro de otra app. Primero ábrela en '+(d.ios?'Safari':'Chrome')+'.</div>':'')+
+  '<div class="seg" style="margin-top:10px"><button class="'+(m!=='I'?'on':'')+'" onclick="window.INSM=\'A\';$(\''+id+'\').outerHTML=instalarCard('+inicio+')">ANDROID</button><button class="'+(m==='I'?'on':'')+'" onclick="window.INSM=\'I\';$(\''+id+'\').outerHTML=instalarCard('+inicio+')">IPHONE</button></div>'+(m==='I'?I:A)+
+  '<button class="btn g" style="margin-top:6px" onclick="yaInstalada()">YA LA TENGO EN MI MÓVIL</button></div>'}
+function copiarEnlace(){var u=urlMia();var ok=function(){aviso2('Enlace copiado.');vib(20)};try{navigator.clipboard.writeText(u).then(ok,function(){prompt('Copia tu enlace:',u)})}catch(e){prompt('Copia tu enlace:',u)}}
 </script>
 </body></html>
