@@ -1,14 +1,14 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612091107';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612091139';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
  return {u:g.u||'',t:g.t||'',p:q.p||''}})();
 function pwaGuardaT(t){PWA_Q.t=t;try{localStorage.setItem('kt_pwa',JSON.stringify({u:PWA_Q.u,t:t}))}catch(e){}}
 function pwaLlamar(fn,a){var ctl=typeof AbortController!=='undefined'?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},/^(appIA|appVideo|appFoto|subirFoto|appAvatares)$/.test(fn)?150000:60000);
- return fetch(PWA_EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,a:a}),redirect:'follow',signal:ctl?ctl.signal:undefined})
+ var bd=JSON.stringify({fn:fn,a:a});return fetch(PWA_EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:bd,redirect:'follow',keepalive:bd.length<60000,signal:ctl?ctl.signal:undefined})
   .then(function(res){clearTimeout(tm);if(!res.ok)throw new Error('NetworkError '+res.status);return res.text()},function(){clearTimeout(tm);throw new Error('NetworkError: sin conexión')})
   .then(function(tx){var j;try{j=JSON.parse(tx)}catch(e){throw new Error('El servidor no ha respondido bien. Inténtalo en un momento.')}if(!j||!j.ok)throw new Error((j&&j.e)||'Error');return j.r})}
 window.google={script:{get run(){var ok=function(){},ko=function(e){try{console.warn(e)}catch(x){}};var P=new Proxy({},{get:function(_,fn){
@@ -1167,6 +1167,10 @@ h2::before{background:linear-gradient(#ffd38a,#ff8a1f)!important;box-shadow:0 0 
 .npg3{display:flex;gap:8px;margin-top:8px;align-items:center}.nppal{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}.nppal button{height:30px;border-radius:9px;border:2px solid #1b2023}.nppal button.on{border-color:#fff;box-shadow:0 0 10px rgba(255,255,255,.4)}
 .npop{display:flex;gap:14px;margin-top:8px;font-size:13px;color:#cfd8dc}.npop input{accent-color:#00e5ff}.npviv{display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:14px;background:linear-gradient(90deg,rgba(255,0,80,.12),rgba(0,229,255,.12),rgba(255,214,0,.12));border:1px solid #2a3036}.npviv input{width:20px;height:20px;accent-color:#ff4081}.npviv b{display:block;font-size:12.5px;letter-spacing:.08em}.npviv small{font-size:11px;color:#9fb4b8}.npr{width:100%;accent-color:#00e5ff}
 #nom.ngl b i,#nom.ngl span i{text-shadow:0 0 calc(var(--ng)*22px) currentColor,0 1px 0 rgba(0,0,0,.5)!important}
+body.simple .nav button[data-p="hoy"],body.simple .nav button[data-p="pro"],body.simple .nav button[data-p="com"],body.simple #fab,body.simple .bibc,body.simple .avhab,body.simple .tipk{display:none!important}
+body.simple #pg-yo>*:not(.simp){display:none!important}
+.simp>.btn{width:calc(100% - 24px);margin:10px 12px 0}.simpc{display:flex;gap:14px;align-items:center}.simpc b{display:block;font-size:17px}.simpc small{display:block;color:#9fb4b8;font-size:12.5px;line-height:1.4;margin-top:3px}
+.simpa{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;font:900 22px Montserrat,sans-serif;color:#041014;background:conic-gradient(from 200deg,#00e5ff,#7ff3ff,#b880ff,#00e5ff)}
 </style></head><body>
 <div id="cargando"><div style="padding:22px 16px 6px;display:flex;justify-content:space-between;align-items:center"><div><div class="sk" style="width:190px;height:26px"></div><div class="sk" style="width:120px;height:18px;margin-top:10px"></div></div><div class="sk" style="width:64px;height:64px;border-radius:50%"></div></div><div class="skc"><div class="sk" style="height:18px;width:60%"></div><div class="sk" style="height:12px;width:85%;margin-top:12px"></div></div><div class="skc"><div class="sk" style="height:110px"></div></div><div class="skc" style="display:flex;gap:12px;align-items:center"><div class="sk" style="width:52px;height:52px;flex:none"></div><div style="flex:1"><div class="sk" style="height:16px;width:70%"></div><div class="sk" style="height:6px;margin-top:12px"></div></div></div><div class="skc" style="display:flex;gap:12px;align-items:center"><div class="sk" style="width:52px;height:52px;flex:none"></div><div style="flex:1"><div class="sk" style="height:16px;width:55%"></div><div class="sk" style="height:6px;margin-top:12px"></div></div></div></div>
 <div id="app" style="display:none">
@@ -1186,27 +1190,32 @@ document.addEventListener('pointerdown',function(e){var b=e.target&&e.target.clo
 function vib(p){try{if(navigator.vibrate&&!lsG('kt_novib'))navigator.vibrate(p)}catch(e){}}
 try{var _nvb=navigator.vibrate?navigator.vibrate.bind(navigator):null;if(_nvb)navigator.vibrate=function(p){try{if(localStorage.getItem('kt_novib')&&localStorage.getItem('kt_novib')!=='0')return false}catch(e){}return _nvb(p)}}catch(e){}
 function $(i){return document.getElementById(i)}function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
-var GUARDA={appGuardarSerie:1,appGuardarSeries:1,appGuardarClaves:1,appTerminarSesion:1,appGuardarNota:1,appHabitos:1,appMedidas:1,appCheckin:1,appVistas:1,appEnviarMensaje:1,appDolor:1,appDiario:1,appMarcarSesion:1,appMarcarSemana:1,appProgramasCardio:1,appCardioHecho:1,appFav:1,appComidaAdd:1,appComidaBorrar:1,appSolicitud:1,appMovHecha:1,appRespira:1};
+var GUARDA={appSyncSeries:1,appGuardarSerie:1,appGuardarSeries:1,appGuardarClaves:1,appTerminarSesion:1,appGuardarNota:1,appHabitos:1,appMedidas:1,appCheckin:1,appVistas:1,appEnviarMensaje:1,appDolor:1,appDiario:1,appMarcarSesion:1,appMarcarSemana:1,appProgramasCardio:1,appCardioHecho:1,appFav:1,appComidaAdd:1,appComidaBorrar:1,appSolicitud:1,appMovHecha:1,appRespira:1};
 function cola(){try{return JSON.parse(localStorage.getItem('kt_cola_'+ID)||'[]')}catch(e){return []}}function guardaCola(q){try{localStorage.setItem('kt_cola_'+ID,JSON.stringify(q))}catch(e){}pintaOff()}
 function esRed(e){return !navigator.onLine||/network|red|conex|fetch|timeout|tiempo|offline|NetworkError/i.test(String(e&&e.message||e))}
 // v44: modo sin cobertura. Todo lo que apuntes se guarda en el móvil (aunque cierres la app) y se envía solo en cuanto vuelve la señal.
 var OFFN=0,OFFAV=0;
-function pintaOff(){var n=cola().length,o=$('off'),sin=!navigator.onLine;if(!o)return;
- if(n>OFFN)OFFAV=1;OFFN=n;
- o.className='off'+(n||sin?' on':'')+(sin?' sin':'');
+function pintaOff(){var q=cola(),n=q.length,o=$('off'),sin=!navigator.onLine;if(!o)return;
+ var viejo=n?Date.now()-Math.min.apply(null,q.map(function(x){return x.t||Date.now()})):0,ver=sin||(n&&viejo>8000);if(n&&!ver){clearTimeout(window._pof);window._pof=setTimeout(pintaOff,8200-viejo)}
+ if(ver&&n)OFFAV=1;OFFN=n;
+ o.className='off'+(ver?' on':'')+(sin?' sin':'');
  o.innerHTML=sin?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/><path d="M3 3l18 18" stroke="#ff8a8a"/></svg><div><b>SIN COBERTURA</b><span>'+(n?n+(n>1?' cambios guardados':' cambio guardado')+' en tu móvil. ':'')+'Sigue entrenando: lo guardo aquí y lo envío solo cuando vuelva la señal, aunque cierres la app.</span></div>':
-  (n?'<i class="offspin"></i><div><b>ENVIANDO '+n+(n>1?' CAMBIOS':' CAMBIO')+'…</b><span>No cierres la app hasta ver «Todo guardado».</span></div>':'');
+  (ver?'<i class="offspin"></i><div><b>GUARDADO EN TU MÓVIL</b><span>Subiendo '+n+(n>1?' cambios':' cambio')+'… Puedes seguir entrenando o salir de la app: se termina de enviar solo.</span></div>':'');
  if(!n&&!sin&&OFFAV){OFFAV=0;offListo()}}
 function offListo(){var t=$('offok');if(!t){t=document.createElement('div');t.id='offok';t.className='offok';document.body.appendChild(t)}
- t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#04210f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>TODO GUARDADO</b><span>Ya puedes cerrar la app tranquilo/a.</span></div>';
+ t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#04210f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>TODO SUBIDO</b><span>Tu entrenador ya lo tiene.</span></div>';
  t.classList.remove('on');void t.offsetWidth;t.classList.add('on');try{vib([30,50,30])}catch(e){}clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},4500)}
-window.addEventListener('beforeunload',function(e){if(cola().length){e.preventDefault();e.returnValue='Tienes cambios sin enviar. Se guardan en el móvil y se enviarán la próxima vez que abras la app con señal.';return e.returnValue}});
-var ENV=false;function vaciar(){var q=cola();if(ENV||!q.length||!navigator.onLine){pintaOff();return}ENV=true;var x=q[0];
+window.addEventListener('pagehide',function(){colaBeacon()});
+var ENV=false,INSV=0;function vaciar(){var q=cola();if(ENV||!q.length||!navigator.onLine){pintaOff();return}ENV=true;var x=q[0];
+ if(x.f==='appGuardarSerie'){var nS=0;while(nS<q.length&&nS<200&&q[nS].f==='appGuardarSerie')nS++;var lote=q.slice(0,nS),ins=nS===q.length&&Date.now()-INSV>45000;if(ins)INSV=Date.now();
+  google.script.run.withSuccessHandler(function(r){var q2=cola();q2.splice(0,nS);guardaCola(q2);ENV=false;try{if(r&&r.ins&&r.ins.length)celebrar(r.ins)}catch(e){}vaciar()}).withFailureHandler(function(e){ENV=false;if(!esRed(e)){var q2=cola();q2.splice(0,nS);guardaCola(q2);try{aviso2('No se han podido guardar unas series: '+(e&&e.message||''))}catch(z){}}pintaOff()}).appSyncSeries(ID,T,lote.map(function(z){return z.a}),ins);return}
  google.script.run.withSuccessHandler(function(){var q2=cola();q2.shift();guardaCola(q2);ENV=false;vaciar()}).withFailureHandler(function(e){ENV=false;if(!esRed(e)){var q2=cola();q2.shift();guardaCola(q2)}pintaOff()})[x.f].apply(null,[ID,T].concat(x.a))}
 window.addEventListener('online',function(){pintaOff();vaciar()});window.addEventListener('offline',function(){pintaOff();try{vib([80,60,80])}catch(e){}});setInterval(vaciar,20000);
 // al abrir la app: si quedó algo guardado sin enviar de otro día, se envía ahora
 setTimeout(function(){if(cola().length){OFFAV=1;pintaOff();vaciar()}},1500);
-function run(fn){var a=[].slice.call(arguments,1);return new Promise(function(ok,ko){
+function run(fn){var a=[].slice.call(arguments,1);if(GUARDA[fn])guardaD();return new Promise(function(ok,ko){
+ if(fn==='datosApp'){var t0=Date.now(),ok0=ok;ok=function(r){try{if(r&&typeof r==='object')r._t0=t0}catch(e){}ok0(r)}}
+ if(fn==='appGuardarSerie'){LMOD[a[0]+'|'+a[1]]={t:Date.now(),v:[a[2],a[3],a[4]]};var q0=cola();q0.push({f:fn,a:a,t:Date.now()});guardaCola(q0);clearTimeout(window._vq);window._vq=setTimeout(vaciar,700);ok([]);return}
  var encolar=function(){var q=cola();q.push({f:fn,a:a,t:Date.now()});guardaCola(q);ok(fn==='appCheckin'?{punt:0,bajo:false,insignias:[]}:[])};
  if(GUARDA[fn]&&(!navigator.onLine||cola().length)){encolar();vaciar();return}
  var r=google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){if(esCuentas(e)){cuentasAviso();ko(e);return}if(GUARDA[fn]&&esRed(e)){encolar();return}aviso('No se ha podido completar: '+e.message);ko(e)});r[fn].apply(r,[ID,T].concat(a))})}
@@ -1230,7 +1239,7 @@ function pintarBase(d){try{colaAplica(d)}catch(e){}D=d;try{if(!avIl()&&!window._
  $('meta').innerText=[d.semana?'SEMANA '+d.semana:'',d.fase].filter(Boolean).join('  ·  ');hoy();avatar();badge();notiBadge()}
 // v32: se pinta al instante lo guardado en el móvil y luego se actualiza con lo nuevo
 function cargar(){var c=lsG('kt_D_'+ID);if(c&&c.nombre){try{pintarBase(c);cargarImgs()}catch(e){c=null}}
- run('datosApp').then(function(d){if(!d||!d.nombre){if(!c)cuentasAviso();return}lsS('kt_D_'+ID,d);lsS('kt_Dt_'+ID,Date.now());if(!c||SES===null){pintarBase(d);if(!c)cargarImgs();if($('pg-yo').className.indexOf('on')>-1&&!c)yo()}else PEND=1;pintaOff();vaciar();if(PAG==='marcar')setTimeout(function(){domingoCheck(true)},1200);if(PAG==='agenda'){PAG='';ir('msg');setTimeout(agenda,200);return}
+ run('datosApp').then(function(d){if(!d||!d.nombre){if(!c)cuentasAviso();return}lsS('kt_D_'+ID,d);lsS('kt_Dt_'+ID,Date.now());if(!c||SES===null){pintarBase(d);if(!c)cargarImgs();if($('pg-yo').className.indexOf('on')>-1&&!c)yo()}else frescoSes(d);pintaOff();vaciar();if(PAG==='marcar')setTimeout(function(){domingoCheck(true)},1200);if(PAG==='agenda'){PAG='';ir('msg');setTimeout(agenda,200);return}
  var g='';try{g=localStorage.getItem('kt_guia')}catch(e){}if(!g){guia(0);return}if(g!=='39'){try{localStorage.setItem('kt_guia','39')}catch(e){}guia(GUIA.length-1);return}
  var vh='';try{vh=localStorage.getItem('kt_ck')}catch(e){}setTimeout(function(){if($('md').className.indexOf('on')<0)domingoCheck()},4000);if(!d.checkin&&vh!==new Date().toDateString())checkin();else celebrar(d.juego.insignias.filter(function(x){return x.nueva}))})}
 // ================= HOY
@@ -2192,9 +2201,9 @@ function terminar(){var s=D.sesiones[SES];if(!s)return;var e=estadoMarca(itemsDe
  marcarPregunta({titulo:'TERMINAR LA SESIÓN '+s.n,items:itemsDe(s),que:'esta sesión',sinNada:1,fin:function(m){var L=aplicarMarca(itemsDe(s),m);if(L.length){aviso2(mkAviso(L.length,m));run('appGuardarSeries',L,[]).then(function(nv){celebrar(nv||[]);terminarYa()}).catch(function(){terminarYa()})}else terminarYa()}})}
 function terminarYa(){var s=D.sesiones[SES];try{localStorage.removeItem('kt_t0_F'+SES)}catch(e){}despierto(false);var dt=($('diar')||{}).value||'';try{localStorage.removeItem('kt_ts_F'+SES)}catch(e){}run('appDiario',s.n,s.titulo||'',dt,SN,(($('rpe')||{}).value||''));run('appTerminarSesion',s.n,(($('rpe')||{}).value||''),SN,RS.min?(RS.min+'|'+Math.round(RS.vol||0)+'|'+(RS.se||0)+'|'+String(s.titulo||'').slice(0,30).replace(/\|/g,' ')+'|'+gapMedido()):'').then(function(nv){s.hecha=true;hoy();SES=null;ir('hoy');confeti();aviso('<b style="font-size:20px">Sesión completada</b><br><span style="color:#ffb020">+100 XP</span>');setTimeout(function(){celebrar(nv)},1500)})}
 // ---- cardio del PLAN CARDIO
-function volverSes(){despierto(false);try{mlPara()}catch(e){}SES=null;ITEM=0;ABIERTO={};ent();scrollTo(0,0);if(PEND){PEND=null;refrescar(true)}}
+function volverSes(){despierto(false);try{mlPara()}catch(e){}SES=null;ITEM=0;ABIERTO={};ent();scrollTo(0,0);if(FRESCO){FRESCO=null;refrescar(true)}}
 function refrescar(sil){var pg=(document.querySelector('.nav button.on')||{dataset:{}}).dataset.p;$('ptr').className='';$('ptr').classList.add('gira');$('ptr').style.transform='translateY(14px)';
- run('datosApp').then(function(d){lsS('kt_D_'+ID,d);if(SES===null){pintarBase(d);PROF=false;if(pg==='pro')pro();if(pg==='yo')yo();if(pg==='msg')msgs();if(pg==='ent')ent()}cargarImgs();$('ptr').style.transform='';$('ptr').classList.remove('gira');if(!sil)aviso2('Actualizado')}).catch(function(){$('ptr').style.transform='';$('ptr').classList.remove('gira')})}
+ run('datosApp').then(function(d){lsS('kt_D_'+ID,d);lsS('kt_Dt_'+ID,Date.now());if(SES!==null){frescoSes(d)}else{pintarBase(d);PROF=false;if(pg==='pro')pro();if(pg==='yo')yo();if(pg==='msg')msgs();if(pg==='ent')ent()}cargarImgs();$('ptr').style.transform='';$('ptr').classList.remove('gira');if(!sil)aviso2('Actualizado')}).catch(function(){$('ptr').style.transform='';$('ptr').classList.remove('gira')})}
 (function(){var y0=null,dy=0;document.addEventListener('touchstart',function(e){if(window.scrollY>2||document.querySelector('.modal.on,.ia.on,.timer.on')){y0=null;return}y0=e.touches[0].clientY;dy=0},{passive:true});
  document.addEventListener('touchmove',function(e){if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy>0&&window.scrollY<=2)$('ptr').style.transform='translateY('+Math.min(70,dy*.45-50)+'px) rotate('+dy*2+'deg)'},{passive:true});
  document.addEventListener('touchend',function(){if(y0===null)return;y0=null;if(dy>140&&window.scrollY<=2){vib(20);refrescar()}else $('ptr').style.transform='';dy=0})})();
@@ -3382,6 +3391,45 @@ function rspCue(R,f,fi,c){var w=f[0],now=Date.now(),lab=w.toLowerCase(),ty=/inha
  var l=cand(RSPCUE[ty]).concat(cand(RSPCUE[R.x[0]])).concat(ty!=='inh'?cand(RSPCUE.gen):[]);
  if(!l.length){R.used={};return w}return pick(l)}
 function rspFinTxt(){return RSP.min>=3?'Muy bien. Poco a poco, vuelve a respirar a tu ritmo natural. Mueve los dedos de las manos, estira un poco el cuello y, cuando quieras, abre los ojos. Gracias por regalarte este rato.':'Muy bien. Vuelve a respirar con normalidad.'}
+// ================= v55: la copia del móvil siempre al día (nunca se ven series "desmarcadas")
+var FRESCO=null,LMOD={};
+// lo que has apuntado después de que el servidor preparase sus datos manda sobre esos datos
+var colaAplica0=colaAplica;colaAplica=function(d){colaAplica0(d);try{if(!d||!d.sesiones)return;var t0=d._t0||0,ks=Object.keys(LMOD).filter(function(k){return LMOD[k].t>=t0});if(!ks.length)return;var M={};d.sesiones.forEach(function(s){s.partes.forEach(function(p){p.items.forEach(function(it){M[it.clave]=it})})});
+ ks.forEach(function(k){var i=k.lastIndexOf('|'),it=M[k.slice(0,i)];if(it&&it.logs)it.logs[(+k.slice(i+1))-1]=LMOD[k].v.slice()})}catch(e){}};
+function guardaD(){clearTimeout(window._gd);window._gd=setTimeout(function(){try{if(D&&D.nombre)lsS('kt_D_'+ID,D)}catch(e){}},300)}
+function frescoSes(d){FRESCO=null;try{colaAplica(d)}catch(e){}var M={},n=0,m=0;(d.sesiones||[]).forEach(function(s){s.partes.forEach(function(p){p.items.forEach(function(it){M[it.clave]=it;n++})})});
+ (D.sesiones||[]).forEach(function(s){s.partes.forEach(function(p){p.items.forEach(function(it){if(M[it.clave])m++})})});
+ if(!n||m!==n||(d.sesiones||[]).length!==(D.sesiones||[]).length){FRESCO=d;return}
+ var abierto=Object.keys(ABIERTO).some(function(k){return ABIERTO[k]})||/\bon\b/.test(($('md')||{}).className||'');
+ if(abierto){clearTimeout(window._fs);window._fs=setTimeout(function(){frescoSes(d)},1500);return}
+ (D.sesiones||[]).forEach(function(s,i){var s2=d.sesiones[i];if(s2){s.hecha=s2.hecha;['rpe','sens'].forEach(function(k){if(k in s2)s[k]=s2[k]})}s.partes.forEach(function(p){p.items.forEach(function(it){var x=M[it.clave];if(x)it.logs=x.logs})})});
+ ['juego','noLeidos','correc','checkin'].forEach(function(k){if(k in d)D[k]=d[k]});lsS('kt_D_'+ID,D);
+ try{var y=window.scrollY;ent();window.scrollTo(0,y)}catch(e){}}
+var OCULTA=0;
+document.addEventListener('visibilitychange',function(){if(document.hidden){OCULTA=Date.now();colaBeacon();return}
+ vaciar();if(OCULTA&&Date.now()-OCULTA>60000&&navigator.onLine&&D){OCULTA=0;run('datosApp').then(function(d){if(!d||!d.nombre)return;lsS('kt_D_'+ID,d);lsS('kt_Dt_'+ID,Date.now());if(SES!==null)frescoSes(d);else{var pg=(document.querySelector('.nav button.on')||{dataset:{}}).dataset.p;pintarBase(d);PROF=false;if(pg==='ent')ent();if(pg==='pro')pro()}}).catch(function(){})}});
+// al salir de la app: lo que quede por subir se manda "de despedida" (y queda en el móvil por si acaso: se reenvía al volver)
+function colaBeacon(){try{if(typeof PWA_EXEC==='undefined'||!navigator.sendBeacon)return;var q=cola().filter(function(x){return x.f==='appGuardarSerie'});if(!q.length)return;
+ navigator.sendBeacon(PWA_EXEC,new Blob([JSON.stringify({fn:'appSyncSeries',a:[ID,T,q.slice(0,200).map(function(z){return z.a}),false]})],{type:'text/plain;charset=utf-8'}))}catch(e){}}
+// ================= v55: los botones + y − de los kilos van por pesos reales de gimnasio (mancuernas, discos y poleas)
+var KGL=(function(){var o={};for(var c=125;c<=40000;c+=125){var x=c/100;if(x<=50||c%250===0)o[x]=1}for(var i=1;i<=10;i++)o[i]=1;for(var j=12;j<=60;j+=2)o[j]=1;return Object.keys(o).map(Number).sort(function(a,b){return a-b})})();
+function kgPaso(v,dir){v=num(v);if(dir>0){for(var i=0;i<KGL.length;i++)if(KGL[i]>v+1e-6)return KGL[i];return v+2.5}for(var j=KGL.length-1;j>=0;j--)if(KGL[j]<v-1e-6)return KGL[j];return 0}
+var pm0=pm;pm=function(k,c,d){if(c==='k'&&Math.abs(d)===2.5){var e=$('k'+k);if(e){e.value=fk(kgPaso(e.value,d));try{vib(6)}catch(x){}return}}return pm0(k,c,d)};
+// ================= v55: MODO SENCILLO (Ajustes). Solo lo esencial: entrenar, apuntar, mensajes y ajustes.
+function simple(){return !!lsG('kt_simple')}
+function simpleAplica(){document.body.classList.toggle('simple',simple())}
+function setSimple(v){lsS('kt_simple',v?1:0);simpleAplica();vib(20);cerrar();ir(v?'ent':'hoy');aviso2(v?'Modo sencillo activado':'Ya ves la app completa')}
+var ir0=ir;ir=function(p){if(simple()&&(p==='hoy'||p==='pro'||p==='com'))p='ent';return ir0(p)};
+document.querySelectorAll('.nav button').forEach(function(b){b.onclick=function(){ir(b.dataset.p)}});
+var yo0=yo;yo=function(){yo0.apply(this,arguments);if(!simple())return;var pg=$('pg-yo');if(!pg)return;var d=document.createElement('div');d.className='simp';
+ d.innerHTML='<div class="card simpc"><span class="simpa">'+esc((N1()||'?').charAt(0).toUpperCase())+'</span><div><b>'+esc(String(D.nombre||''))+'</b><small>Estás en el modo sencillo: solo ves tu entreno, tus mensajes y tus ajustes.</small></div></div>'+ajBtn()+
+  '<button class="btn g" onclick="setSimple(0)">VER LA APP COMPLETA</button><div class="small" style="margin-top:10px;text-align:center">Puedes volver al modo sencillo cuando quieras en AJUSTES.</div>';pg.insertBefore(d,pg.firstChild)};
+var ajPinta0=ajPinta;ajPinta=function(){var on=simple();return '<div class="ajs"><i>MODO SENCILLO</i><button class="iavs big'+(on?' on':'')+'" onclick="setSimple('+(on?0:1)+')"><i></i>SOLO LO ESENCIAL: ENTRENAR, APUNTAR Y MENSAJES</button><div class="small" style="margin-top:6px">Quita el inicio, el progreso, las herramientas, las animaciones y los avisos extra. Tu entrenador sigue recibiendo todo lo que apuntas.</div></div>'+ajPinta0()};
+var avIntro0=avIntro;avIntro=function(){if(simple())return;return avIntro0.apply(this,arguments)};var tipCard0=tipCard;tipCard=function(){return simple()?'':tipCard0.apply(this,arguments)};
+var avHabla0=avHabla;avHabla=function(){return simple()?false:avHabla0.apply(this,arguments)};
+var checkin0=checkin;checkin=function(){if(simple()&&!window.CKMAN)return;window.CKMAN=0;return checkin0.apply(this,arguments)};
+var pintarBase0=pintarBase;pintarBase=function(d){var r=pintarBase0.apply(this,arguments);simpleAplica();if(simple()&&!window._simpIni){window._simpIni=1;setTimeout(function(){ir('ent')},0)}return r};
+simpleAplica();
 function nutScan(){return '<div class="card ses" onclick="escaner()" style="background:linear-gradient(120deg,#10262a,#141414 70%);border:1px solid #1d4a52"><div style="display:flex;align-items:center;gap:12px"><span class="scni">'+HICO.scan+'</span><div><h3 style="margin:0">ESCANEAR UN ALIMENTO</h3><div class="small">Lee el código de barras y mira sus kcal y nutrientes</div></div></div><div class="pend">ABRIR ›</div></div>'}
 // ================= v47: iconos 3D de "hecho" (serie, ejercicio, sesión, semana, cardio)
 var MKG={s:'<path d="M9 10.5h7M9 15.5h10M9 20.5h10" stroke="#8af5ff" stroke-width="2.2" stroke-linecap="round" opacity=".55"/><path d="M9 10.5h10" stroke="#e8fdff" stroke-width="2.6" stroke-linecap="round"/>',
