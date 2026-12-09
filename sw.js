@@ -1,11 +1,11 @@
 // JuanGamarraPT · guarda la app en el móvil para que se abra aunque no haya cobertura
-var C='jgpt-202612090451',PRE=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+var C='jgpt-202612091107',PRE=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(PRE)}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);
  if(r.mode==='navigate'){e.respondWith(new Promise(function(ok){var hecho=false,fin=function(x){if(!hecho&&x){hecho=true;ok(x)}};
-  var deCache=function(){return caches.match('./index.html')};
+  var pag=/admin\.html$/.test(u.pathname)?'./admin.html':'./index.html';var deCache=function(){return caches.match(pag)};
   var t=setTimeout(function(){deCache().then(fin)},3500);
-  fetch(r).then(function(res){clearTimeout(t);if(res&&res.ok){var cp=res.clone();caches.open(C).then(function(c){c.put('./index.html',cp)})}fin(res)}).catch(function(){clearTimeout(t);deCache().then(function(m){fin(m||Response.error())})})}));return}
+  fetch(r).then(function(res){clearTimeout(t);if(res&&res.ok){var cp=res.clone();caches.open(C).then(function(c){c.put(pag,cp)})}fin(res)}).catch(function(){clearTimeout(t);deCache().then(function(m){fin(m||Response.error())})})}));return}
  if(u.origin===location.origin||/(^|\.)fonts\.(googleapis|gstatic)\.com$|^cdn\.jsdelivr\.net$/.test(u.hostname)){
   e.respondWith(caches.match(r).then(function(m){var red=fetch(r).then(function(res){if(res&&(res.ok||res.type==='opaque')){var cp=res.clone();caches.open(C).then(function(c){c.put(r,cp)})}return res}).catch(function(){return m});return m||red}))}});
