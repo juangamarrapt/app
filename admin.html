@@ -296,12 +296,14 @@ function pintaSes(){var L=SES[ST.c.id];if(!L.length){$('cn').innerHTML='<div cla
 var SIMB={},SIMS={},SIMK='A',ZN={P:'Pecho',S:'Hombro',L:'Espalda',T:'Trapecio',R:'Lumbar',X:'Tríceps',B:'Bíceps',F:'Antebrazo',A:'Abdomen',O:'Oblicuos',Q:'Cuádriceps',D:'Aductores',U:'Glúteo',I:'Isquios',G:'Gemelos'};
 function simDef(n){return {ser:100,carga:0,dias:n,sem:4,prog:'LINEAL',paso:2.5,desc:0}}
 function tSim(){var id=ST.c.id;if(SIMB[id]){pintaSim();return}$('cn').innerHTML='<div class="sk"></div><div class="sk"></div>';api('appAdmSimBase',id).then(function(b){SIMB[id]=b;var g={};try{g=JSON.parse(localStorage.getItem('kt_sim_'+id)||'{}')}catch(e){}var n=b.ses.length||3;SIMS[id]={A:g.A||simDef(n),B:g.B||Object.assign(simDef(n),{ser:120}),C:g.C||Object.assign(simDef(n),{prog:'ONDULANTE'})};if(ST.c&&ST.c.id===id&&ST.tab==='sim')pintaSim()}).catch(function(e){$('cn').innerHTML='<div class="vac">'+esc(e.message)+'</div>'})}
+// v63: cada ejercicio sube a su ritmo (los básicos más, los pequeños menos) y con su salto mínimo de material
+function simKg(T,fc,e){if(fc===1)return T;var f=fc>1?1+(fc-1)*(e.fp||1):fc,p=e.mc?(T<10?1:2):2.5,v=Math.max(p,Math.round(T*f/p)*p);return fc>1?Math.max(v,T):Math.min(v,T)}
 function simCalc(b,p){var N=b.ses.length||1,W=[],sem=Math.max(1,Math.min(8,p.sem|0));
  for(var w=0;w<sem;w++){var fs=p.ser/100,fc=1+p.carga/100,dr=0,stp=p.paso/100;
   if(p.prog==='LINEAL')fc*=1+stp*w;else if(p.prog==='ONDULANTE')fc*=1+stp*Math.floor(w/2)+(w%2?stp:-stp/2);else if(p.prog==='DOBLE'){dr=w%3;fc*=1+stp*Math.floor(w/3)}
   if(p.desc&&w+1===+p.desc){fs*=0.6;fc*=0.9}
   var tot=0,vol=0,int=[],rir=[],mus={},frq={},top={};
-  b.ses.forEach(function(s){var ms={};s.ej.forEach(function(e){var n=Math.max(1,Math.round(e.sets.length*fs));tot+=n;var k=e.sets[0]||{},kg=k.kg?Math.round(k.kg*fc*2)/2:null,r=k.r!=null?k.r+dr:null;
+  b.ses.forEach(function(s){var ms={};s.ej.forEach(function(e){var n=Math.max(1,Math.round(e.sets.length*fs));tot+=n;var k=e.sets[0]||{},kg=k.kg?simKg(k.kg,fc,e):null,r=k.r!=null?k.r+dr:null;
    if(kg&&r)vol+=n*r*kg;if(kg&&e.rm)int.push(kg/e.rm*100);if(k.rir!=null)rir.push(k.rir);
    e.z.forEach(function(z,i){var v=n*(i<2?1:.5);mus[z]=(mus[z]||0)+v;ms[z]=(ms[z]||0)+v});if(kg)top[e.ej]=kg});
    Object.keys(ms).forEach(function(z){if(ms[z]>=2)frq[z]=(frq[z]||0)+1})});
