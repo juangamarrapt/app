@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612091139';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612091142';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -1207,8 +1207,8 @@ function offListo(){var t=$('offok');if(!t){t=document.createElement('div');t.id
  t.classList.remove('on');void t.offsetWidth;t.classList.add('on');try{vib([30,50,30])}catch(e){}clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},4500)}
 window.addEventListener('pagehide',function(){colaBeacon()});
 var ENV=false,INSV=0;function vaciar(){var q=cola();if(ENV||!q.length||!navigator.onLine){pintaOff();return}ENV=true;var x=q[0];
- if(x.f==='appGuardarSerie'){var nS=0;while(nS<q.length&&nS<200&&q[nS].f==='appGuardarSerie')nS++;var lote=q.slice(0,nS),ins=nS===q.length&&Date.now()-INSV>45000;if(ins)INSV=Date.now();
-  google.script.run.withSuccessHandler(function(r){var q2=cola();q2.splice(0,nS);guardaCola(q2);ENV=false;try{if(r&&r.ins&&r.ins.length)celebrar(r.ins)}catch(e){}vaciar()}).withFailureHandler(function(e){ENV=false;if(!esRed(e)){var q2=cola();q2.splice(0,nS);guardaCola(q2);try{aviso2('No se han podido guardar unas series: '+(e&&e.message||''))}catch(z){}}pintaOff()}).appSyncSeries(ID,T,lote.map(function(z){return z.a}),ins);return}
+ if(x.f==='appGuardarSerie'&&!window.SINLOTE){var nS=0;while(nS<q.length&&nS<200&&q[nS].f==='appGuardarSerie')nS++;var lote=q.slice(0,nS),ins=nS===q.length&&Date.now()-INSV>45000;if(ins)INSV=Date.now();
+  google.script.run.withSuccessHandler(function(r){var q2=cola();q2.splice(0,nS);guardaCola(q2);ENV=false;try{if(r&&r.ins&&r.ins.length)celebrar(r.ins)}catch(e){}vaciar()}).withFailureHandler(function(e){ENV=false;if(/no permitida|is not a function|not defined/i.test(String(e&&e.message||e))){window.SINLOTE=1;vaciar();return}if(!esRed(e)){var q2=cola();q2.splice(0,nS);guardaCola(q2);try{aviso2('No se han podido guardar unas series: '+(e&&e.message||''))}catch(z){}}pintaOff()}).appSyncSeries(ID,T,lote.map(function(z){return z.a}),ins);return}
  google.script.run.withSuccessHandler(function(){var q2=cola();q2.shift();guardaCola(q2);ENV=false;vaciar()}).withFailureHandler(function(e){ENV=false;if(!esRed(e)){var q2=cola();q2.shift();guardaCola(q2)}pintaOff()})[x.f].apply(null,[ID,T].concat(x.a))}
 window.addEventListener('online',function(){pintaOff();vaciar()});window.addEventListener('offline',function(){pintaOff();try{vib([80,60,80])}catch(e){}});setInterval(vaciar,20000);
 // al abrir la app: si quedó algo guardado sin enviar de otro día, se envía ahora
@@ -3409,7 +3409,7 @@ var OCULTA=0;
 document.addEventListener('visibilitychange',function(){if(document.hidden){OCULTA=Date.now();colaBeacon();return}
  vaciar();if(OCULTA&&Date.now()-OCULTA>60000&&navigator.onLine&&D){OCULTA=0;run('datosApp').then(function(d){if(!d||!d.nombre)return;lsS('kt_D_'+ID,d);lsS('kt_Dt_'+ID,Date.now());if(SES!==null)frescoSes(d);else{var pg=(document.querySelector('.nav button.on')||{dataset:{}}).dataset.p;pintarBase(d);PROF=false;if(pg==='ent')ent();if(pg==='pro')pro()}}).catch(function(){})}});
 // al salir de la app: lo que quede por subir se manda "de despedida" (y queda en el móvil por si acaso: se reenvía al volver)
-function colaBeacon(){try{if(typeof PWA_EXEC==='undefined'||!navigator.sendBeacon)return;var q=cola().filter(function(x){return x.f==='appGuardarSerie'});if(!q.length)return;
+function colaBeacon(){try{if(window.SINLOTE||typeof PWA_EXEC==='undefined'||!navigator.sendBeacon)return;var q=cola().filter(function(x){return x.f==='appGuardarSerie'});if(!q.length)return;
  navigator.sendBeacon(PWA_EXEC,new Blob([JSON.stringify({fn:'appSyncSeries',a:[ID,T,q.slice(0,200).map(function(z){return z.a}),false]})],{type:'text/plain;charset=utf-8'}))}catch(e){}}
 // ================= v55: los botones + y − de los kilos van por pesos reales de gimnasio (mancuernas, discos y poleas)
 var KGL=(function(){var o={};for(var c=125;c<=40000;c+=125){var x=c/100;if(x<=50||c%250===0)o[x]=1}for(var i=1;i<=10;i++)o[i]=1;for(var j=12;j<=60;j+=2)o[j]=1;return Object.keys(o).map(Number).sort(function(a,b){return a-b})})();
