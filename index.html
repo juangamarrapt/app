@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612100104';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612100139';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -1396,6 +1396,7 @@ body.noscroll .modal{z-index:45}
 .mqol,.mqul{margin:0;padding-left:20px;font-size:13.5px;color:#dfeef0}.mqol li,.mqul li{margin:3px 0}
 .mqej{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid #172226}.mqej:first-of-type{border-top:0}.mqej .vthumb{flex:none;width:64px}.mqej b{flex:1;font-size:13px}.mqej em{font-style:normal;font-size:9.5px;font-weight:800;color:#001a1f;background:#59e68c;border-radius:8px;padding:2px 6px}.mqnv{width:64px;height:36px;border-radius:8px;background:#16262a;flex:none}
 .evvid{display:flex;align-items:center;gap:10px;margin:8px 0}.evvid .vthumb{width:96px;flex:none}.evvid span{font-size:13px;color:#9fb4b8}
+.ygpick>button{position:relative}.ygvb{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:rgba(255,0,0,.85);color:#fff;display:grid;place-items:center;box-shadow:0 0 8px rgba(255,0,0,.5)}.ygvb svg{width:12px;height:12px}
 /* v64 · nutrición pro */
 #nul .nuli{padding:0;gap:0;flex-wrap:wrap}.nulm{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;text-align:left;font-family:inherit;padding:8px 6px 8px 10px}.nulm>div{flex:1;min-width:0}.nulm b{display:block;font-size:13.5px;overflow-wrap:anywhere}.nulm small{color:#9fb4b8;font-size:11.5px}.nulm>i{font-style:normal;color:#00e5ff;font-size:22px}.nulm img{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:none}
 .nustar,.numas{width:40px;height:44px;flex:none;border:0;background:none;display:grid;place-items:center;color:#6f8a8f}.nustar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;transition:transform .25s}.nustar.on{color:#ffd166}.nustar.on svg{fill:#ffd166;filter:drop-shadow(0 0 6px rgba(255,209,102,.7));animation:nuSt .4s both}@keyframes nuSt{50%{transform:scale(1.35) rotate(15deg)}}.numas svg{width:20px;height:20px}
@@ -3962,7 +3963,7 @@ function mdAbre(h,big){$('mb').innerHTML=h;$('md').className='modal on'+(big?' b
 function mdCab(t,sub){return '<div class="bibhd"><b>'+t+'</b><button onclick="cerrar()" aria-label="Cerrar">×</button></div>'+(sub?'<div class="small" style="margin:-4px 0 12px">'+sub+'</div>':'')}
 var BIBLC=[],BIBLR=0;function bibFija(l){var B=(l||[]).filter(function(x){return x.length>10});if(!B.length&&l&&l.length)B=l.map(function(x){x=x.slice();x[10]='';return x});BIBL=B}
 function bibListo(f){if(BIBL){if(f)f();return}if(f)BIBLC.push(f);var c=lsG('kt_bibl');if(c&&c.l&&c.l.length){bibFija(c.l);var L=BIBLC;BIBLC=[];L.forEach(function(g){try{g()}catch(e){}});if(Date.now()-(c.t||0)<6*3600e3)return}
- if(BIBLR)return;BIBLR=1;run('appBiblioteca').then(function(l){BIBLR=0;if(l&&l.length){bibFija(l);try{lsS('kt_bibl',{t:Date.now(),l:l})}catch(e){}}var L=BIBLC;BIBLC=[];L.forEach(function(g){try{g()}catch(e){}})}).catch(function(){BIBLR=0;if(!BIBL){BIBLC=[];aviso2('Necesitas conexión para cargar la biblioteca')}})}
+ if(BIBLR)return;BIBLR=1;run('appBiblioteca').then(function(l){BIBLR=0;if(l&&l.length){bibFija(l);try{lsS('kt_bibl',{t:Date.now(),l:l,v:(window.VAPP&&VAPP.v)||''})}catch(e){}}var L=BIBLC;BIBLC=[];L.forEach(function(g){try{g()}catch(e){}})}).catch(function(){BIBLR=0;if(!BIBL){BIBLC=[];aviso2('Necesitas conexión para cargar la biblioteca')}})}
 setTimeout(function(){try{if(!BIBL)bibListo()}catch(e){}},7000);
 function bibBusca(n){if(!BIBL||!n)return null;var u=String(n).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g,'');var r=null;BIBL.some(function(x){var v=String(x[0]).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g,'');if(v===u||v.indexOf(u)===0){r=x;return true}});return r}
 // ---- (16) PROTOCOLOS
@@ -4748,6 +4749,18 @@ function maqPinta(){var r=MQ.r,w=$('mqr');if(!w||!r)return;
   (B.length?'<div class="mqsec"><h4>EJERCICIOS DE TU BIBLIOTECA CON ESTE MATERIAL</h4>'+B.map(function(x){return '<div class="mqej">'+(x[7]?vidMini(x[7],x[0]):'<span class="mqnv"></span>')+'<b>'+esc(x[0])+'</b>'+(P[x[0]]?'<em>EN TU PLAN</em>':'')+'</div>'}).join('')+'</div>':(r.ejs.length?'<div class="mqsec"><h4>EJERCICIOS TÍPICOS</h4><div>'+chips(r.ejs,'s')+'</div></div>':''))+
   (r.nota?'<div class="small" style="margin-top:8px">'+esc(r.nota)+'</div>':'')+'</div>'+mkBtn('cam','OTRA MÁQUINA','btn g','$(\'mqi\').click()');
  w.innerHTML=h;vib([10,40,10]);try{vzDecir(r.nombre+'. '+r.para,{p:2})}catch(e){}}
+
+// v68: vídeos por apartado (hoja VÍDEOS APP) con prioridad, y biblioteca que se refresca cuando cambias tus datos
+var VAPP=lsG('kt_vapp')||{v:'',m:{}};
+function vNorm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function vidApp(n,ap){var u=vNorm(n),b=vNorm(String(n||'').split('(')[0]),M=VAPP.m||{},L=ap?[ap]:['PROTOCOLOS','YOGA','OTROS','MOVILIDAD'];for(var i=0;i<L.length;i++){var y=M[L[i]+'|'+u]||M[L[i]+'|'+b];if(y)return y}return ''}
+var bibBusca1v=bibBusca;bibBusca=function(n){var y=vidApp(n),r=bibBusca1v(n);if(y){var c=r?r.slice():[String(n).toUpperCase(),'','','','','','','',0,'',''];c[7]=y;return c}return r};
+var bibListo0v=bibListo;bibListo=function(f){var c=lsG('kt_bibl');if(BIBL&&c&&VAPP.v&&c.v&&c.v!==VAPP.v&&!BIBLR){BIBL=null;try{localStorage.removeItem(lsK('kt_bibl'))}catch(e){}}else if(!BIBL&&c&&VAPP.v&&c.v!==VAPP.v){try{localStorage.removeItem(lsK('kt_bibl'))}catch(e){}}return bibListo0v.apply(this,arguments)};
+function vappCargar(){if(!navigator.onLine||!window.ID)return;run('appVideosApp').then(function(o){if(!o)return;var cambio=o.v!==VAPP.v;VAPP=o;lsS('kt_vapp',o);if(cambio){var c=lsG('kt_bibl');if(c&&c.v!==o.v){BIBL=null;try{localStorage.removeItem(lsK('kt_bibl'))}catch(e){}bibListo()}}}).catch(function(){})}
+setTimeout(vappCargar,2500);document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(vappCargar,1500)});
+// yoga: vídeo de cada postura también en la lista para crear tu sesión
+var yogaAbrir0v=yogaAbrir;yogaAbrir=function(){var r=yogaAbrir0v.apply(this,arguments);bibListo(ygBadges);return r};
+function ygBadges(){var b=document.querySelectorAll('.ygpick>button');if(!b.length)return;var K=Object.keys(YGP);[].forEach.call(b,function(el,i){var k=K[i];if(!k||el.querySelector('.ygvb'))return;var P=YGP[k],x=bibBusca(P.n)||bibBusca(P.s);if(x&&x[7])el.insertAdjacentHTML('beforeend','<span class="ygvb" role="button" aria-label="Ver vídeo de '+esc(P.n)+'" onclick="event.stopPropagation();vidVer(\''+x[7]+'\',\''+esc(String(P.n).replace(/\'/g,''))+'\')"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></span>')})}
 function nutScan(){return '<div class="card ses" onclick="escaner()" style="background:linear-gradient(120deg,#10262a,#141414 70%);border:1px solid #1d4a52"><div style="display:flex;align-items:center;gap:12px"><span class="scni">'+HICO.scan+'</span><div><h3 style="margin:0">ESCANEAR UN ALIMENTO</h3><div class="small">Lee el código de barras y mira sus kcal y nutrientes</div></div></div><div class="pend">ABRIR ›</div></div>'}
 // ================= v47: iconos 3D de "hecho" (serie, ejercicio, sesión, semana, cardio)
 var MKG={s:'<path d="M9 10.5h7M9 15.5h10M9 20.5h10" stroke="#8af5ff" stroke-width="2.2" stroke-linecap="round" opacity=".55"/><path d="M9 10.5h10" stroke="#e8fdff" stroke-width="2.6" stroke-linecap="round"/>',
