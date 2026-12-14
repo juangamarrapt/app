@@ -669,9 +669,9 @@ var CUI=null;function cuEjAbre(i){CUI=i;var it=enD().ses[ENS].items[i];enPop('<h
 function cuEjElige(nm){var it=enD().ses[ENS].items[CUI];if(!it)return;enCierra();enGuarda([['P',0,it.clave,1,'ej',nm]],'Cambiado a '+nm).then(function(r){if(r&&!r.pend){delete ENT[ST.c.id];tEnt()}})}
 
 // v81 · si cierras la app y vuelves, te deja en el mismo cliente y la misma pestaña
-function adFoto(){try{localStorage.setItem('kt_adm_donde',JSON.stringify(ST.c&&ST.c.id?{id:ST.c.id,tab:ST.tab,ens:typeof ENS!=='undefined'?ENS:0,y:window.scrollY,t:Date.now()}:{t:Date.now()}))}catch(e){}}
+function adFoto(){try{sessionStorage.setItem('kt_adm_donde',JSON.stringify(ST.c&&ST.c.id?{id:ST.c.id,tab:ST.tab,ens:typeof ENS!=='undefined'?ENS:0,y:window.scrollY,t:Date.now()}:{t:Date.now()}))}catch(e){}}
 document.addEventListener('visibilitychange',function(){if(document.hidden)adFoto()});window.addEventListener('pagehide',adFoto);
-var pintaLista_v81=pintaLista;pintaLista=function(){var r=pintaLista_v81.apply(this,arguments);if(!window.ADV){window.ADV=1;try{var w=JSON.parse(localStorage.getItem('kt_adm_donde')||'null');if(w&&w.id&&Date.now()-w.t<12*3600e3&&(ST.cl||[]).some(function(x){return x.id===w.id})){abrir(w.id,w.tab);if(w.tab==='ent'&&w.ens!=null)ENS=w.ens}}catch(e){}}return r};
+var pintaLista_v81=pintaLista;pintaLista=function(){var r=pintaLista_v81.apply(this,arguments);if(!window.ADV){window.ADV=1;try{var w=JSON.parse(sessionStorage.getItem('kt_adm_donde')||'null');if(w&&w.id&&Date.now()-w.t<12*3600e3&&(ST.cl||[]).some(function(x){return x.id===w.id})){abrir(w.id,w.tab);if(w.tab==='ent'&&w.ens!=null)ENS=w.ens}}catch(e){}}return r};
 
 // v82 · 1RM estimado en vivo: con lo que ha hecho esta semana (kilos, repeticiones y RIR) se recalcula su 1RM,
 // y la semana siguiente sale como % de ese 1RM (según las repeticiones y el RIR que le pides), redondeado al material
