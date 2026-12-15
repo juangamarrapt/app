@@ -65,7 +65,7 @@ const matH=new THREE.MeshStandardMaterial({color:0xe9ddc6,roughness:.55,transpar
 let CUERPO=null,MUSC=[],HUESO=null,NEUTRO=null,SEL=null,ALTO=1.8;
 function tam(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix()}addEventListener('resize',tam);tam();
 const dl=new DRACOLoader();dl.setDecoderPath('./draco/');const gl=new GLTFLoader();gl.setDRACOLoader(dl);
-gl.load('./cuerpo.glb',g=>{CUERPO=g.scene;const bb=new THREE.Box3().setFromObject(CUERPO),c=bb.getCenter(new THREE.Vector3());ALTO=bb.max.y-bb.min.y;CUERPO.position.set(-c.x,-bb.min.y,-c.z);S.add(CUERPO);
+gl.load('./cuerpo.glb?v=87',g=>{CUERPO=g.scene;const bb=new THREE.Box3().setFromObject(CUERPO),c=bb.getCenter(new THREE.Vector3());ALTO=bb.max.y-bb.min.y;CUERPO.position.set(-c.x,-bb.min.y,-c.z);S.add(CUERPO);
   CUERPO.traverse(o=>{if(!o.isMesh)return;const n=o.name||'';if(n==='HUESO'){HUESO=o;o.material=matH;o.renderOrder=0}else if(n==='M_NEUTRO'){NEUTRO=o;o.material=matN}else if(n.startsWith('M_')){o.userData.id=n.slice(2);o.material=matM();o.userData.base=o.material.color.clone();MUSC.push(o)}});
   enfocar('f',0);pinta();capa('m');$('carga').style.opacity=0;setTimeout(()=>$('carga').remove(),450);setTimeout(()=>$('hint').style.opacity=0,5000);
   parent.postMessage({c3d:'listo'},'*')},
