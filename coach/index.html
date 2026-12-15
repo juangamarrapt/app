@@ -291,6 +291,7 @@ body.ajz-c #app{zoom:.88}body.ajz-g #app{zoom:1.14}
 #ex90t.on{opacity:1;transform:none}#ex90t>b{display:block;font-size:12.5px;margin-bottom:5px;letter-spacing:.03em}#ex90t p{margin:4px 0}#ex90t i{font-style:normal;font-weight:bold;color:#7ff6ff}
 #ex90t b.r{color:#ff7a8a}#ex90t b.m{color:#c79bff}#ex90t b.a{color:#ffcf6b}#ex90t b.g{color:#59e68c}
 .fch90{font-weight:normal;letter-spacing:.02em;opacity:.85;text-transform:none}
+.ajsegw{flex-wrap:wrap;gap:3px}.ajsegw button{white-space:nowrap}
 </style></head><body>
 <div id="app"></div><div class="ov" id="ov"></div><div class="toast" id="toast"></div>
 <script>
@@ -876,6 +877,61 @@ ex90Bind(function(el){var d=enD();var it=d&&d.ses[ENS]&&d.ses[ENS].items[+el.dat
  var o={l:l,c:c,v:el.value,p:(it.plan[c]||[])[k],nom:String(d.nom||'').split(' ')[0],mal:cl.contains('mal')?(enValida(el)||''):'',ok2:cl.contains('ok2'),dif:cl.contains('dif'),sigg:ENSIGG[ST.c.id]};
  if(l==='N'&&o.dif){try{o.why=enProg(it).why}catch(_){}}return o});
 function enOpc90(k,v){api('appAdmOpc90',k,v).then(function(r){var d=enDA()||enD();if(d){d.prg=d.prg||{};d.prg.autoEnv=r.autoEnv;d.prg.autoSig=r.autoSig}pintaEnt();toast(k==='autoEnv'?(r.autoEnv?'Se envía solo a los 5 min sin cambios':'Envío manual'):(r.autoSig?'El lunes se aplica sola si no la tocas':'Solo se aplica si la tocas o la aplicas'))}).catch(function(e){toast(e.message)})}
+// ===== v92 · AJUSTES: cada opción es un botón y, con solo pasar el ratón por encima (o mantenerla pulsada en el móvil), te explica qué hace
+var AJ90O={
+ 'v:S':'<b>SERIE A SERIE</b>Cada serie en su propia fila con todos sus datos (reps, kg, RIR, descanso y tempo). Es la vista más clara para revisar serie por serie.',
+ 'v:V':'<b>POR FILA</b>Un dato por fila (reps, kg, RIR…) y las series en columnas, una al lado de otra. Es la vista más compacta: ves más ejercicios sin bajar.',
+ 'v:C':'<b>POR COLUMNAS</b>Tabla clásica: una serie por fila y un dato por columna, como en la hoja.',
+ 'b:1':'<b>CON BOTONES − Y +</b>Cada casilla lleva un − y un + para cambiar el valor sin teclear. Si lo mantienes pulsado, corre cada vez más rápido.',
+ 'b:0':'<b>SOLO ESCRIBIR</b>Sin botones: tocas la casilla y escribes el número. Más limpio si usas teclado.',
+ 'paso':'<b>CUÁNTO SUBEN LOS KILOS</b>Toca para elegir de cuánto en cuánto cambian los kilos (con − y + y en la propuesta de la semana siguiente). AUTOMÁTICO lo decide según el material de cada ejercicio.',
+ 'dec':'<b>DECIMALES</b>Toca para cambiar si se permiten decimales en la carga (42,5 · 21,25) o solo números enteros.',
+ 'fase':'<b>PROGRAMACIÓN</b>Elige el objetivo del bloque. Se ve como título de la semana y decide cuánto puede subir la carga como máximo, el RIR mínimo y si primero suben repeticiones o kilos.',
+ 'p:':'<b>AUTOMÁTICA</b>Uso el modelo de su mesociclo (lineal, ondulante o por bloques). Si no tiene mesociclo: doble progresión si busca hipertrofia o recomposición; autorregulada si busca fuerza.',
+ 'p:LINEAL':'<b>LINEAL</b>La carga sube cada semana un salto (2,5 kg, por ejemplo)… pero solo si le sobraron repeticiones. Si llegó justo, se queda; si le costó, baja.',
+ 'p:ONDULANTE':'<b>ONDULANTE</b>Las repeticiones y la intensidad cambian de una semana a otra (semana de volumen, semana de intensidad…). Los kilos se recalculan con lo que hizo de verdad.',
+ 'p:DOBLE PROGRESIÓN':'<b>DOBLE PROGRESIÓN</b>Mismo peso hasta que llega arriba del rango (por ejemplo 10 de 8-10) con el RIR que pides. Entonces sube un salto de kilos y vuelve abajo del rango.',
+ 'p:BLOQUES':'<b>POR BLOQUES</b>En semanas de acumulación sube poco y prioriza volumen; en intensificación sube según su rendimiento; en descarga baja.',
+ 'p:AUTORREGULADA':'<b>AUTORREGULADA</b>Los kilos salen directamente de las repeticiones y el RIR reales de cada serie, con el máximo que permita la programación.',
+ 'p:MANTENER':'<b>MANTENER</b>No sube nada. Solo baja si le costó claramente. Útil en vacaciones, épocas de estrés o mantenimiento.',
+ 'e:1':'<b>SE LO ENVÍO SOLO</b>Cada vez que cambias lo que le pides, se lo envío al cliente a los 5 minutos de dejar de tocar (o al cerrar el cuaderno). Nunca ve el plan a medio hacer. Si programas un envío a mano, se respeta el tuyo.',
+ 'e:0':'<b>LO ENVÍO YO</b>Los cambios se quedan en PLANES AUTO y al cliente no le llegan hasta que pulses ENVIAR.',
+ 's:0':'<b>SOLO SI LA REVISO</b>Si corriges cualquier casilla de la semana siguiente, se guarda al momento y el lunes se le aplica entera (lo que propuse yo + lo que cambiaste tú), sin pulsar nada más.<br>Si no tocas nada, se queda en propuesta y el lunes sigue con el plan actual, salvo que pulses APLICAR ASÍ.',
+ 's:1':'<b>SE APLICA SOLA</b>Si corriges algo, igual que la otra opción: se guarda y se aplica el lunes.<br>Si no tocas nada, el lunes le pongo yo la propuesta automática tal cual (la misma que ves en la tabla). Lo que hayas cambiado tú siempre manda.',
+ 'a:1':'<b>REVISIÓN AUTOMÁTICA: SÍ</b>Cuando el cliente apunta, miro si ha mejorado de verdad o le cuesta y te propongo qué hacer con un toque.',
+ 'a:0':'<b>REVISIÓN AUTOMÁTICA: NO</b>No te salta ninguna propuesta mientras revisas; tú decides todo.',
+ 'w:1':'<b>EXPLICAR: SÍ</b>Debajo de la semana siguiente te digo en una línea por qué cada ejercicio sube, baja o se queda.',
+ 'w:0':'<b>EXPLICAR: NO</b>Solo ves los números, sin la explicación.',
+ 'z:c':'<b>COMPACTO</b>Letra y casillas más pequeñas para ver más ejercicios a la vez.',
+ 'z:n':'<b>NORMAL</b>El tamaño de siempre.',
+ 'z:g':'<b>GRANDE</b>Letra y casillas más grandes para leer mejor.'};
+function aj90TipH(el,html){var t=document.getElementById('aj90tip');if(!t){t=document.createElement('div');t.id='aj90tip';document.body.appendChild(t)}if(!html){t.classList.remove('on');return}
+ t.innerHTML=html;t.classList.add('on');var r=el.getBoundingClientRect(),w=Math.min(320,innerWidth-16);t.style.width=w+'px';var x=Math.max(8,Math.min(r.left,innerWidth-w-8)),y=r.bottom+8;t.style.left=x+'px';t.style.top=y+'px';requestAnimationFrame(function(){var h=t.offsetHeight;if(y+h>innerHeight-8)t.style.top=Math.max(8,r.top-h-8)+'px'})}
+function aj90Seg(op,cur,fn){return '<div class="ajseg ajsegw">'+op.map(function(o){return '<button type="button" data-ajo="'+o[0]+'" class="'+(o[1]===cur?'on':'')+'" onclick="'+fn(o[1])+'">'+o[2]+'</button>'}).join('')+'</div>'}
+aj90Monta=function(bar,A){if(!bar||bar.querySelector('.aj90b'))return;aj90Z();var pc=A.prg||{},ms=pc.meso;
+ var p=document.createElement('div');p.className='aj90p'+(AJ90.o?' on':'');p.innerHTML='<div class="ajh"><b>AJUSTES DEL CUADERNO</b><small>Pasa el ratón por encima de cualquier opción (sin pulsarla) y te explico qué hace. En el móvil, mantenla pulsada.</small></div>';
+ var fila=function(k,t,html,el){var d=document.createElement('div');d.className='ajr';d.setAttribute('data-aj',k);d.innerHTML='<div class="ajl"><b>'+t+'</b><button class="aji" type="button" aria-label="Qué es">i</button></div><div class="ajc">'+(html||'')+'</div>';if(el)d.querySelector('.ajc').appendChild(el);
+  d.querySelector('.aji').addEventListener('click',function(ev){ev.stopPropagation();aj90Tip(d,k,ev)});d.querySelector('.aji').addEventListener('mouseenter',function(){aj90Tip(d,k)});d.querySelector('.aji').addEventListener('mouseleave',function(){aj90Tip(null,'')});p.appendChild(d);return d};
+ var S=A.sel||{},sv=S.vista&&bar.querySelector(S.vista);
+ if(sv){sv.querySelectorAll('button').forEach(function(b){var t=b.textContent;b.setAttribute('data-ajo',/SERIE/.test(t)?'v:S':/FILA/.test(t)?'v:V':'v:C')});fila('vista','Cómo ves las tablas','',sv)}
+ var sb=S.botones&&bar.querySelector(S.botones);if(sb){var on=sb.classList.contains('on');sb.style.display='none';fila('botones','Botones − y +',aj90Seg([['b:1',1,'CON BOTONES'],['b:0',0,'SOLO ESCRIBIR']],on?1:0,function(v){return (v?!on:on)?"document.querySelector('"+S.botones+"').click()":''}))}
+ var sp=S.paso&&bar.querySelector(S.paso);if(sp){sp.setAttribute('data-ajo','paso');fila('paso','Cuánto suben los kilos','',sp)}
+ var sd=S.dec&&bar.querySelector(S.dec);if(sd){sd.setAttribute('data-ajo','dec');fila('dec','Decimales','',sd)}
+ var sf=S.fase&&bar.querySelector(S.fase);if(sf){sf.setAttribute('data-ajo','fase');fila('fase','Programación (qué se busca)','',sf)}
+ var po=[['p:','','AUTOMÁTICA']].concat(Object.keys(P90PER).map(function(k){return ['p:'+k,k,P90PER[k].toUpperCase()]}));
+ fila('per','Periodización',aj90Seg(po,pc.per||'',function(v){return A.perFn+"('"+v+"')"})+(ms?'<small class="ajms">Mesociclo '+String(ms.modelo||'')+' · semana '+(ms.actual+1)+' de '+ms.n+(ms.sig?' · la próxima: '+String(ms.sig.tipo||'').toLowerCase():'')+'</small>':''));
+ if(A.opcFn){fila('env','Enviar al cliente',aj90Seg([['e:1',1,'SE LO ENVÍO SOLO'],['e:0',0,'LO ENVÍO YO']],pc.autoEnv!==false?1:0,function(v){return A.opcFn+"('autoEnv',"+(v?'true':'false')+")"}));
+  fila('sig','Semana siguiente',aj90Seg([['s:0',0,'SOLO SI LA REVISO'],['s:1',1,'SE APLICA SOLA']],pc.autoSig?1:0,function(v){return A.opcFn+"('autoSig',"+(v?'true':'false')+")"}))}
+ fila('auto','Revisión automática',aj90Seg([['a:1',1,'SÍ'],['a:0',0,'NO']],A.auto?1:0,function(v){return (!!v!==!!A.auto)?A.autoFn:''}));
+ fila('why','Explicar la propuesta',aj90Seg([['w:1',1,'SÍ'],['w:0',0,'NO']],AJ90.why?1:0,function(v){return 'AJ90.why='+(v?'true':'false')+';aj90S();'+A.repinta}));
+ fila('zoom','Tamaño',aj90Seg([['z:c','c','COMPACTO'],['z:n','n','NORMAL'],['z:g','g','GRANDE']],AJ90.z,function(v){return "AJ90.z='"+v+"';aj90S();aj90Z();"+A.repinta}));
+ var tm=0,lp=0;p.addEventListener('mouseover',function(e){var o=e.target.closest&&e.target.closest('[data-ajo]');if(!o)return;clearTimeout(tm);tm=setTimeout(function(){aj90TipH(o,AJ90O[o.getAttribute('data-ajo')])},180)});
+ p.addEventListener('mouseout',function(e){var o=e.target.closest&&e.target.closest('[data-ajo]');if(!o||(e.relatedTarget&&o.contains(e.relatedTarget)))return;clearTimeout(tm);aj90TipH(o,'')});
+ p.addEventListener('touchstart',function(e){var o=e.target.closest&&e.target.closest('[data-ajo]');clearTimeout(lp);if(!o)return;lp=setTimeout(function(){o._lp=1;aj90TipH(o,AJ90O[o.getAttribute('data-ajo')])},450)},{passive:true});
+ p.addEventListener('touchend',function(e){clearTimeout(lp);var o=e.target.closest&&e.target.closest('[data-ajo]');if(o&&o._lp){o._lp=0;e.preventDefault();setTimeout(function(){aj90TipH(o,'')},2200)}});
+ p.addEventListener('touchmove',function(){clearTimeout(lp)},{passive:true});
+ var b=document.createElement('button');b.className='aj90b'+(AJ90.o?' on':'');b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>AJUSTES';
+ b.onclick=aj90T;var f=bar.firstElementChild;if(f&&f.nextSibling)bar.insertBefore(b,f.nextSibling);else bar.appendChild(b);bar.appendChild(p)};
 function enCierra(){var o=$('enov');if(o)o.classList.remove('on')}
 function enPopVal(el){window.ENEL=el;enPop('<h3>¿Seguro?</h3><p>'+esc(enValida(el))+'</p><button class="enop pr" onclick="enCierra();ENEL.focus();ENEL.select()"><b>Corregirlo</b><small>Cambia el valor de esta casilla</small></button><button class="enop" onclick="enDejar()"><b>Dejarlo así</b><small>Se queda marcada en morado y te lo seguiré recordando</small></button>'+(cuOkCnt(el.dataset.c,String(el.value).trim(),enD().semana)>=1?'<button class="enop" onclick="enNoAvisar()"><b>No avisarme más de este valor</b><small>Ya lo has dejado así esta semana</small></button>':''))}
 function enNoAvisar(){var el=window.ENEL,v=String(el.value).trim(),k='siempre|'+el.dataset.c+'|'+v.toUpperCase();ENCF.ok[k]=1;api('appAdmEntConfig',{okKey:k,okOn:1}).catch(function(){});enCierra();enMarca(el);el.classList.remove('ok2');toast('No te avisaré más de «'+v+'»')}
