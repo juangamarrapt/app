@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612152240';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612152246';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -2275,6 +2275,14 @@ body[data-swd] .pg.on{animation:none!important}
 body.fs97 .top{transform:translateY(-110%);opacity:0;max-height:0;padding-top:0!important;padding-bottom:0!important;overflow:hidden;pointer-events:none}
 body.fs97 .nav{transform:translateY(110%);opacity:0;pointer-events:none}
 body.fs97 #pg-ent{padding-top:max(10px,env(safe-area-inset-top))}
+
+
+/* v97 · cronómetro dentro de TUS SERIES y descanso en el modo simple */
+.tu95hd .crw.crw97{margin:0!important;flex:none}.tu95hd .crw.crw97 .crb{width:46px!important;height:46px!important}
+.tu95on .subrow .subtn{flex:1}
+.rs97d{display:inline-flex;align-items:center;gap:3px;margin-left:7px;padding:1px 6px 1px 4px;border-radius:7px;background:rgba(255,176,32,.08);color:#ffcf6b;font-weight:700;letter-spacing:0;vertical-align:1px}.rs97d svg{width:11px;height:11px}
+
+.rse .rstb tbody tr.no97:not(.rsdet){opacity:.6}.rse .rstb tbody tr.no97 td:first-child i{background:linear-gradient(160deg,#2a2f31,#151a1b)!important;color:#8a989c!important}
 /* v64 · nutrición pro */
 #nul .nuli{padding:0;gap:0;flex-wrap:wrap}.nulm{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;text-align:left;font-family:inherit;padding:8px 6px 8px 10px}.nulm>div{flex:1;min-width:0}.nulm b{display:block;font-size:13.5px;overflow-wrap:anywhere}.nulm small{color:#9fb4b8;font-size:11.5px}.nulm>i{font-style:normal;color:#00e5ff;font-size:22px}.nulm img{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:none}
 .nustar,.numas{width:40px;height:44px;flex:none;border:0;background:none;display:grid;place-items:center;color:#6f8a8f}.nustar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;transition:transform .25s}.nustar.on{color:#ffd166}.nustar.on svg{fill:#ffd166;filter:drop-shadow(0 0 6px rgba(255,209,102,.7));animation:nuSt .4s both}@keyframes nuSt{50%{transform:scale(1.35) rotate(15deg)}}.numas svg{width:20px;height:20px}
@@ -7618,6 +7626,24 @@ function fs97(){var pg=$('pg-ent'),on=!!(pg&&/\bon\b/.test(pg.className)&&SES!==
 var ent_v97=ent;ent=function(){var r=ent_v97.apply(this,arguments);try{fs97()}catch(e){}return r};
 var ir_v97=ir;ir=function(){var r=ir_v97.apply(this,arguments);try{fs97()}catch(e){}return r};
 (function(){var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){try{fs97()}catch(e){}},30)}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']})})();
+
+
+// ================= v97 · el cronómetro del descanso va dentro de TUS SERIES (modo experto)
+function crw97(){var w=$('crw'),t=document.querySelector('#pg-ent .tu95 .tu95hd');if(!w||!t)return;var ok=t.querySelector('.tu96ok');if(w.parentNode!==t){if(ok)t.insertBefore(w,ok);else t.appendChild(w)}w.classList.add('crw97')}
+var ent_v97b=ent;ent=function(){var r=ent_v97b.apply(this,arguments);try{crw97()}catch(e){}return r};
+var tu95Ref_v97=tu95Ref;tu95Ref=function(){var w=$('crw'),pg=$('pg-ent');if(w&&pg)pg.appendChild(w);var r=tu95Ref_v97.apply(this,arguments);try{crw97()}catch(e){}return r};
+// ================= v97 · MODO SIMPLE: el descanso de cada ejercicio, en pequeño junto a sus series
+var resumen_v97=resumen;resumen=function(i){resumen_v97.apply(this,arguments);var o=$('rsm'),s=D.sesiones[i];if(!o||!s)return;var L=rsItems(s);
+ o.querySelectorAll('.rse').forEach(function(card,j){var it=L[j];if(!it||it.cardio||it.calma||!it.ns)return;var sm=card.querySelector('.rseh small');if(!sm||sm.querySelector('.rs97d'))return;var v=[];for(var k=0;k<it.ns;k++){var x=secs(it.desc[k]);if(x&&v.indexOf(x)<0)v.push(x)}if(!v.length)return;v.sort(function(a,b){return a-b});
+  sm.insertAdjacentHTML('beforeend','<span class="rs97d" data-tip="Descanso entre series'+(v.length>1?' (cambia según la serie)':'')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M10 2.8h4"/></svg>'+(v.length>1?fmtS(v[0])+'–'+fmtS(v[v.length-1]):fmtS(v[0]))+'</span>')})};
+
+
+
+
+// ================= v97 · MODO SIMPLE: una serie marcada como «no realizada» se ve como tal (gris, con «–»), no como hecha
+var resumen_v97b=resumen;resumen=function(i){resumen_v97b.apply(this,arguments);var o=$('rsm'),s=D.sesiones[i];if(!o||!s)return;var L=rsItems(s);
+ o.querySelectorAll('.rse').forEach(function(card,j){var it=L[j];if(!it)return;card.querySelectorAll('tbody tr:not(.rsdet)').forEach(function(tr,k){var l=(it.logs||[])[k];if(!(l&&/NO HECHA/i.test(String(l[2]||''))))return;tr.classList.add('no97');tr.classList.remove('ok');var c=tr.querySelector('td i');if(c)c.textContent='–';
+  var cells=tr.querySelectorAll('td');cells.forEach(function(td,q){if(q>0&&/NO HECHA|^0$/i.test(td.textContent.trim()))td.textContent=q===1?'—':'no hecha'});var d=tr.nextElementSibling;var hc=d&&d.querySelector('.hc');if(hc)hc.innerHTML='<i>NO REALIZADA</i>Marcada como no hecha'})})};
 
 cargar();
 </script><script>
