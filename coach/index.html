@@ -308,6 +308,83 @@ i.fACUM{background:#2f9e6a}i.fTRAN{background:#e0a100}i.fREAL{background:#e25b45
 .p93b{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.p93ok{flex:1;border:0;border-radius:12px;padding:12px;font:bold 12px Arial;letter-spacing:.06em;color:#001a1f;background:linear-gradient(180deg,#7ff6ff,#00c7e0);cursor:pointer}.p93no{border:1px solid #5a1d2a;background:none;color:#ff8a9a;border-radius:12px;padding:12px;font:bold 11px Arial;cursor:pointer}
 .p93btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #1d6a75;background:radial-gradient(120% 140% at 0 0,rgba(0,229,255,.18),transparent 60%),#0b1214;color:#7ff6ff;border-radius:10px;padding:6px 11px;font:bold 11px Arial;cursor:pointer}
 .p93btn svg{width:17px;height:17px}.p93btn:hover{box-shadow:0 0 12px rgba(0,229,255,.3)}.cubig .p93btn{font-size:12.5px;padding:8px 13px;border-radius:12px}
+
+/* v95 · detector de fallos */
+.f95btn{position:relative;display:inline-flex;align-items:center;gap:6px;border:1px solid #6b4a12;background:radial-gradient(120% 140% at 0 0,rgba(255,176,32,.2),transparent 60%),#141009;color:#ffd27a;border-radius:10px;padding:6px 11px;font:bold 11px Arial;cursor:pointer}
+.f95btn svg{width:17px;height:17px}.f95btn:hover{box-shadow:0 0 12px rgba(255,176,32,.3)}
+.f95btn em{position:absolute;top:-7px;right:-7px;min-width:17px;height:17px;border-radius:9px;font:bold 10px/17px Arial;font-style:normal;text-align:center;padding:0 4px;color:#000;background:#ffb020;box-shadow:0 0 0 2px #000}
+.f95btn em.a{background:#ff4d6d;color:#fff}
+.f95{font:13px Arial;color:#e8eef0;min-width:min(680px,92vw)}
+.f95h{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:12px}.f95h b{font-size:17px;letter-spacing:.3px;display:block}.f95h small{display:block;color:#9aa7ab;margin-top:4px;line-height:1.4;max-width:520px}.f95h u{color:#ffd27a;text-decoration:none;border-bottom:1px dashed #ffd27a}
+.f95todos{flex:none;border:1px solid #2b3b40;background:#0d1416;color:#bfeff5;border-radius:9px;padding:7px 11px;font:bold 11px Arial;cursor:pointer}
+.f95f{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.f95c{display:inline-flex;align-items:center;gap:6px;border:1px solid #263236;background:#0b1012;color:#cfd8db;border-radius:20px;padding:5px 11px 5px 5px;font:bold 11px Arial;cursor:pointer;transition:transform .15s}
+.f95c em{font-style:normal;min-width:20px;height:20px;border-radius:10px;display:inline-grid;place-items:center;background:#1c262a;font-size:11px}
+.f95c.on{border-color:#7ff6ff;color:#fff;transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,229,255,.15)}
+.f95c-alto em{background:#ff4d6d;color:#fff}.f95c-medio em{background:#ffb020;color:#000}.f95c-info em{background:#3a4a50;color:#fff}
+.f95g{margin:14px 2px 6px;font:bold 10.5px Arial;letter-spacing:1px;color:#7ff6ff;text-transform:uppercase}
+.f95i{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;margin-bottom:6px;border-radius:12px;background:linear-gradient(180deg,#10171a,#0a0f11);border:1px solid #1d282c;transition:border-color .2s,box-shadow .2s}
+.f95i.sel{border-color:#59e68c;box-shadow:0 0 0 1px rgba(89,230,140,.35)}
+.f95d{flex:none;width:10px;height:10px;border-radius:50%;margin-top:5px}
+.f95-alto .f95d{background:#ff4d6d;box-shadow:0 0 10px #ff4d6d}.f95-medio .f95d{background:#ffb020;box-shadow:0 0 8px rgba(255,176,32,.7)}.f95-info .f95d{background:#6c7f86}
+.f95t{flex:1;min-width:0}.f95t b{font-size:13px}.f95t small{display:block;color:#7c8b90;font-size:11px;margin-top:1px}.f95t p{margin:5px 0 2px;color:#fff}.f95p{display:block;color:#9aa7ab;font-size:11.5px;line-height:1.4}
+.f95m{display:block;margin-top:6px;color:#6c7f86;font-size:11px;font-style:italic}
+.f95x{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:5px 10px 5px 6px;border-radius:8px;background:#0e1c14;border:1px solid #1f4a30;color:#9ff0bd;font:bold 11.5px Arial;cursor:pointer}
+.f95x input{display:none}.f95ck{width:16px;height:16px;border-radius:5px;border:2px solid #59e68c;display:inline-grid;place-items:center;transition:background .15s}
+.f95x input:checked+.f95ck{background:#59e68c}.f95x input:checked+.f95ck:after{content:'';width:4px;height:8px;border:solid #000;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.f95ig{flex:none;border:1px solid #263236;background:transparent;color:#7c8b90;border-radius:8px;padding:4px 8px;font:bold 10px Arial;cursor:pointer}.f95ig:hover{color:#fff;border-color:#4a5b60}
+.f95b{position:sticky;bottom:-1px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:12px 0 2px;margin-top:8px;background:linear-gradient(180deg,transparent,#000 30%)}
+.f95s{border:1px solid #2b3b40;background:#0d1416;color:#cfd8db;border-radius:10px;padding:9px 12px;font:bold 11px Arial;cursor:pointer}
+.f95ok{border:0;background:linear-gradient(180deg,#6dffa4,#2fbf68);color:#032;border-radius:10px;padding:9px 16px;font:bold 12px Arial;cursor:pointer;box-shadow:0 6px 18px rgba(89,230,140,.25)}
+.f95ok:disabled,.f95s:disabled{opacity:.35;cursor:default;box-shadow:none}
+.f95vac{display:grid;place-items:center;gap:6px;text-align:center;padding:34px 10px;color:#9aa7ab}.f95vac b{color:#fff;font-size:14px}.f95vac svg{width:40px;height:40px;color:#59e68c}
+.f95cg{display:flex;align-items:center;gap:6px;padding:30px 6px;color:#9aa7ab}.f95cg i{width:8px;height:8px;border-radius:50%;background:#ffb020;animation:f95p 1s infinite ease-in-out}.f95cg i:nth-child(2){animation-delay:.15s}.f95cg i:nth-child(3){animation-delay:.3s}.f95cg span{margin-left:8px}
+@keyframes f95p{0%,100%{transform:scale(.5);opacity:.4}50%{transform:scale(1);opacity:1}}
+.f95busy{opacity:.5;pointer-events:none}
+.f95cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.f95cli{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:1px solid #1d282c;background:linear-gradient(180deg,#10171a,#0a0f11);color:#fff;border-radius:12px;padding:11px 12px;font:13px Arial;cursor:pointer;transition:transform .15s,border-color .15s}
+.f95cli:hover{transform:translateY(-2px);border-color:#ffb020}.f95cli small{color:#ff9aac;font-size:11px}.f95cli span{display:flex;gap:4px}.f95cli span.ok{color:#59e68c;font-size:11px}
+.f95cli em{font-style:normal;min-width:20px;height:20px;border-radius:10px;display:inline-grid;place-items:center;font:bold 11px Arial}.f95cli em.a{background:#ff4d6d}.f95cli em.m{background:#ffb020;color:#000}.f95cli em.i{background:#3a4a50}
+@media (prefers-reduced-motion:reduce){.f95cg i{animation:none}.f95c,.f95cli{transition:none}}
+
+/* v95 · ajustar días */
+.d95btn{border-color:#1d6a75!important;background:radial-gradient(120% 140% at 0 0,rgba(0,229,255,.16),transparent 60%),#0b1214!important;color:#7ff6ff!important}
+.d95{font:13px Arial;color:#e8eef0;min-width:min(680px,92vw)}
+.d95sg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.d95sg button{flex:1;min-width:120px;border:1px solid #263236;background:#0b1012;color:#cfd8db;border-radius:10px;padding:9px 8px;font:bold 11px Arial;cursor:pointer;transition:all .15s}
+.d95sg button.on{border-color:#7ff6ff;color:#000;background:linear-gradient(180deg,#9ef8ff,#00b8d4);box-shadow:0 4px 14px rgba(0,229,255,.25)}
+.d95t{margin:16px 2px 7px;font:bold 10.5px Arial;letter-spacing:1px;color:#7ff6ff}
+.d95aj{margin:8px 0;padding:9px 11px;border-radius:10px;background:#1a1407;border:1px solid #4a3a12;color:#ffd27a;font-size:12px}.d95aj button{border:0;background:none;color:#ff9aac;text-decoration:underline;cursor:pointer;font:inherit}
+.d95ses{display:flex;flex-direction:column;gap:6px}
+.d95s{border-radius:12px;background:linear-gradient(180deg,#10171a,#0a0f11);border:1px solid #1d282c;transition:opacity .2s,border-color .2s}.d95s.off{border-color:#5a2230;opacity:.75}.d95s.hecha{opacity:.55}
+.d95sh{display:flex;align-items:center;gap:10px;padding:9px 10px}.d95sh>div{flex:1;min-width:0}.d95sh b{display:block;font-size:13px}.d95sh small{color:#8fa3a8;font-size:11px}.d95sh em{font-style:normal;color:#59e68c}.d95sh em.r{color:#ff8a9c}
+.d95sw{flex:none;width:38px;height:22px;border-radius:12px;border:0;background:#24363b;position:relative;cursor:pointer;padding:0}.d95sw i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#59e68c;transition:all .2s;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.d95sw.on{background:#4a1a26}.d95sw.on i{left:19px;background:#ff4d6d}.d95sw:disabled{opacity:.4;cursor:default}
+.d95ex{flex:none;border:1px solid #263236;background:transparent;color:#8fa3a8;border-radius:8px;padding:5px 8px;font:bold 10px Arial;cursor:pointer}
+.d95el{display:none;padding:0 10px 9px 58px}.d95s.ab .d95el{display:block}
+.d95e{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #141d20;cursor:pointer}.d95e input{display:none}.d95e span{flex:1;font-size:12px}.d95e small{color:#6f8287;font-size:10.5px}.d95e em{font-style:normal;font:bold 9.5px Arial;color:#6f8287;border:1px solid #263236;border-radius:6px;padding:2px 6px}
+.d95e.f span{text-decoration:line-through;color:#ff9aac}.d95e.f em{color:#000;background:#ff4d6d;border-color:#ff4d6d}
+.d95mx{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;color:#cfd8db;font-size:12px}.d95mx button{width:28px;height:28px;border-radius:8px;border:1px solid #263236;background:#0d1416;color:#fff;font-size:16px;cursor:pointer}.d95mx b{min-width:24px;text-align:center;font-size:15px}.d95mx small{flex-basis:100%;color:#6f8287;font-size:11px}
+.d95an{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;color:#cfd8db;font-size:12px}.d95an button{min-width:32px;height:30px;border-radius:8px;border:1px solid #263236;background:#0d1416;color:#fff;font:bold 12px Arial;cursor:pointer}.d95an button.on{background:#00b8d4;color:#000;border-color:#00b8d4}.d95an input{flex:1;min-width:140px;padding:8px 10px;border-radius:8px;border:1px solid #263236;background:#0b1012;color:#fff;font:13px Arial;text-transform:uppercase}
+.d95res{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.d95r{padding:10px;border-radius:12px;background:linear-gradient(180deg,#10171a,#0a0f11);border:1px solid #1d282c;animation:g95in .35s both}.d95r.nv{border-color:#00b8d4}
+.d95r b{display:block;font-size:12.5px}.d95r small{display:block;color:#8fa3a8;font-size:11px;margin-top:3px}
+.d95bar{display:block;height:4px;border-radius:3px;background:#1b2427;margin-top:6px;overflow:hidden}.d95bar i{display:block;height:100%;background:linear-gradient(90deg,#00e5ff,#59e68c)}
+.d95r ul{margin:6px 0 0;padding:0;list-style:none}.d95r li{font-size:11.5px;color:#cfd8db;padding:2px 0;display:flex;justify-content:space-between;gap:6px}.d95r li em{font-style:normal;color:#6f8287}.d95r li.mv{color:#7ff6ff}.d95r li.mv:before{content:'→ ';color:#00e5ff}
+.d95log{margin-top:10px;padding:10px 12px;border-radius:10px;background:#0b1012;border:1px solid #1d282c}.d95log p{margin:3px 0;color:#a9b6b9;font-size:12px}
+@keyframes g95in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* v95 · programador de cardio */
+.c95btn{border-color:#6b1f33!important;background:radial-gradient(120% 140% at 0 0,rgba(255,90,122,.18),transparent 60%),#140a0d!important;color:#ff9aac!important}
+.c95ob{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.c95ob button{text-align:left;border:1px solid #263236;background:linear-gradient(180deg,#10171a,#0a0f11);color:#e8eef0;border-radius:12px;padding:9px 10px;cursor:pointer;transition:all .15s}
+.c95ob button b{display:block;font:bold 12px Arial}.c95ob button small{display:block;color:#7c8b90;font-size:10.5px;margin-top:3px;line-height:1.3}
+.c95ob button.on{border-color:#ff5a7a;box-shadow:0 0 0 1px #ff5a7a,0 6px 16px rgba(255,90,122,.2);transform:translateY(-1px)}
+.c95r{display:flex;flex-wrap:wrap;gap:14px}.c95r>div{flex:1;min-width:200px}
+.c95sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}.c95sl button{text-align:left;border:1px solid #263236;background:#0b1012;color:#e8eef0;border-radius:10px;padding:8px 10px;cursor:pointer}.c95sl button b{display:block;font:bold 11.5px Arial}.c95sl button small{color:#7c8b90;font-size:10.5px}.c95sl button.on{border-color:#ff5a7a;background:#1a0d11}
+.c95tb{display:flex;flex-direction:column;gap:6px}
+.c95t{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;background:linear-gradient(180deg,#10171a,#0a0f11);border:1px solid #1d282c;border-left:3px solid #5a8dee;animation:g95in .35s both}
+.c95t.z2{border-left-color:#59e68c}.c95t.z3{border-left-color:#ffd23f}.c95t.z4{border-left-color:#ff8c1a}.c95t.z5{border-left-color:#ff3b3b}
+.c95z{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:800 11px Arial;color:#000;background:#5a8dee}.z2 .c95z{background:#59e68c}.z3 .c95z{background:#ffd23f}.z4 .c95z{background:#ff8c1a}.z5 .c95z{background:#ff3b3b;color:#fff}
+.c95t b{display:block;font-size:11px;letter-spacing:.8px;color:#9aa7ab}.c95t p{margin:2px 0;font-size:13px;color:#fff}.c95t small{display:block;color:#7fe9f5;font-size:11.5px}.c95t em{display:block;color:#a9b6b9;font-size:11px;margin-top:2px}
 </style></head><body>
 <div id="app"></div><div class="ov" id="ov"></div><div class="toast" id="toast"></div>
 <script>
@@ -1143,6 +1220,119 @@ var cuUn_v94=cuUn;cuUn=function(cl,q,u){if(q!=='k')return cuUn_v94.apply(this,ar
  CUP.un[cl]=CUP.un[cl]||{r:'reps',k:'kg'};CUP.un[cl].k=u;cuSave();var L=[];for(var k=0;k<it.ns;k++)if(P.v[k]!==String(it.plan.kg[k]==null?'':it.plan.kg[k]))L.push(['P',0,it.clave,k+1,'kg',P.v[k]]);try{hiRec(L)}catch(_){}L.forEach(function(x){it.plan.kg[x[3]-1]=x[5]});
  var g=enSigDe(it),st=cuPaso(it.ej);for(var k2=0;k2<g.kg.length;k2++)g.kg[k2]=un94Conv(g.kg[k2],cuUnK(g.kg[k2]),u,P.e1,st).v;
  if(L.length)enGuarda(L,'Carga en '+UN94N[u]);pintaEnt()};
+
+// ===== v95 · DETECTOR DE FALLOS (panel compartido: cuaderno, centro de mando, app de entrenador y ventana del menú)
+// F95.io = {scan(idc), fix(idc,ids), ign(idc,id,si), todos(), pop(html), cierra(), aviso(txt,err)}
+var F95={io:null,r:null,sel:{},ver:'todos',idc:'',vista:'uno'};
+var F95ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M11 8v3.2"/><circle cx="11" cy="13.8" r=".6" fill="currentColor"/></svg>';
+var F95N={alto:'Importante',medio:'Revisar',info:'Aviso'};
+function f95esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function f95Clave(k){var m=/^S(\d+)\|([A-Z]+)\|(\d+)$/.exec(k||'');if(!m)return k||'';var P={INTRO:'calentamiento',ACTIVACION:'activación',PRINCIPAL:'principal',CALMA:'vuelta a la calma'};return 'Sesión '+m[1]+' · '+(P[m[2]]||m[2].toLowerCase())+' '+m[3]}
+function f95Abrir(io,idc){F95.io=io;F95.idc=idc||'';F95.sel={};F95.vista='uno';io.pop('<div class="f95" id="f95w"><div class="f95cg"><i></i><i></i><i></i><span>Revisando el plan, la semana siguiente y lo que ve en su app…</span></div></div>');f95Cargar()}
+function f95Cargar(){var io=F95.io;io.scan(F95.idc).then(function(r){F95.r=r;F95.idc=r.id;F95.sel={};f95Pinta();f95Badge(r)}).catch(function(e){var w=document.getElementById('f95w');if(w)w.innerHTML='<div class="f95vac"><b>No he podido revisarlo</b><span>'+f95esc(e.message)+'</span></div>'})}
+function f95Pinta(){var w=document.getElementById('f95w');if(!w)return;var r=F95.r,L=r.L.filter(function(f){return F95.ver==='todos'?!f.ign:F95.ver==='ign'?f.ign:(!f.ign&&f.nivel===F95.ver)}),nsel=Object.keys(F95.sel).length,nfix=r.L.filter(function(f){return f.fix&&!f.ign}).length,nign=r.L.filter(function(f){return f.ign}).length;
+ var h='<div class="f95h"><div><b>Detector de fallos</b><small>'+f95esc(r.nom)+' · revisa el plan que ve, PLAN SEMANA si está abierto y las semanas que vienen. <u>No cambia nada</u> hasta que tú marques un arreglo y pulses CORREGIR.</small></div><button class="f95todos" onclick="f95Todos()">Todos mis clientes</button></div>';
+ h+='<div class="f95f">';[['todos','Todos',r.n.alto+r.n.medio+r.n.info],['alto',F95N.alto,r.n.alto],['medio',F95N.medio,r.n.medio],['info',F95N.info,r.n.info]].forEach(function(x){h+='<button class="f95c f95c-'+x[0]+(F95.ver===x[0]?' on':'')+'" onclick="F95.ver=\''+x[0]+'\';f95Pinta()"><em>'+x[2]+'</em>'+x[1]+'</button>'});if(nign)h+='<button class="f95c f95c-ign'+(F95.ver==='ign'?' on':'')+'" onclick="F95.ver=\'ign\';f95Pinta()"><em>'+nign+'</em>Ignorados</button>';h+='</div>';
+ if(!L.length)h+='<div class="f95vac ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><b>'+(F95.ver==='ign'?'No has ignorado nada':'Nada que revisar aquí')+'</b><span>'+(F95.ver==='todos'?'He revisado todas las series y no veo fallos.':'')+'</span></div>';
+ var g='';L.forEach(function(f){if(f.donde!==g){g=f.donde;h+='<p class="f95g">'+f95esc(g)+'</p>'}var on=!!F95.sel[f.id];
+  h+='<div class="f95i f95-'+f.nivel+(on?' sel':'')+'"><span class="f95d" title="'+F95N[f.nivel]+'"></span><div class="f95t"><b>'+f95esc(f.ej)+'</b><small>'+f95esc(f95Clave(f.clave))+'</small><p>'+f95esc(f.txt)+'</p><span class="f95p">'+f95esc(f.porque)+'</span>';
+  if(f.fix&&!f.ign)h+='<label class="f95x"><input type="checkbox" '+(on?'checked':'')+' onchange="f95Mar('+r.L.indexOf(f)+',this.checked)"><span class="f95ck"></span>'+f95esc(f.fixTxt)+'</label>';
+  else if(!f.fix&&!f.ign)h+='<span class="f95m">Esto lo tienes que decidir tú: no tiene arreglo automático.</span>';
+  h+='</div><button class="f95ig" title="'+(f.ign?'Volver a avisarme':'No volver a avisarme de esto')+'" onclick="f95Ign('+r.L.indexOf(f)+','+(f.ign?0:1)+')">'+(f.ign?'Avisar':'Ignorar')+'</button></div>'});
+ h+='<div class="f95b"><button class="f95s" onclick="f95MarcaAltos()"'+(nfix?'':' disabled')+'>Marcar los arreglos importantes</button><button class="f95s" onclick="f95Cargar()">Volver a revisar</button><button class="f95ok" onclick="f95Fix()"'+(nsel?'':' disabled')+'>CORREGIR '+(nsel?nsel+' MARCADO'+(nsel>1?'S':''):'MARCADOS')+'</button></div>';
+ w.innerHTML=h}
+function f95Mar(i,si){var id=F95.r.L[i].id;if(si)F95.sel[id]=1;else delete F95.sel[id];f95Pinta()}
+function f95MarcaAltos(){F95.r.L.forEach(function(f){if(f.fix&&!f.ign&&f.nivel==='alto')F95.sel[f.id]=1});f95Pinta()}
+function f95Fix(){var ids=Object.keys(F95.sel);if(!ids.length)return;var L=F95.r.L.filter(function(f){return F95.sel[f.id]}),t='Voy a cambiar '+ids.length+(ids.length>1?' casillas':' casilla')+':\n\n'+L.slice(0,12).map(function(f){return '· '+f.ej+' ('+f.donde+'): '+f.fixTxt}).join('\n')+(L.length>12?'\n…y '+(L.length-12)+' más':'')+'\n\nNada más se toca. ¿Lo corrijo?';if(!confirm(t))return;
+ var w=document.getElementById('f95w');if(w)w.classList.add('f95busy');F95.io.fix(F95.idc,ids).then(function(r){F95.r=r;F95.sel={};f95Pinta();f95Badge(r);var w2=document.getElementById('f95w');if(w2)w2.classList.remove('f95busy');F95.io.aviso('Corregido: '+r.hechos+(r.hechos===1?' casilla':' casillas')+(L.some(function(f){return f.src==='P'})?'. Lo de PLAN SEMANA se le manda al cliente al ENVIAR.':''));if(F95.io.hecho)F95.io.hecho()}).catch(function(e){var w2=document.getElementById('f95w');if(w2)w2.classList.remove('f95busy');F95.io.aviso(e.message,1)})}
+function f95Ign(i,si){var id=F95.r.L[i].id;F95.io.ign(F95.idc,id,si).then(function(r){F95.r=r;delete F95.sel[id];f95Pinta();f95Badge(r)}).catch(function(e){F95.io.aviso(e.message,1)})}
+function f95Todos(){var w=document.getElementById('f95w');if(!w)return;w.innerHTML='<div class="f95cg"><i></i><i></i><i></i><span>Revisando a todos tus clientes (puede tardar un poco)…</span></div>';F95.io.todos().then(function(L){var h='<div class="f95h"><div><b>Todos mis clientes</b><small>Pulsa un cliente para ver sus fallos.</small></div></div><div class="f95cl">';
+ L.sort(function(a,b){return ((b.n||{}).alto||0)-((a.n||{}).alto||0)||((b.n||{}).medio||0)-((a.n||{}).medio||0)}).forEach(function(c){var n=c.n||{alto:0,medio:0,info:0};h+='<button class="f95cli" onclick="F95.idc=\''+c.id+'\';F95.ver=\'todos\';f95Cargar()"><b>'+f95esc(c.nom)+'</b>'+(c.err?'<small>'+f95esc(c.err)+'</small>':(n.alto+n.medio+n.info?'<span>'+(n.alto?'<em class="a">'+n.alto+'</em>':'')+(n.medio?'<em class="m">'+n.medio+'</em>':'')+(n.info?'<em class="i">'+n.info+'</em>':'')+'</span>':'<span class="ok">Sin fallos</span>'))+'</button>'});
+ w.innerHTML=h+'</div>'}).catch(function(e){F95.io.aviso(e.message,1)})}
+function f95Badge(r){if(r&&r.L)window.F95LAST=r;var b=document.querySelectorAll('.f95btn em');var n=r&&r.n?r.n.alto+r.n.medio:0;for(var i=0;i<b.length;i++){b[i].textContent=n;b[i].style.display=n?'':'none';b[i].className=r.n.alto?'a':'m'}}
+function f95Boton(fn){var b=document.createElement('button');b.className='f95btn';b.type='button';b.title='Detector de fallos: te avisa de lo raro y solo corrige lo que aceptes';b.innerHTML=F95ICO+'FALLOS<em style="display:none"></em>';b.onclick=fn;return b}
+
+var F95IO_ADM={scan:function(i){return api('appAdmFallos95',i||ST.c.id)},fix:function(i,ids){return api('appAdmFallos95Fix',i||ST.c.id,ids)},ign:function(i,id,si){return api('appAdmFallos95Ign',i||ST.c.id,id,si)},todos:function(){return api('appAdmFallos95Todos')},
+ pop:function(h){enPop(h)},cierra:function(){enCierra()},aviso:function(t){toast(t)},hecho:function(){try{delete ENT[ST.c.id];if(ST.tab==='ent')tEnt()}catch(_){}}};
+var F95YA={};
+var pintaEnt_v95=pintaEnt;pintaEnt=function(){pintaEnt_v95.apply(this,arguments);var bar=document.querySelector('#cn .enbar'),d=enD();if(!bar||!d||d.solo)return;if(!bar.querySelector('.f95btn')){var b=f95Boton(function(){f95Abrir(F95IO_ADM,ST.c.id)});var p=bar.querySelector('.p93btn');if(p&&p.nextSibling)bar.insertBefore(b,p.nextSibling);else bar.appendChild(b)}
+ var id=ST.c&&ST.c.id;if(!id)return;if(F95YA[id])f95Badge(F95YA[id]);else{F95YA[id]={n:{alto:0,medio:0,info:0}};api('appAdmFallos95',id).then(function(r){F95YA[id]=r;if(ST.c&&ST.c.id===id)f95Badge(r)}).catch(function(){})}};
+
+// ===== v95 · AJUSTAR DÍAS DE UNA SEMANA (panel compartido: cuaderno y app de entrenador)
+// D95.io = {vista(cual), sim(cual,ops), ok(cual,ops), no(cual), pop(html), aviso(t,e), hecho()}
+var D95={io:null,v:null,cual:'act',ops:null,sim:null};
+var D95ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 15h6M12 12.5v5"/></svg>';
+function d95e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function d95Abrir(io){D95.io=io;D95.cual='act';io.pop('<div class="d95" id="d95w"><div class="f95cg"><i></i><i></i><i></i><span>Cargando la semana…</span></div></div>');d95Carga()}
+function d95Carga(){var w=document.getElementById('d95w');if(w)w.classList.add('f95busy');D95.io.vista(D95.cual).then(function(v){D95.v=v;D95.sim=null;var o=v.ops||{};D95.ops={quitar:(o.quitar||[]).slice(),fuera:(o.fuera||[]).slice(),modo:o.modo||'TODO',max:o.max||24,anadir:o.anadir||{modo:'NO'}};d95Pinta()}).catch(function(e){var w2=document.getElementById('d95w');if(w2){w2.classList.remove('f95busy');w2.innerHTML='<div class="f95vac"><b>No he podido cargar la semana</b><span>'+d95e(e.message)+'</span></div>'}})}
+function d95Seg(k,L,on){return '<div class="d95sg">'+L.map(function(x){return '<button class="'+(on===x[0]?'on':'')+'" onclick="'+k+'(\''+x[0]+'\')" title="'+d95e(x[2]||'')+'">'+x[1]+'</button>'}).join('')+'</div>'}
+function d95Pinta(){var w=document.getElementById('d95w');if(!w)return;w.classList.remove('f95busy');var v=D95.v,o=D95.ops,Q={};o.quitar.forEach(function(n){Q[n]=1});var F={};o.fuera.forEach(function(c){F[c]=1});
+ var h='<div class="f95h"><div><b>Ajustar los días de la semana</b><small>'+d95e(v.nom)+' · si no puede ir algún día, o quiere añadir uno. Lo que quites se reparte en los demás días sin pasarse de volumen.</small></div></div>';
+ h+=d95Seg('d95Cual',[['act','ESTA SEMANA ('+(D95.cual==='act'?v.sem:'la que ve')+')','La semana que tiene ahora en su app. Se cambia al momento.'],['sig','SEMANA SIGUIENTE'+(D95.cual==='sig'?' ('+v.sem+')':''),'Se guarda y se aplica sola cuando empiece esa semana.']],D95.cual);
+ if(v.ops)h+='<div class="d95aj"><b>Esta semana ya tiene un ajuste.</b> Puedes cambiarlo o <button onclick="d95No()">quitarlo y dejarla como estaba</button></div>';
+ h+='<p class="d95t">1 · ¿QUÉ DÍAS NO PUEDE IR?</p><div class="d95ses">'+v.ses.map(function(s){var off=!!Q[s.n];return '<div class="d95s'+(off?' off':'')+(s.hecha?' hecha':'')+'"><div class="d95sh"><button class="d95sw'+(off?' on':'')+'" '+(s.hecha?'disabled title="Ya ha entrenado este día"':'onclick="d95Q('+s.n+')"')+'><i></i></button><div><b>Sesión '+s.n+(s.nombre?' · '+d95e(s.nombre):'')+'</b><small>'+s.items.length+' ejercicios · '+s.sets+' series'+(s.hecha?' · <em>ya entrenada</em>':off?' · <em class="r">no puede ir</em>':'')+'</small></div><button class="d95ex" onclick="this.closest(\'.d95s\').classList.toggle(\'ab\')">EJERCICIOS</button></div><div class="d95el">'+
+  s.items.map(function(it){var f=!!F[it.clave];return '<label class="d95e'+(f?' f':'')+'"><input type="checkbox" '+(f?'checked':'')+' onchange="d95F(\''+it.clave+'\',this.checked)"'+(s.hecha?' disabled':'')+'><span>'+d95e(it.ej)+'</span><small>'+it.ns+' × '+(it.g?d95e(it.g.toLowerCase()):'')+(it.ais?' · aislamiento':'')+'</small><em>quitar</em></label>'}).join('')+'</div></div>'}).join('')+'</div>';
+ h+='<p class="d95t">2 · ¿QUÉ HAGO CON LO QUE SE QUITA?</p>'+d95Seg('d95Modo',[['TODO','REPARTIR TODO','Todo el trabajo de los días quitados pasa a los otros días.'],['BASICOS','SOLO LOS BÁSICOS','Se reparten los ejercicios multiarticulares; los de aislamiento se quedan fuera.'],['NADA','NO REPARTIR','Se quita y ya está: semana más ligera.']],o.modo)+
+  '<div class="d95mx"><span>Máximo de series por sesión</span><button onclick="d95Max(-2)">−</button><b>'+o.max+'</b><button onclick="d95Max(2)">+</button><small>Además, nunca más de 10 series de un mismo músculo en un día.</small></div>';
+ h+='<p class="d95t">3 · ¿AÑADE UN DÍA?</p>'+d95Seg('d95An',[['NO','NO'],['COPIA','COPIA DE UNA SESIÓN','Un día más igual que otra sesión.'],['REPARTE','REPARTIR LO QUE HAY','Un día nuevo con trabajo que se quita de los días más cargados (sale más corto cada día).']],o.anadir.modo||'NO');
+ if(o.anadir.modo==='COPIA')h+='<div class="d95an">Copiar la sesión '+v.ses.map(function(s){return '<button class="'+(+o.anadir.de===s.n?'on':'')+'" onclick="D95.ops.anadir.de='+s.n+';D95.sim=null;d95Pinta()">'+s.n+'</button>'}).join('')+'</div>';
+ if(o.anadir.modo&&o.anadir.modo!=='NO')h+='<div class="d95an">Nombre del día <input value="'+d95e(o.anadir.titulo||'')+'" placeholder="DÍA EXTRA" oninput="D95.ops.anadir.titulo=this.value;D95.sim=null"></div>';
+ if(D95.sim){var S=D95.sim;h+='<p class="d95t">ASÍ QUEDA LA SEMANA '+S.sem+'</p><div class="d95res">'+S.ses.map(function(s){var a=(v.ses.find(function(x){return x.n===s.n})||{}).sets;return '<div class="d95r'+(s.nueva?' nv':'')+'"><b>Sesión '+s.n+(s.nombre?' · '+d95e(s.nombre):'')+'</b><span class="d95bar"><i style="width:'+Math.min(100,s.sets/Math.max(1,o.max)*100)+'%"></i></span><small>'+(a!=null&&a!==s.sets?a+' → ':'')+s.sets+' series</small><ul>'+s.items.map(function(it){return '<li class="'+(it.mov?'mv':'')+'">'+d95e(it.ej)+' <em>'+it.ns+'</em></li>'}).join('')+'</ul></div>'}).join('')+'</div><div class="d95log">'+S.log.map(function(l){return '<p>'+d95e(l)+'</p>'}).join('')+'</div>'}
+ h+='<div class="f95b"><button class="f95s" onclick="d95Sim()">VER CÓMO QUEDA</button><button class="f95ok" onclick="d95Ok()"'+(D95.sim?'':' disabled title="Primero pulsa VER CÓMO QUEDA"')+'>APLICAR</button></div>';
+ w.innerHTML=h}
+function d95Cual(c){if(c===D95.cual)return;D95.cual=c;d95Carga()}
+function d95Q(n){var i=D95.ops.quitar.indexOf(n);if(i>-1)D95.ops.quitar.splice(i,1);else D95.ops.quitar.push(n);D95.sim=null;d95Pinta()}
+function d95F(c,si){var i=D95.ops.fuera.indexOf(c);if(si&&i<0)D95.ops.fuera.push(c);if(!si&&i>-1)D95.ops.fuera.splice(i,1);D95.sim=null;d95Pinta();var w=document.getElementById('d95w');var el=w&&w.querySelector('input[onchange*="'+c+'"]');if(el){var s=el.closest('.d95s');if(s)s.classList.add('ab')}}
+function d95Modo(m){D95.ops.modo=m;D95.sim=null;d95Pinta()}
+function d95Max(d){D95.ops.max=Math.max(12,Math.min(40,(+D95.ops.max||24)+d));D95.sim=null;d95Pinta()}
+function d95An(m){D95.ops.anadir={modo:m,de:(D95.ops.anadir||{}).de||(D95.v.ses[0]||{}).n,titulo:(D95.ops.anadir||{}).titulo||''};D95.sim=null;d95Pinta()}
+function d95Sim(){var w=document.getElementById('d95w');if(w)w.classList.add('f95busy');D95.io.sim(D95.cual,D95.ops).then(function(r){D95.sim=r;d95Pinta();var x=document.querySelector('#d95w .d95res');if(x)x.scrollIntoView({behavior:'smooth',block:'start'})}).catch(function(e){if(w)w.classList.remove('f95busy');D95.io.aviso(e.message,1)})}
+function d95Ok(){if(!D95.sim)return;if(!confirm(D95.cual==='act'?'Se cambia ya la semana '+D95.sim.sem+' en su app. Lo que ya ha apuntado no se toca. ¿Aplico el ajuste?':'Se guarda y se aplicará solo cuando empiece la semana '+D95.sim.sem+'. ¿Lo guardo?'))return;var w=document.getElementById('d95w');if(w)w.classList.add('f95busy');
+ D95.io.ok(D95.cual,D95.ops).then(function(r){D95.io.aviso(r.msg);if(D95.io.hecho)D95.io.hecho();d95Carga()}).catch(function(e){if(w)w.classList.remove('f95busy');D95.io.aviso(e.message,1)})}
+function d95No(){if(!confirm('¿Quito el ajuste y dejo la semana como estaba?'))return;var w=document.getElementById('d95w');if(w)w.classList.add('f95busy');D95.io.no(D95.cual).then(function(r){D95.io.aviso(r.msg);if(D95.io.hecho)D95.io.hecho();d95Carga()}).catch(function(e){if(w)w.classList.remove('f95busy');D95.io.aviso(e.message,1)})}
+function d95Boton(fn){var b=document.createElement('button');b.className='f95btn d95btn';b.type='button';b.title='Ajustar los días de una semana: quitar o añadir días y repartir el trabajo';b.innerHTML=D95ICO+'DÍAS';b.onclick=fn;return b}
+
+// ===== v95 · PROGRAMADOR DE CARDIO (panel compartido)
+var C95={io:null,v:null,o:{nivel:'SIMPLE',obj:'BASE',mod:'CARRERA',min:45,sem:1,slot:1},g:null};
+var C95ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg>';
+function c95Abrir(io){C95.io=io;C95.g=null;io.pop('<div class="d95" id="c95w"><div class="f95cg"><i></i><i></i><i></i><span>Cargando su cardio…</span></div></div>');io.vista().then(function(v){C95.v=v;var p=v.perfil||{};if(p.lthr||p.ftp||p.ritmo)C95.o.nivel='PRO';var dep=String(p.deporte||'').toUpperCase();if(/CICLISMO/.test(dep))C95.o.mod='BICI';else if(/NATACI/.test(dep))C95.o.mod='NADO';else if(/REMO/.test(dep))C95.o.mod='REMO';var lib=v.huecos.filter(function(h){return !h.tramos})[0];C95.o.slot=lib?lib.n:1;c95Pinta()}).catch(function(e){var w=document.getElementById('c95w');if(w)w.innerHTML='<div class="f95vac"><b>No he podido cargarlo</b><span>'+d95e(e.message)+'</span></div>'})}
+function c95Set(k,v){C95.o[k]=v;C95.g=null;c95Pinta()}
+function c95Pinta(){var w=document.getElementById('c95w');if(!w)return;w.classList.remove('f95busy');var v=C95.v,o=C95.o,p=v.perfil||{};
+ var h='<div class="f95h"><div><b>Programar cardio</b><small>'+d95e(v.nom)+' · resistencia y velocidad. Eliges el objetivo y te monto la sesión con calentamiento, bloque principal y vuelta a la calma.</small></div></div>';
+ h+='<p class="d95t">NIVEL</p>'+d95Seg('c95Niv',[['SIMPLE','SIMPLE · SALUD','Se guía por sensaciones (RPE, si puede hablar). Para quien no compite.'],['PRO','PRO · ATLETA','Zonas por FC umbral, ritmo, potencia o split. Para deportistas con datos.']],o.nivel);
+ if(o.nivel==='PRO'&&!(p.lthr||p.fcmax||p.edad||p.ritmo||p.ftp))h+='<div class="d95aj">Su PERFIL de PLAN CARDIO está vacío: los objetivos de FC y ritmo saldrán en blanco hasta que lo rellenes.</div>';
+ h+='<p class="d95t">OBJETIVO DE LA SESIÓN</p><div class="c95ob">'+v.obj.map(function(x){return '<button class="'+(o.obj===x.k?'on':'')+'" onclick="c95Set(\'obj\',\''+x.k+'\')" title="'+d95e(x.d)+'"><b>'+d95e(x.n)+'</b><small>'+d95e(x.d.split('. ')[0])+'</small></button>'}).join('')+'</div>';
+ h+='<p class="d95t">MODALIDAD</p><div class="d95an">'+v.mods.filter(function(m){return m!=='OTRO'}).map(function(m){return '<button class="'+(o.mod===m?'on':'')+'" onclick="c95Set(\'mod\',\''+m+'\')">'+d95e(m)+'</button>'}).join('')+'</div>';
+ h+='<div class="c95r"><div><p class="d95t">TIEMPO DISPONIBLE</p><div class="d95mx"><button onclick="c95Set(\'min\','+Math.max(15,o.min-5)+')">−</button><b>'+o.min+"'"+'</b><button onclick="c95Set(\'min\','+Math.min(150,o.min+5)+')">+</button></div></div>'+
+  '<div><p class="d95t">SEMANA DEL BLOQUE</p><div class="d95an">'+[1,2,3,4].map(function(s){return '<button class="'+(o.sem===s?'on':'')+'" onclick="c95Set(\'sem\','+s+')" title="'+(s===4?'Descarga: 30 % menos':'Semana '+s+': sube un poco respecto a la anterior')+'">'+s+(s===4?' · DESC.':'')+'</button>'}).join('')+'</div></div></div>';
+ h+='<p class="d95t">DÓNDE LA PONGO</p><div class="c95sl">'+v.huecos.map(function(x){return '<button class="'+(o.slot===x.n?'on':'')+'" onclick="c95Set(\'slot\','+x.n+')"><b>CARDIO '+x.n+'</b><small>'+(x.tramos?d95e(x.titulo||'Con '+x.tramos+' tramos')+' · se sustituye':'vacío')+'</small></button>'}).join('')+'</div>';
+ if(C95.g){var g=C95.g;h+='<p class="d95t">ASÍ QUEDA · '+d95e(g.titulo)+'</p><div class="c95tb">'+g.tramos.map(function(t){return '<div class="c95t z'+(t.zona||'').replace('Z','')+'"><span class="c95z">'+d95e(t.zona||'')+'</span><div><b>'+d95e(t.tramo)+'</b><p>'+d95e(t.ej)+'</p><small>'+[t.reps?t.reps+' ×':'',t.trab,t.rec?'rec. '+t.rec+(t.trec?' '+t.trec.toLowerCase():''):'',o.nivel==='PRO'&&t.fc?'FC '+t.fc:'',o.nivel==='PRO'&&t.obj?t.obj:''].filter(Boolean).map(d95e).join(' · ')+'</small>'+(t.notas?'<em>'+d95e(t.notas)+'</em>':'')+'</div></div>'}).join('')+'</div><div class="d95log">'+g.why.map(function(l){return '<p>'+d95e(l)+'</p>'}).join('')+(g.nota?'<p><b>Nota para el cliente:</b> '+d95e(g.nota)+'</p>':'')+'</div>'}
+ h+='<div class="f95b"><button class="f95s" onclick="c95Sim()">VER LA SESIÓN</button><button class="f95ok" onclick="c95Ok()"'+(C95.g?'':' disabled title="Primero pulsa VER LA SESIÓN"')+'>GUARDAR EN CARDIO '+o.slot+'</button></div>';
+ w.innerHTML=h}
+function c95Niv(n){c95Set('nivel',n)}
+function c95Sim(){var w=document.getElementById('c95w');if(w)w.classList.add('f95busy');C95.io.sim(C95.o).then(function(g){C95.g=g;c95Pinta();var x=document.querySelector('#c95w .c95tb');if(x)x.scrollIntoView({behavior:'smooth',block:'start'})}).catch(function(e){if(w)w.classList.remove('f95busy');C95.io.aviso(e.message,1)})}
+function c95Ok(){var x=C95.v.huecos[C95.o.slot-1];if(x&&x.tramos&&!confirm('CARDIO '+C95.o.slot+' ya tiene una sesión ('+(x.titulo||x.tramos+' tramos')+'). ¿La sustituyo?'))return;var w=document.getElementById('c95w');if(w)w.classList.add('f95busy');
+ C95.io.ok(C95.o).then(function(r){C95.io.aviso(r.msg);return C95.io.vista()}).then(function(v){C95.v=v;C95.g=null;c95Pinta()}).catch(function(e){if(w)w.classList.remove('f95busy');C95.io.aviso(e.message,1)})}
+function c95Boton(fn){var b=document.createElement('button');b.className='f95btn c95btn';b.type='button';b.title='Programar cardio: resistencia y velocidad, nivel simple o pro';b.innerHTML=C95ICO+'CARDIO';b.onclick=fn;return b}
+
+// ===== v95 · UNIDAD DE CARGA según el estilo de planificación (kg o %1RM), automática o elegida
+var P93UN={AUTO:'AUTOMÁTICA',KG:'SIEMPRE KG','%':'SIEMPRE %1RM'};
+var p93Cfg_v95=p93Cfg;p93Cfg=function(c){var o=p93Cfg_v95.apply(this,arguments);o.un=(c&&c.un)||'AUTO';return o};
+try{if(typeof P93TIP==='object'){P93TIP['un:AUTO']='<b>Automática</b>Las sesiones de FUERZA y POTENCIA (y los macrociclos por bloques o conjugado con objetivo de fuerza) van en %1RM, que es como se programa la carga en fuerza. El resto, en kg, que es más fácil de seguir.';P93TIP['un:KG']='<b>Siempre kg</b>Todas las cargas en kilos.';P93TIP['un:%']='<b>Siempre %1RM</b>Todas las cargas en porcentaje del 1RM estimado con lo que ha levantado. Si un ejercicio no tiene datos para estimarlo, se queda en kg.'}}catch(e){}
+var p93Pinta_v95=p93Pinta;p93Pinta=function(){p93Pinta_v95.apply(this,arguments);var w=document.getElementById('p93w');if(!w||!P93E)return;var c=P93E.c,ss=w.querySelectorAll('.p93s'),ref=null;ss.forEach(function(s){var t=s.querySelector('.p93t');if(t&&/MICROCICLO/.test(t.textContent))ref=s});
+ var h='<div class="p93s"><div class="p93t">UNIDAD DE CARGA<small>kg o %1RM en las tablas</small></div><div class="p93g">'+Object.keys(P93UN).map(function(k){return p93Bt('un:'+k,P93UN[k],(c.un||'AUTO')===k,"P93E.c.un='"+k+"'")}).join('')+'</div></div>';
+ if(ref)ref.insertAdjacentHTML('afterend',h);else{var f=ss[ss.length-1];if(f)f.insertAdjacentHTML('afterend',h)}};
+function u95Usa(C,n){var u=C.un||'AUTO';if(u==='%')return true;if(u==='KG')return false;var q=(C.ses||{})['S'+n],t=String(q&&typeof q==='object'?(q.tipo||q.t||''):q||'').toUpperCase();if(/FUERZA$|^FUERZA|POTENCIA/.test(t)&&!/RESISTENCIA/.test(t))return true;var mo=String((C.macro||{}).modelo||'').toUpperCase(),ob=String(C.obj||'').toUpperCase();return /BLOQUES|CONJUGADO/.test(mo)&&/FUERZA/.test(ob)}
+var p93Semana_v95=p93Semana;p93Semana=function(d,cg){var m=p93Semana_v95.apply(this,arguments);try{if(!(cg&&cg.p93&&Object.keys(cg.p93).length))return m;var C=p93Cfg(cg.p93);
+ (d.ses||[]).forEach(function(s,si){var pct=u95Usa(C,s.n!=null?s.n:si+1);(s.items||[]).forEach(function(it){var o=m[it.clave];if(!o||!o.kg)return;var e1=0;try{e1=un94E1(it)}catch(_){}if(!e1)return;var st=2.5;try{st=cuPaso(it.ej)}catch(_){}var cambio=0;
+  o.kg=o.kg.map(function(v){var t=String(v==null?'':v).trim(),x=p90n(t);if(pct&&!/%/.test(t)&&x>0){cambio=1;return Math.round(x/e1*100)+'%'}if(!pct&&/%/.test(t)&&x>0){cambio=1;return p90fm(Math.round(e1*x/100/st)*st)}return v});
+  if(cambio)o.why=(o.why?o.why+' · ':'')+(pct?'Carga en %1RM (1RM estimado ≈ '+p90fm(Math.round(e1))+' kg) según el estilo de planificación':'Carga en kg (1RM estimado ≈ '+p90fm(Math.round(e1))+' kg)')})})}catch(e){}return m};
+
+var D95IO_ADM={vista:function(c){return api('appAdmDias95',ST.c.id,c)},sim:function(c,o){return api('appAdmDias95Sim',ST.c.id,c,o)},ok:function(c,o){return api('appAdmDias95Ok',ST.c.id,c,o)},no:function(c){return api('appAdmDias95No',ST.c.id,c)},pop:function(h){enPop(h)},aviso:function(t){toast(t)},hecho:function(){try{delete ENT[ST.c.id]}catch(_){}}};
+var C95IO_ADM={vista:function(){return api('appAdmCardio95',ST.c.id)},sim:function(o){return api('appAdmCardio95Sim',ST.c.id,o)},ok:function(o){return api('appAdmCardio95Ok',ST.c.id,o)},pop:function(h){enPop(h)},aviso:function(t){toast(t)}};
+var pintaEnt_v95b=pintaEnt;pintaEnt=function(){pintaEnt_v95b.apply(this,arguments);var bar=document.querySelector('#cn .enbar'),d=enD();if(!bar||!d||d.solo)return;var f=bar.querySelector('.f95btn:not(.d95btn):not(.c95btn)');
+ if(!bar.querySelector('.d95btn')){var b=d95Boton(function(){d95Abrir(D95IO_ADM)});if(f&&f.nextSibling)bar.insertBefore(b,f.nextSibling);else bar.appendChild(b)}
+ if(!bar.querySelector('.c95btn')){var c=c95Boton(function(){c95Abrir(C95IO_ADM)});var x=bar.querySelector('.d95btn');if(x&&x.nextSibling)bar.insertBefore(c,x.nextSibling);else bar.appendChild(c)}};
 function enCierra(){var o=$('enov');if(o)o.classList.remove('on')}
 function enPopVal(el){window.ENEL=el;enPop('<h3>¿Seguro?</h3><p>'+esc(enValida(el))+'</p><button class="enop pr" onclick="enCierra();ENEL.focus();ENEL.select()"><b>Corregirlo</b><small>Cambia el valor de esta casilla</small></button><button class="enop" onclick="enDejar()"><b>Dejarlo así</b><small>Se queda marcada en morado y te lo seguiré recordando</small></button>'+(cuOkCnt(el.dataset.c,String(el.value).trim(),enD().semana)>=1?'<button class="enop" onclick="enNoAvisar()"><b>No avisarme más de este valor</b><small>Ya lo has dejado así esta semana</small></button>':''))}
 function enNoAvisar(){var el=window.ENEL,v=String(el.value).trim(),k='siempre|'+el.dataset.c+'|'+v.toUpperCase();ENCF.ok[k]=1;api('appAdmEntConfig',{okKey:k,okOn:1}).catch(function(){});enCierra();enMarca(el);el.classList.remove('ok2');toast('No te avisaré más de «'+v+'»')}
