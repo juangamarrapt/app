@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612151705';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612151744';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -5849,7 +5849,7 @@ function decTog(e){if(e)e.stopPropagation();DECM=(DECM+1)%3;lsS('kt_decm',DECM);
 var pm_v73=pm;pm=function(k,c,d){if(DECM&&c==='k'){var e=$('k'+k);if(e){e.value=fk(Math.max(0,Math.round((num(e.value)+(d>0?1:-1)*DECS[DECM])*100)/100));return}}return pm_v73(k,c,d)};
 var rsPm_v73=rsPm;rsPm=function(b,d){var w=b.parentNode,inp=w&&w.querySelector('input');if(DECM&&inp&&(+inp.getAttribute('data-c')===1||+inp.getAttribute('data-c')===2)){var n=num(inp.value);inp.value=fk(Math.max(0,Math.round((n+d*DECS[DECM])*100)/100));inp.classList.remove('rsfl');void inp.offsetWidth;inp.classList.add('rsfl');vib(4);return}return rsPm_v73(b,d)};
 (function(){var tm=null,iv=null,held=0;var para=function(){clearTimeout(tm);clearInterval(iv);tm=iv=null};
- document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('button.pm,button.rspm');if(!b)return;held=0;para();tm=setTimeout(function(){var n=0,vel=140;held=1;var paso=function(){b.click();n++;if(n===8||n===20){clearInterval(iv);vel=n===8?90:55;iv=setInterval(paso,vel)}};iv=setInterval(paso,vel)},420)},true);
+ document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('button.pm,button.rspm');if(!b)return;if(b.closest('.d85h'))return;held=0;para();tm=setTimeout(function(){var n=0,vel=140;held=1;var paso=function(){b.click();n++;if(n===8||n===20){clearInterval(iv);vel=n===8?90:55;iv=setInterval(paso,vel)}};iv=setInterval(paso,vel)},420)},true);
  ['pointerup','pointercancel','pointerleave'].forEach(function(t){document.addEventListener(t,function(e){if(tm||iv){para();if(held){var b=e.target.closest&&e.target.closest('button.pm,button.rspm');if(b){var f=function(ev){ev.stopPropagation();ev.preventDefault();b.removeEventListener('click',f,true)};b.addEventListener('click',f,true);setTimeout(function(){b.removeEventListener('click',f,true)},300)}}}},true)})})();
 var resumen_v73=resumen;resumen=function(i){resumen_v73.apply(this,arguments);var o=$('rsm');if(!o)return;o.querySelectorAll('.rsed').forEach(function(r){if(!r.querySelector('.decb'))r.insertAdjacentHTML('afterbegin','<button type="button" class="decb'+(DECM?' on':'')+'" onclick="decTog(event)">'+decLab()+'</button>')})};
 // ¿CÓMO ESTÁS HOY?: se puede arrastrar el dedo por los números y queda más claro
@@ -6097,7 +6097,7 @@ function discos85(tot,tipo){tot=Math.max(0,num(tot)||0);tipo=tipo||btGuardado();
  var lis=PLACAS.filter(function(p){return cuenta[p[0]]}).map(function(p){return '<div class="dl85"><span>'+cuenta[p[0]]+'×</span><i style="--c:'+p[1]+'"><b>'+fk(p[0])+'</b></i><small>'+fk(p[0])+' kg</small></div>'}).join('');
  var bt=BTIPOS.map(function(b){var on=b[0]===tipo;return '<button class="bt85'+(on?' on':'')+'" onclick="discos85(window.DTOT,\''+b[0]+'\')" data-tip="'+esc(b[3])+'">'+btMini(b[0])+'<b>'+b[1]+'</b><small>'+(b[0]==='pro'?fk(btPro())+' kg':fk(b[2])+' kg')+'</small></button>'}).join('');
  $('mb').innerHTML='<div class="d87h"><b>DISCOS POR LADO</b><button onclick="cerrar()" aria-label="Cerrar">×</button></div><div class="d85">'+
-  '<div class="d85h"><button class="pm" onclick="d85T(-2.5)" aria-label="Menos peso">−</button><div><small>PESO TOTAL</small><input id="d85t" inputmode="decimal" value="'+fk(tot)+'" style="width:'+(String(fk(tot)).length*0.68+0.4)+'em" onchange="d85T(0,this.value)"><em>kg</em></div><button class="pm" onclick="d85T(2.5)" aria-label="Más peso">+</button></div>'+
+  '<div class="d85h"><button class="pm" onclick="d85Paso(-1)" data-dir="-1" aria-label="Menos peso">−</button><div><small>PESO TOTAL</small><input id="d85t" inputmode="decimal" value="'+fk(tot)+'" style="width:'+(String(fk(tot)).length*0.68+0.4)+'em" onchange="d85T(0,this.value)"><em>kg</em></div><button class="pm" onclick="d85Paso(1)" data-dir="1" aria-label="Más peso">+</button></div>'+
   '<div class="d85l">TIPO DE BARRA <span>· mantén pulsado para saber para qué sirve</span></div><div class="bt85w">'+bt+'</div>'+
   (tipo==='pro'?'<div class="d85p"><span>¿Cuánto crees que pesa tu barra?</span><button class="pm" onclick="d85P(-0.5)">−</button><input id="d85p" inputmode="decimal" value="'+fk(btPro())+'" onchange="d85P(0,this.value)"><em>kg</em><button class="pm" onclick="d85P(0.5)">+</button></div>':'')+
   (lado<0?'<div class="sug" style="margin-top:12px">El peso total es menor que la barra ('+fk(bar)+' kg).</div>':discosSVG(u)+
@@ -6294,6 +6294,15 @@ function c3dDesdeCuerpo(){var m={},ley=null,tit='TU CUERPO EN 3D',p=PRO||{};
  c3dAbrir({marca:m,titulo:tit,leyenda:Object.keys(m).length?ley:null})}
 var cuerpoUI_v87=cuerpoUI;cuerpoUI=function(){return '<button class="c3db" onclick="c3dDesdeCuerpo()"><span class="c3di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8.5 4.9v9.8L12 21.6l-8.5-4.9V6.9z"/><path d="M12 12l8.5-5M12 12v9.6M12 12L3.5 7"/></svg></span><span><b>VER MI CUERPO EN 3D</b><small>Gíralo, acércate y toca cada músculo</small></span><em>›</em></button>'+cuerpoUI_v87.apply(this,arguments)};
 // ===== v89 · DISCOS: el peso total sube poco a poco (de 0,5 en 0,5) con su brillo; si mantienes pulsado, cada vez más rápido
+
+// ===== v93 · DISCOS: un toque = un salto pequeño (el doble del disco más pequeño que tengas); si mantienes, acelera poco a poco hasta un límite
+function d85Step(){var d=discosDisp().map(Number).filter(function(x){return x>0}),m=d.length?Math.min.apply(null,d):1.25;return Math.round(m*2*100)/100}
+var D92={t:0,n:0,held:0,skip:0};
+function d85Paso(dir){if(D92.skip){D92.skip=0;return}d85T(dir*d85Step())}
+(function(){var stop=function(){clearTimeout(D92.t);D92.t=0};
+ document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('.d85h .pm');if(!b)return;var dir=+b.getAttribute('data-dir')||1;stop();D92.n=0;D92.held=0;
+  var tick=function(){D92.held=1;D92.n++;d85T(dir*d85Step());D92.t=setTimeout(tick,Math.max(70,Math.round(320*Math.pow(.88,D92.n))))};D92.t=setTimeout(tick,480)},true);
+ ['pointerup','pointercancel'].forEach(function(ev){document.addEventListener(ev,function(){var was=D92.held;stop();D92.held=0;if(was){D92.skip=1;setTimeout(function(){D92.skip=0},450)}},true)})})();
 var D89={run:0,shown:0,target:0,last:0};
 d85T=function(d,v){var e=$('d85t');if(!e){d85T_v87(d,v);return}var from=D89.run?D89.shown:num(e.value),base=D89.run?D89.target:num(e.value);
  d85T_v87(0,v!=null?v:Math.max(0,Math.round((base+d)*100)/100));var e2=$('d85t');if(!e2)return;var to=num(e2.value);D89.target=to;if(from===to){D89.run=0;return}

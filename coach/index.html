@@ -292,6 +292,22 @@ body.ajz-c #app{zoom:.88}body.ajz-g #app{zoom:1.14}
 #ex90t b.r{color:#ff7a8a}#ex90t b.m{color:#c79bff}#ex90t b.a{color:#ffcf6b}#ex90t b.g{color:#59e68c}
 .fch90{font-weight:normal;letter-spacing:.02em;opacity:.85;text-transform:none}
 .ajsegw{flex-wrap:wrap;gap:3px}.ajsegw button{white-space:nowrap}
+.p93{max-height:78vh;overflow:auto;padding-right:4px}
+.p93h b{display:block;font:900 15px Arial;letter-spacing:.14em;color:#7ff6ff}.p93h small{display:block;color:#8fa9ad;font-size:12px;margin:3px 0 8px}
+.p93s{border:1px solid #1b2f34;border-radius:14px;padding:10px 12px;margin:8px 0;background:#0b1214}
+.p93t{font:bold 11px Arial;letter-spacing:.12em;color:#ffcf6b;margin-bottom:7px}.p93t small{font-weight:normal;letter-spacing:0;color:#7d9599;margin-left:8px}
+.p93l{font:bold 10px Arial;letter-spacing:.1em;color:#7d9599;margin:9px 0 5px}
+.p93g{display:flex;flex-wrap:wrap;gap:5px}
+.p93o{border:1px solid #1f3a40;background:#0f1a1d;color:#9fb4b8;border-radius:9px;padding:6px 9px;font:bold 10.5px Arial;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.p93s>.p93o{margin:0 5px 5px 0}
+.p93o:hover{border-color:#00e5ff}.p93o.on{background:#00e5ff;color:#001a1f;border-color:#00e5ff}
+.p93n{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:#9fb4b8}.p93n span{min-width:150px}.p93n b{color:#fff;min-width:150px;text-align:center}.p93n button{width:30px;height:30px;border-radius:9px;border:1px solid #24464e;background:#0f1a1d;color:#7fe9f5;font-size:16px;cursor:pointer}
+.p93tl{display:flex;gap:2px;margin-top:10px}.p93tl i{flex:1;height:16px;border-radius:3px;background:#24464e}.p93tl i.hoy{outline:2px solid #fff;outline-offset:1px}
+.p93lg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:11px;color:#9fb4b8}.p93lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}.p93lg i.hoy{background:none;border:2px solid #fff}
+i.fACUM{background:#2f9e6a}i.fTRAN{background:#e0a100}i.fREAL{background:#e25b45}i.fDESC{background:#4a6a72}i.fTAPE{background:#8e6be0}i.fCOMP{background:#ff3d71}i.fHIPE{background:#2f9e6a}i.fFUER{background:#e0a100}i.fPOTE{background:#e25b45}i.fONDU{background:#1fa3c7}i.fCONJ{background:#1fa3c7}i.fGENE{background:#1fa3c7}i.fREAD{background:#3fbf9f}
+.p93b{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.p93ok{flex:1;border:0;border-radius:12px;padding:12px;font:bold 12px Arial;letter-spacing:.06em;color:#001a1f;background:linear-gradient(180deg,#7ff6ff,#00c7e0);cursor:pointer}.p93no{border:1px solid #5a1d2a;background:none;color:#ff8a9a;border-radius:12px;padding:12px;font:bold 11px Arial;cursor:pointer}
+.p93btn{display:inline-flex;align-items:center;gap:6px;border:1px solid #1d6a75;background:radial-gradient(120% 140% at 0 0,rgba(0,229,255,.18),transparent 60%),#0b1214;color:#7ff6ff;border-radius:10px;padding:6px 11px;font:bold 11px Arial;cursor:pointer}
+.p93btn svg{width:17px;height:17px}.p93btn:hover{box-shadow:0 0 12px rgba(0,229,255,.3)}.cubig .p93btn{font-size:12.5px;padding:8px 13px;border-radius:12px}
 </style></head><body>
 <div id="app"></div><div class="ov" id="ov"></div><div class="toast" id="toast"></div>
 <script>
@@ -618,7 +634,9 @@ function prg90(it,cfg0){var C=p90cfg(cfg0),P=C.P,o={reps:[],kg:[],rir:[],desc:[]
  for(var k=0;k<ns;k++){var pr=String(it.plan.reps[k]||''),pk=p90n(it.plan.kg[k]),pir=p90rir(it.plan.rir[k]),key=pr+'|'+it.plan.kg[k]+'|'+it.plan.rir[k];if(ref===null)ref=key;else if(key!==ref)recta=false;
   var R=p90R(pr),h=(it.hecho||[])[k]||['','',''],r=p90n(h[0]),hk=p90n(h[1]),dr=p90rir(h[2]),conf=1;
   if(shift&&R.length)o.reps[k]=p90shift(pr,shift);
+  var TG=cfg0&&cfg0.tgt;if(TG&&TG.reps&&TG.reps[k])o.reps[k]=TG.reps[k];
   var tR=p90R(o.reps[k]),tir=isNaN(pir)?2:pir;if(sig&&sig.rir!==''&&sig.rir!=null&&!isNaN(+sig.rir)){tir=+sig.rir;if(String(it.plan.rir[k]).trim()!=='')o.rir[k]=p90rirTxt(it.plan.rir[k],tir)}
+  if(TG&&TG.rir&&!isNaN(TG.rir[k])){tir=TG.rir[k];o.rir[k]=String(it.plan.rir[k]).trim()!==''&&!/APROX|DROP/i.test(it.plan.rir[k])?p90rirTxt(it.plan.rir[k],tir):(/APROX|DROP/i.test(it.plan.rir[k])?it.plan.rir[k]:p90fm(tir))}
   if(!R.length||/"|seg|%|lb|nivel|banda/i.test(pr+String(it.plan.kg[k]))||!(hk>0)||!(r>0)){prop.push(null);continue}
   if(isNaN(dr)){dr=tir;conf=.5}
   if(pk>0&&(hk>pk*1.6||hk<pk*.4)){prop.push(null);why.push('S'+(k+1)+': los kilos apuntados ('+p90fm(hk)+') no cuadran con el plan, no los uso');continue}
@@ -628,7 +646,7 @@ function prg90(it,cfg0){var C=p90cfg(cfg0),P=C.P,o={reps:[],kg:[],rir:[],desc:[]
   if(desc){var f=sig&&cur&&+sig.carga&&+cur.carga?(+sig.carga)/(+cur.carga):.88;nw=hk*Math.max(.85,Math.min(.92,f));mot='descarga';}
   else{var sobra=cap-needCur,eq=hk*p90pct(needT)/p90pct(cap);
    if(C.per==='MANTENER'){nw=sobra<-1?eq:hk;mot=sobra<-1?'le costó':'mantener'}
-   else if(sobra<-.5){nw=Math.max(hk*ex*.9,eq);mot='le costó más de lo previsto'}
+   else if(cap<lo+(isNaN(pir)?2:pir)-.5||(C.per!=='DOBLE PROGRESIÓN'&&sobra<-1)){nw=Math.max(hk*ex*.9,eq);mot='le costó más de lo previsto'}
    else if(dr<P.rmin){nw=hk*ex;mot='fue más cerca del fallo de lo que pide '+P.t.toLowerCase()}
    else if(C.per==='DOBLE PROGRESIÓN'&&r>=hi&&sobra>=0&&P.up>0){nw=Math.max(hk+st,Math.min(eq,hk*(1+P.up)));if(nw>eq+st*.2)nw=hk;mot=nw>hk?'llegó arriba del rango con el RIR pedido':'llegó arriba pero muy justo'}
    else if(sobra<(P.sobra||1)){nw=hk*ex;mot=sobra>=.5?'le sobró poco':'justo en el objetivo'}
@@ -644,7 +662,7 @@ function prg90(it,cfg0){var C=p90cfg(cfg0),P=C.P,o={reps:[],kg:[],rir:[],desc:[]
   why.push('Series rectas: mando la más exigente (S'+(peor.k+1)+': '+p90fm(peor.r)+'×'+p90fm(peor.hk)+' kg a RIR '+p90fm(peor.dr)+', '+peor.mot+') → '+(mn>peor.hk?'sube a ':mn<peor.hk?'baja a ':'se queda en ')+p90fm(mn)+' kg')}
  else vals.forEach(function(x){o.kg[x.k]=p90fm(x.kg);why.push('S'+(x.k+1)+': '+p90fm(x.r)+'×'+p90fm(x.hk)+' a RIR '+p90fm(x.dr)+' ('+x.mot+') → '+p90fm(x.kg)+' kg')});
  if(vals.some(function(x){return x.sube}))why.push('Con '+P.t.toLowerCase()+' primero se suben repeticiones: que intente 1 más con el mismo peso');
- if(sig&&+sig.series&&cur&&+cur.series&&Math.abs(sig.series/cur.series-1)>.05)why.push('El mesociclo pide ×'+p90fm(Math.round(sig.series/cur.series*10)/10)+' series: ajústalas con + SERIE / − SERIE');
+ if(sig&&!ms.syn&&+sig.series&&cur&&+cur.series&&Math.abs(sig.series/cur.series-1)>.05)why.push('El mesociclo pide ×'+p90fm(Math.round(sig.series/cur.series*10)/10)+' series: ajústalas con + SERIE / − SERIE');
  o.why=(vals.length?'':'Sin registros con kilos: se queda como el plan. ')+why.join(' · ');o.modelo=P90PER[C.per]+' · '+P.t+(sig?' · próxima semana: '+String(sig.tipo||'').toLowerCase():'');
  var e1=0;vals.forEach(function(x){var e=x.hk*(1+(x.r+x.dr)/30);if(e>e1)e1=e});if(e1){o.e1=Math.round(e1*10)/10;o.pc=[];for(var q=0;q<ns;q++){var kq=p90n(o.kg[q]);o.pc[q]=kq>0?Math.round(100*kq/o.e1):''}}
  var p0=typeof prog0==='function'?prog0:typeof enProg0==='function'?enProg0:null;if(!vals.length&&p0){var b=p0(it);o.reps=b.reps}
@@ -727,8 +745,7 @@ var DZU=0;function dzU(t){DZU++;return t.replace(/id="(\w+)"/g,'id="$1_d'+DZU+'"
 function dz90Monta(){if(dz$('md90'))return;var d=document.createElement('div');d.id='md90';d.className='md90';d.innerHTML='<div class="mb90" id="mb90"></div>';d.addEventListener('click',function(e){if(e.target===d)dz90Cierra()});document.body.appendChild(d)}
 function dz90Cierra(){var d=dz$('md90');if(d)d.className='md90'}
 function dz90Tips(){var w=dz$('mb90');if(!w)return;w.querySelectorAll('[data-tip]').forEach(function(b){b.title=b.getAttribute('data-tip')});w.querySelectorAll('[data-tip]').forEach(function(b){if(b._t)return;b._t=1;var lp=0;b.addEventListener('touchstart',function(){clearTimeout(lp);lp=setTimeout(function(){b._lp=1;ex90Show(b,'<b class="g">'+dzE((b.querySelector('b')||b).textContent)+'</b><p>'+dzE(b.getAttribute('data-tip'))+'</p>')},450)},{passive:true});['touchend','touchmove','touchcancel'].forEach(function(ev){b.addEventListener(ev,function(){clearTimeout(lp);if(b._lp){b._lp=0;setTimeout(function(){ex90Show(document.body,'')},1600)}},{passive:true})})});
- w.querySelectorAll('.d85h .pm').forEach(function(b){if(b._h)return;b._h=1;var t=0,iv=0,n=0,para=function(){clearTimeout(t);clearInterval(iv);t=iv=0};
-  b.addEventListener('pointerdown',function(){n=0;para();t=setTimeout(function(){iv=setInterval(function(){n++;b.click();if(n===10||n===25){clearInterval(iv);iv=setInterval(function(){n++;b.click()},n>20?45:80)}},140)},420)});['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,para)})})}
+ }
 // los ejercicios de la sesión que llevan barra con discos
 function dz90Lista(items){return (items||[]).map(function(it,i){var t=barTipo({ej:it.ej});if(!t)return null;var kg=0;(it.plan.kg||[]).some(function(v){var x=dzN(v);if(x>0&&!/%|lb|nivel|banda/i.test(String(v))){kg=x;return true}});return {i:i,ej:it.ej,t:t,kg:kg}}).filter(Boolean)}
 function dz90Abre(items,j){dz90Monta();var L=dz90Lista(items);if(!L.length)return;var x=L[Math.max(0,Math.min(L.length-1,+j||0))];window.DZ90L=L;discos85(x.kg||60,x.t);
@@ -766,7 +783,7 @@ function discos85(tot,tipo){tot=Math.max(0,dzN(tot)||0);tipo=tipo||btGuardado();
  var lis=PLACAS.filter(function(p){return cuenta[p[0]]}).map(function(p){return '<div class="dl85"><span>'+cuenta[p[0]]+'×</span><i style="--c:'+p[1]+'"><b>'+dzF(p[0])+'</b></i><small>'+dzF(p[0])+' kg</small></div>'}).join('');
  var bt=BTIPOS.map(function(b){var on=b[0]===tipo;return '<button class="bt85'+(on?' on':'')+'" onclick="discos85(window.DTOT,\''+b[0]+'\')" data-tip="'+dzE(b[3])+'">'+btMini(b[0])+'<b>'+b[1]+'</b><small>'+(b[0]==='pro'?dzF(btPro())+' kg':dzF(b[2])+' kg')+'</small></button>'}).join('');
  dz$('mb90').innerHTML='<div class="d87h"><b>DISCOS POR LADO</b><button onclick="dz90Cierra()" aria-label="Cerrar">×</button></div><div class="d85">'+
-  '<div class="d85h"><button class="pm" onclick="d85T(-2.5)" aria-label="Menos peso">−</button><div><small>PESO TOTAL</small><input id="d85t" inputmode="decimal" value="'+dzF(tot)+'" style="width:'+(String(dzF(tot)).length*0.68+0.4)+'em" onchange="d85T(0,this.value)"><em>kg</em></div><button class="pm" onclick="d85T(2.5)" aria-label="Más peso">+</button></div>'+
+  '<div class="d85h"><button class="pm" onclick="d85Paso(-1)" data-dir="-1" aria-label="Menos peso">−</button><div><small>PESO TOTAL</small><input id="d85t" inputmode="decimal" value="'+dzF(tot)+'" style="width:'+(String(dzF(tot)).length*0.68+0.4)+'em" onchange="d85T(0,this.value)"><em>kg</em></div><button class="pm" onclick="d85Paso(1)" data-dir="1" aria-label="Más peso">+</button></div>'+
   '<div class="d85l">TIPO DE BARRA <span>· mantén pulsado para saber para qué sirve</span></div><div class="bt85w">'+bt+'</div>'+
   (tipo==='pro'?'<div class="d85p"><span>¿Cuánto crees que pesa tu barra?</span><button class="pm" onclick="d85P(-0.5)">−</button><input id="d85p" inputmode="decimal" value="'+dzF(btPro())+'" onchange="d85P(0,this.value)"><em>kg</em><button class="pm" onclick="d85P(0.5)">+</button></div>':'')+
   (lado<0?'<div class="sug" style="margin-top:12px">El peso total es menor que la barra ('+dzF(bar)+' kg).</div>':discosSVG(u)+
@@ -831,6 +848,15 @@ function dz87(u,tipo){var W=360,H=236,FY=208,h='',T=tipo||'oly';
 function discosSVG(u){return dz87(u,window.DBT||'oly')}
 var d85T_v87=d85T;d85T=function(d,v){var a=dzN((dz$('d85t')||{}).value);d85T_v87.apply(this,arguments);var e=dz$('d85t');if(!e)return;var b=dzN(e.value);if(a===b)return;var t0=null;e.classList.remove('d87g');void e.offsetWidth;e.classList.add('d87g');
  var f=function(ts){if(!t0)t0=ts;var q=Math.min(1,(ts-t0)/650),k=1-Math.pow(1-q,3),x=a+(b-a)*k+(q<1?Math.sin(q*26)*(1-q)*Math.min(2.5,Math.abs(b-a)*.25):0);e.value=dzF(Math.round(x*10)/10);if(q<1)requestAnimationFrame(f);else e.value=dzF(b)};requestAnimationFrame(f)};
+
+// ===== v93 · DISCOS: un toque = un salto pequeño (el doble del disco más pequeño que tengas); si mantienes, acelera poco a poco hasta un límite
+function d85Step(){var d=discosDisp().map(Number).filter(function(x){return x>0}),m=d.length?Math.min.apply(null,d):1.25;return Math.round(m*2*100)/100}
+var D92={t:0,n:0,held:0,skip:0};
+function d85Paso(dir){if(D92.skip){D92.skip=0;return}d85T(dir*d85Step())}
+(function(){var stop=function(){clearTimeout(D92.t);D92.t=0};
+ document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('.d85h .pm');if(!b)return;var dir=+b.getAttribute('data-dir')||1;stop();D92.n=0;D92.held=0;
+  var tick=function(){D92.held=1;D92.n++;d85T(dir*d85Step());D92.t=setTimeout(tick,Math.max(70,Math.round(320*Math.pow(.88,D92.n))))};D92.t=setTimeout(tick,480)},true);
+ ['pointerup','pointercancel'].forEach(function(ev){document.addEventListener(ev,function(){var was=D92.held;stop();D92.held=0;if(was){D92.skip=1;setTimeout(function(){D92.skip=0},450)}},true)})})();
 var D89={run:0,shown:0,target:0,last:0};
 d85T=function(d,v){var e=dz$('d85t');if(!e){d85T_v87(d,v);return}var from=D89.run?D89.shown:dzN(e.value),base=D89.run?D89.target:dzN(e.value);
  d85T_v87(0,v!=null?v:Math.max(0,Math.round((base+d)*100)/100));var e2=dz$('d85t');if(!e2)return;var to=dzN(e2.value);D89.target=to;if(from===to){D89.run=0;return}
@@ -932,6 +958,165 @@ aj90Monta=function(bar,A){if(!bar||bar.querySelector('.aj90b'))return;aj90Z();va
  p.addEventListener('touchmove',function(){clearTimeout(lp)},{passive:true});
  var b=document.createElement('button');b.className='aj90b'+(AJ90.o?' on':'');b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>AJUSTES';
  b.onclick=aj90T;var f=bar.firstElementChild;if(f&&f.nextSibling)bar.insertBefore(b,f.nextSibling);else bar.appendChild(b);bar.appendChild(p)};
+// ===== v93 · MOTOR DE PROGRAMACIÓN COMPLETO: macrociclo → mesociclo → microciclo → tipo de sesión → ejercicio
+// Decide cada semana TODAS las variables: carga, repeticiones, series, RIR, descanso, tempo, densidad y técnicas.
+// Reglas basadas en la evidencia (metaanálisis y revisiones) y siempre explicadas; tú tienes la última palabra.
+var P93SES={
+ 'FUERZA':{t:'Fuerza',rc:'4-6',ra:'6-8',rir:[3,1],dc:180,da:120,tempo:''},
+ 'HIPERTROFIA':{t:'Hipertrofia',rc:'6-10',ra:'10-15',rir:[3,0],dc:150,da:90,tempo:''},
+ 'POTENCIA':{t:'Potencia',rc:'3-5',ra:'5-6',rir:[4,3],dc:180,da:120,tempo:'20X0'},
+ 'METABÓLICA':{t:'Metabólica / densidad',rc:'12-15',ra:'15-20',rir:[2,0],dc:75,da:45,tempo:''},
+ 'FUERZA-RESISTENCIA':{t:'Fuerza-resistencia',rc:'12-15',ra:'15-25',rir:[3,1],dc:60,da:45,tempo:''},
+ 'TÉCNICA':{t:'Técnica',rc:'5-8',ra:'8-12',rir:[4,3],dc:120,da:90,tempo:'3110'},
+ 'READAPTACIÓN':{t:'Readaptación',rc:'8-12',ra:'10-15',rir:[4,2],dc:90,da:60,tempo:'3030'}};
+var P93MAC={'':'Sin macrociclo','LINEAL':'Lineal tradicional','BLOQUES':'Por bloques','ONDULANTE':'Ondulante','CONJUGADO':'Conjugado','FLEXIBLE':'Flexible / autorregulado'};
+var P93VOL={P:[10,20],S:[8,20],L:[10,20],T:[4,12],R:[0,10],X:[6,14],B:[6,14],F:[0,8],A:[4,12],O:[0,8],Q:[10,20],D:[0,10],U:[10,20],I:[8,16],G:[6,14]};
+var P93TEC={DROP:'Drop set',RP:'Rest-pause',MYO:'Myo-reps',CLUSTER:'Clusters',PAUSA:'Pausas',EXC:'Excéntrica lenta',PARC:'Parciales en estiramiento',SS:'Superseries antagonistas',ISO:'Isometrías',BFR:'Oclusión (BFR)'};
+var P93DEF={obj:'',nivel:'INTERMEDIO',macro:{modelo:'',sem:12,ini:0,fin:''},meso:{len:4,desc:'AMBAS',tdesc:'AMBAS',prog:'AUTO'},micro:{ond:'NINGUNA'},ses:{},
+ vars:{carga:1,reps:1,series:1,rir:1,desc:1,tempo:1,dens:1,tec:1},tec:{DROP:1,RP:1,MYO:1,CLUSTER:1,PAUSA:1,EXC:1,PARC:1,SS:1,ISO:1,BFR:0}};
+function p93Cfg(c){c=c||{};var o=JSON.parse(JSON.stringify(P93DEF));['obj','nivel'].forEach(function(k){if(c[k]!=null)o[k]=c[k]});['macro','meso','micro','ses','vars','tec'].forEach(function(k){if(c[k])for(var q in c[k])o[k][q]=c[k][q]});return o}
+// fases del macrociclo semana a semana
+function p93Fases(c){var m=c.macro||{},n=Math.max(4,Math.min(52,+m.sem||12)),L=Math.max(3,Math.min(6,+(c.meso||{}).len||4)),obj=String(c.obj||'').toUpperCase(),F=[];
+ var push=function(t,k){for(var i=0;i<k&&F.length<n;i++)F.push(t)},bloque=function(t){push(t,L);if((c.meso||{}).desc!=='REACTIVA'&&(c.meso||{}).desc!=='NINGUNA')push('DESCARGA',1)};
+ var md=m.modelo||'';if(/READAPT/.test(obj)){while(F.length<n){bloque('READAPTACIÓN')}return F}
+ if(md==='BLOQUES'){var seq=/POTENCIA/.test(obj)?['ACUMULACIÓN','TRANSMUTACIÓN','REALIZACIÓN']:/FUERZA M/.test(obj)?['ACUMULACIÓN','TRANSMUTACIÓN','REALIZACIÓN']:['ACUMULACIÓN','ACUMULACIÓN','TRANSMUTACIÓN'];var i=0;while(F.length<n){bloque(seq[i%seq.length]);i++}}
+ else if(md==='LINEAL'){var s2=/POTENCIA/.test(obj)?['HIPERTROFIA','FUERZA','POTENCIA']:/FUERZA/.test(obj)?['HIPERTROFIA','FUERZA','FUERZA']:['HIPERTROFIA','HIPERTROFIA','FUERZA'];var j=0;while(F.length<n){bloque(s2[Math.min(j,s2.length-1)]);j++}}
+ else while(F.length<n)bloque(md==='ONDULANTE'?'ONDULANTE':md==='CONJUGADO'?'CONJUGADO':'GENERAL');
+ if(m.fin){var w=+m.fin-(+m.ini||0);if(w>0&&w<=n){F[w-1]='COMPETICIÓN';if(w>=2)F[w-2]='TAPER';if(w>=3&&F[w-3]!=='DESCARGA')F[w-3]='TAPER';F.length=w}}
+ return F}
+// tipo de sesión por defecto según la fase y el objetivo
+function p93Tipo(fase,obj,ond,si,wi){obj=String(obj||'').toUpperCase();
+ if(/READAPT/.test(obj))return 'READAPTACIÓN';if(/T[ÉE]CNICA/.test(obj))return 'TÉCNICA';
+ var rot=function(L){return L[si%L.length]};
+ if(ond==='SEMANAL'&&!/DESCARGA|TAPER|COMPET/.test(fase))si=wi||0;if(fase==='ONDULANTE'||ond==='DIARIA'||ond==='SEMANAL')return rot(/POTENCIA/.test(obj)?['FUERZA','POTENCIA','HIPERTROFIA']:/FUERZA/.test(obj)?['FUERZA','HIPERTROFIA','POTENCIA']:/RESIST|RECOMP/.test(obj)?['HIPERTROFIA','METABÓLICA','FUERZA']:['HIPERTROFIA','FUERZA','METABÓLICA']);
+ if(fase==='CONJUGADO')return rot(['FUERZA','POTENCIA','HIPERTROFIA']);
+ if(fase==='ACUMULACIÓN')return /RESIST/.test(obj)?'FUERZA-RESISTENCIA':'HIPERTROFIA';
+ if(fase==='TRANSMUTACIÓN')return /POTENCIA/.test(obj)&&si%2?'POTENCIA':'FUERZA';
+ if(fase==='REALIZACIÓN'||fase==='TAPER'||fase==='COMPETICIÓN')return /POTENCIA/.test(obj)?'POTENCIA':/HIPERTROF|RECOMP/.test(obj)?'HIPERTROFIA':'FUERZA';
+ if(fase==='HIPERTROFIA'||fase==='FUERZA'||fase==='POTENCIA')return fase;
+ if(/FUERZA-RES/.test(obj))return 'FUERZA-RESISTENCIA';if(/FUERZA/.test(obj))return 'FUERZA';if(/POTENCIA/.test(obj))return 'POTENCIA';return 'HIPERTROFIA'}
+function p93Secs(v){v=String(v||'').trim();var m=v.match(/^(\d+(?:[.,]\d+)?)\s*('|min)/i);if(m)return Math.round(p90n(m[1])*60);m=v.match(/^(\d+)\s*("|''|s)/i);if(m)return +m[1];var x=p90n(v);return isNaN(x)?0:(x<=10?x*60:x)}
+function p93Desc(s){s=Math.round(s/15)*15;return s>=120&&s%60===0?(s/60)+"'":s>=90&&s%30===0&&s%60?(Math.floor(s/60)+"'30\""):s+'"'}
+// cuánto le faltó en su peor serie respecto al mínimo que pedías (reps hechas + RIR real − (reps mínimas + RIR pedido))
+function p93Falta(it){var w=null;(it.hecho||[]).forEach(function(h,k){if(!h)return;var r=p90n(h[0]),dr=p90rir(h[2]),R=p90R(it.plan.reps[k]||''),pr=p90rir(it.plan.rir[k]);if(!(r>0)||!R.length)return;if(isNaN(dr))dr=isNaN(pr)?2:pr;var f=r+dr-(Math.min.apply(null,R)+(isNaN(pr)?2:pr));if(w===null||f<w)w=f});return w}
+function p93R(t){var m=String(t).match(/(\d+)\s*-\s*(\d+)/);return m?[+m[1],+m[2]]:[+t,+t]}
+// toda la semana siguiente a la vez (hace falta para repartir las series por músculo y las superseries)
+function p93Semana(d,cg){var CFG=cg&&cg.p93&&Object.keys(cg.p93).length?1:0,C=p93Cfg(cg&&cg.p93),out={},why={},VR=(cg&&cg.vol)||{},obj=C.obj||String(cg&&cg.fase||'');
+ var sig=+(d.semana||0)+1,fases=C.macro.modelo?p93Fases(C):null,fi=fases?Math.max(0,sig-(+C.macro.ini||sig)):0,fase=fases?(fases[Math.min(fi,fases.length-1)]||'GENERAL'):'';
+ var ms=cg&&cg.meso,mesoT=ms&&ms.sig?String(ms.sig.tipo||'').toUpperCase():'';
+ var pos=0,len=1;if(fases){var a=fi;while(a>0&&fases[a-1]===fase)a--;var b=fi;while(b+1<fases.length&&fases[b+1]===fase)b++;pos=fi-a;len=b-a+1}else if(ms&&ms.sig){pos=ms.actual+1;len=ms.n-1}
+ var deload=fase==='DESCARGA'||/DESCARGA/.test(mesoT),taper=fase==='TAPER'||fase==='COMPETICIÓN';
+ // fatiga: si le costó en la mitad o más de los ejercicios principales → descarga reactiva (si la permites)
+ var tot=0,cost=0;(d.ses||[]).forEach(function(s){s.items.forEach(function(it){if(it.parte!=='PRINCIPAL')return;var f=p93Falta(it);if(f===null)return;tot++;if(f<=-2)cost++})});
+ var reac=!deload&&tot>=3&&cost/tot>=.5&&(C.meso.desc==='REACTIVA'||C.meso.desc==='AMBAS');if(reac)deload=true;
+ var V={};(d.ses||[]).forEach(function(s){s.items.forEach(function(it){if(it.parte!=='PRINCIPAL')return;(it.zon||[]).forEach(function(z,i){V[z]=(V[z]||0)+(i?.5:1)*(it.ns||0)})})});
+ var masSerie={};if(C.vars.series&&!deload&&!taper&&pos>0&&((C.meso.prog==='VOLUMEN')||(C.meso.prog==='AUTO'&&/ACUMUL|HIPERTROF|GENERAL|ONDUL/.test(fase||'HIPERTROFIA')))){
+  Object.keys(V).forEach(function(z){var r=VR[z]||P93VOL[z]||[8,16];if(V[z]+1>r[1])return;var best=null;(d.ses||[]).forEach(function(s){s.items.forEach(function(it){if(it.parte!=='PRINCIPAL'||(it.zon||[])[0]!==z||(it.ns||0)>=6)return;var f=p93Falta(it);if(f!==null&&f<-1)return;if(!best||it.aisla&&!best.aisla)best=it})});if(best)masSerie[best.clave]=1})}
+ if(!CFG){(d.ses||[]).forEach(function(s){s.items.forEach(function(it){var o=prg90(it,{per:cg&&cg.per,meso:cg&&cg.meso,fase:obj});o.ns=it.ns;out[it.clave]=o})});return out}
+ (d.ses||[]).forEach(function(s,si){var tipo=(C.ses['S'+s.n]&&C.ses['S'+s.n]!=='AUTO')?C.ses['S'+s.n]:(C.macro.modelo||C.micro.ond!=='NINGUNA'||(cg&&cg.meso)?p93Tipo(fase||'',obj,C.micro.ond,si,sig):'');if(tipo==='MIXTA')tipo='';var T=P93SES[tipo]||null,ssL=0,prevSS=null;
+  s.items.forEach(function(it,ii){var princ=it.parte==='PRINCIPAL',comp=!it.aisla,ns0=it.ns||1,msg=[];
+   var tR=[],tRir=[];for(var k=0;k<6;k++){tR.push(it.plan.reps[k]||it.plan.reps[ns0-1]||'');tRir.push(NaN)}
+   if(T&&princ&&C.vars.reps){var band=comp?T.rc:T.ra,B=p93R(band),R=p90R(it.plan.reps[0]||''),lo=R.length?Math.min.apply(null,R):NaN,hi=R.length?Math.max.apply(null,R):NaN;
+    if(isNaN(lo)||hi<B[0]-1||lo>B[1]+1){for(var q=0;q<6;q++)tR[q]=band;msg.push(T.t+': '+band+' reps')}}
+   if(T&&princ&&C.vars.rir){var rr=T.rir,rp=C.meso.prog==='AUTO'||C.meso.prog==='INTENSIDAD',rv=!rp?Math.round((rr[0]+rr[1])/2):len>1?Math.round(rr[0]-(rr[0]-rr[1])*Math.min(1,pos/Math.max(1,len-1))):rr[0];if(comp&&tipo!=='FUERZA')rv=Math.max(1,rv);if(deload)rv=Math.min(5,rr[0]+1);if(taper)rv=Math.max(rr[1],2);for(var q2=0;q2<6;q2++)tRir[q2]=rv;msg.push('RIR '+rv)}
+   var perX=C.meso.prog==='REPETICIONES'?'DOBLE PROGRESIÓN':C.meso.prog==='CARGA'?'LINEAL':(cg&&cg.per)||(C.macro.modelo==='LINEAL'?'LINEAL':C.macro.modelo==='ONDULANTE'?'ONDULANTE':C.macro.modelo==='BLOQUES'?'BLOQUES':C.macro.modelo?'AUTORREGULADA':'');
+   var o=prg90(it,{per:perX,meso:deload?{syn:1,cur:{carga:100,series:1,reps:0},sig:{tipo:'DESCARGA',carga:C.meso.tdesc==='VOLUMEN'?100:88,series:.5,reps:0,rir:''}}:(cg&&cg.meso),fase:obj,tgt:princ&&(T||deload)?{reps:tR,rir:tRir}:null});
+   if(deload&&C.meso.tdesc==='VOLUMEN'){o.kg=(it.plan.kg||[]).slice(0,ns0)}
+   var ns=ns0;if(princ&&C.vars.series){if(deload||taper){ns=Math.max(1,Math.round(ns0*(deload?.5:.6)));if(ns!==ns0)msg.push((deload?'descarga':'afinamiento')+': '+ns+' series')}else if(masSerie[it.clave]){ns=Math.min(6,ns0+1);msg.push('+1 serie (volumen de '+(it.zon||[])[0]+' por debajo de su máximo)')}}
+   ['reps','kg','rir','desc','tempo'].forEach(function(c){var A=o[c]||[];while(A.length<ns)A.push(A[A.length-1]||'');A.length=ns;o[c]=A});o.ns=ns;
+   if(T&&princ&&C.vars.desc){var tg=comp?T.dc:T.da;if((C.vars.dens||tipo==='METABÓLICA')&&!deload&&pos>0&&(tipo==='METABÓLICA'||tipo==='FUERZA-RESISTENCIA'))tg=Math.max(comp?60:30,tg-15*pos);var cur=p93Secs(it.plan.desc[0]);
+    if(!cur||Math.abs(cur-tg)/tg>.3){for(var q3=0;q3<ns;q3++)o.desc[q3]=p93Desc(tg);msg.push('descanso '+p93Desc(tg))}}
+   var nota='',ss='',tend=it.tend||[],est=tend.length>=3&&!(tend[tend.length-1]>Math.max.apply(null,tend.slice(0,-1))*1.005);
+   if(princ&&C.vars.tempo&&T&&T.tempo&&(tipo!=='POTENCIA'||comp)){for(var q4=0;q4<ns;q4++)o.tempo[q4]=T.tempo;msg.push('tempo '+T.tempo)}
+   if(princ&&!deload&&!taper&&C.vars.tec){var al=C.tec,last=ns-1,rot=(sig+ii)%3;
+    if(est&&C.vars.tempo&&(al.EXC||al.PAUSA)&&!(T&&T.tempo)){var ex=al.EXC&&(rot!==1||!al.PAUSA);for(var q5=0;q5<ns;q5++)o.tempo[q5]=ex?'4010':'3210';var kk=p90n(o.kg[0]);if(kk>0)for(var q6=0;q6<ns;q6++)o.kg[q6]=p90fm(Math.floor(kk*.93/2.5)*2.5||kk);o.why=String(o.why||'').replace(/→ (sube a|baja a|se queda en) [\d,]+ kg/,'→ '+p90fm(p90n(o.kg[0]))+' kg (ya con el ajuste por el cambio de tempo)');nota=ex?'Excéntrica de 4 s en todas las series (estancado 3 semanas: cambio el estímulo y bajo un poco el peso).':'Pausa de 2 s en la posición más difícil (estancado 3 semanas: cambio el estímulo y bajo un poco el peso).';msg.push(ex?'excéntrica lenta':'pausas')}
+    else if((tipo==='HIPERTROFIA'||tipo==='METABÓLICA')&&it.aisla&&(pos>=Math.floor(len/2)||tipo==='METABÓLICA')){var op=[];if(al.DROP)op.push('DROP');if(al.MYO)op.push('MYO');if(al.RP)op.push('RP');if(al.PARC)op.push('PARC');if(op.length){var tq=op[rot%op.length];
+      if(tq==='DROP'){o.rir[last]='DROP SET';nota='Drop set en la última serie: al llegar a RIR 0-1, baja un 20-25 % y sigue hasta RIR 0-1 (máximo 2 bajadas).'}
+      else if(tq==='MYO')nota='Myo-reps en la última serie: una de activación a RIR 1 y luego mini-series de 3-5 reps descansando 3-5 respiraciones (máximo 4-5 mini-series).';
+      else if(tq==='RP')nota='Rest-pause en la última serie: al llegar a RIR 0-1, descansa 15-20 s y saca 2 mini-series más con el mismo peso.';
+      else nota='Parciales en estiramiento: al terminar la última serie, 4-6 repeticiones parciales en la parte más estirada del recorrido.';msg.push(P93TEC[tq].toLowerCase()+' en la última serie')}}
+    else if(tipo==='FUERZA'&&comp&&al.CLUSTER&&(est||/REALIZ/.test(fase))){nota='Clusters: divide cada serie en bloques de 2-3 reps con 15-30 s entre bloques. Más calidad y velocidad con el mismo peso.';msg.push('clusters')}
+    else if(tipo==='POTENCIA')nota='Máxima velocidad intencional en la parte de subir. Corta la serie si notas que la velocidad cae (calidad antes que fatiga).';
+    else if(tipo==='READAPTACIÓN'&&al.ISO&&comp&&/FASE 1|F1/.test(String(obj).toUpperCase()))nota='Isometrías: 4-5 × 30-45 s en la posición indicada al 60-70 % de esfuerzo, sin dolor (máximo 3/10).';
+    else if(tipo==='READAPTACIÓN'&&al.BFR&&it.aisla)nota='Opción con oclusión (BFR) si tienes el material: 20-40 % de su máximo, 30-15-15-15 reps con 30 s de descanso. Solo con supervisión.';
+    if(tipo==='METABÓLICA'&&al.SS&&C.vars.dens){var z0=(it.zon||[])[0];if(prevSS&&prevSS.z&&z0&&prevSS.z!==z0&&!prevSS.used){ss=prevSS.letra;out[prevSS.clave].ss=ss;out[prevSS.clave].nota=(out[prevSS.clave].nota?out[prevSS.clave].nota+' ':'')+'Superserie con el siguiente ejercicio: sin descanso entre los dos.';prevSS.used=1;msg.push('superserie '+ss)}else{ssL++;prevSS={z:z0,clave:it.clave,letra:String.fromCharCode(64+Math.min(26,ssL)),used:0}}}}
+   o.nota=nota;o.ss=ss;o.tipo=tipo;if(nota)msg.push('nota para el cliente: «'+nota+'»');
+   var cab=(fase?('Fase '+fase.toLowerCase()+(len>1?' · semana '+(pos+1)+' de '+len:'')+' · '):'')+(deload?(reac?'DESCARGA REACTIVA (le costó en la mitad de los ejercicios) · ':'DESCARGA · '):'')+(T&&princ?'sesión de '+T.t.toLowerCase()+' · ':'');
+   o.why=(msg.length&&princ?cab+msg.join(' · ')+'. ':(princ?cab:''))+(o.why||'');out[it.clave]=o})});
+ return out}
+// ===== v93 · PLANIFICADOR: eliges macrociclo, mesociclo, microciclo, tipo de cada sesión, variables y técnicas
+var P93OBJ=['','HIPERTROFIA','FUERZA MÁXIMA','POTENCIA','FUERZA-RESISTENCIA','RECOMPOSICIÓN / DEFINICIÓN','ADAPTACIÓN / INTRODUCTORIA','MANTENIMIENTO','READAPTACIÓN · FASE 1 (PROTECCIÓN)','READAPTACIÓN · FASE 2 (CARGA PROGRESIVA)','READAPTACIÓN · FASE 3 (RETORNO)','PREVENCIÓN','TÉCNICA'];
+var P93TIP={
+ 'o:':'<b>Según la fase</b>Uso la fase que tengas puesta en el título de la semana (hipertrofia, fuerza…).',
+ 'o:HIPERTROFIA':'<b>Hipertrofia</b>Ganar músculo. 6-15 reps (hasta 30 funciona si se llega cerca del fallo), RIR 0-3, 10-20 series por músculo y semana, cada músculo 2 veces por semana. Evidencia: Schoenfeld (volumen 2017, frecuencia 2016), Refalo 2023 (cercanía al fallo).',
+ 'o:FUERZA MÁXIMA':'<b>Fuerza máxima</b>Mover más kilos a pocas repeticiones. 1-6 reps al 80-90 % de su máximo, RIR 1-3, descansos de 3-5 min. Especificidad: practicar pesado (Schoenfeld 2017, cargas altas vs bajas).',
+ 'o:POTENCIA':'<b>Potencia</b>Producir fuerza rápido. 2-5 reps a máxima velocidad, lejos del fallo (cortar la serie si cae la velocidad: Pareja-Blanco 2017), descansos largos.',
+ 'o:FUERZA-RESISTENCIA':'<b>Fuerza-resistencia</b>Aguantar más repeticiones. 12-25 reps, descansos cortos (30-60 s), densidad creciente.',
+ 'o:RECOMPOSICIÓN / DEFINICIÓN':'<b>Recomposición</b>Mantener o ganar músculo perdiendo grasa. Se mantiene la intensidad (los kilos) y el volumen moderado; la progresión es prudente.',
+ 'o:ADAPTACIÓN / INTRODUCTORIA':'<b>Adaptación</b>Aprender técnica y tolerar la carga. RIR 2-4, progresión suave.',
+ 'o:MANTENIMIENTO':'<b>Mantenimiento</b>Conservar lo ganado con poco volumen: basta 1/3 del volumen si se mantiene la intensidad (Bickel 2011).',
+ 'o:READAPTACIÓN · FASE 1 (PROTECCIÓN)':'<b>Readaptación · fase 1</b>Proteger el tejido: isometrías, tempo lento, sin dolor (máximo 3/10). La carga no sube.',
+ 'o:READAPTACIÓN · FASE 2 (CARGA PROGRESIVA)':'<b>Readaptación · fase 2</b>Cargar progresivamente el tejido con dolor controlado (≤3/10 y que no empeore al día siguiente).',
+ 'o:READAPTACIÓN · FASE 3 (RETORNO)':'<b>Readaptación · fase 3</b>Recuperar fuerza y potencia para volver a su actividad.',
+ 'o:PREVENCIÓN':'<b>Prevención</b>Fuerza y control con margen (RIR 2+), sin buscar el fallo.',
+ 'o:TÉCNICA':'<b>Técnica</b>Calidad del movimiento: RIR 3-4, pausas y tempo controlado.',
+ 'n:PRINCIPIANTE':'<b>Principiante</b>Progresa casi cada semana; la progresión lineal le funciona muy bien.',
+ 'n:INTERMEDIO':'<b>Intermedio</b>Necesita organizar el entrenamiento en bloques y variar estímulos para seguir progresando.',
+ 'n:AVANZADO':'<b>Avanzado</b>Progresa despacio: más variación, ondulación y descargas planificadas.',
+ 'm:':'<b>Sin macrociclo</b>Semana a semana: solo ajusto según lo que hace (y su mesociclo si tiene uno).',
+ 'm:LINEAL':'<b>Lineal tradicional</b>De más volumen y menos intensidad a menos volumen y más intensidad: hipertrofia → fuerza → potencia/pico.',
+ 'm:BLOQUES':'<b>Por bloques</b>Bloques concentrados: acumulación (volumen) → transmutación (intensidad) → realización (pico). Issurin 2010. Buena opción para intermedios y avanzados.',
+ 'm:ONDULANTE':'<b>Ondulante</b>Las reps y la intensidad cambian entre sesiones o semanas. Para fuerza e hipertrofia da resultados parecidos a la lineal (Moesgaard 2022) y es más variado.',
+ 'm:CONJUGADO':'<b>Conjugado</b>Se entrenan a la vez fuerza máxima, potencia y volumen en la misma semana.',
+ 'm:FLEXIBLE':'<b>Flexible / autorregulado</b>La fase avanza según su rendimiento y su RIR real, no por calendario.',
+ 'l:3':'<b>3 semanas + descarga</b>Bloques cortos: más variación, menos acumulación de fatiga.','l:4':'<b>4 semanas + descarga</b>El estándar más usado.','l:5':'<b>5 semanas + descarga</b>Más acumulación; para quien recupera bien.','l:6':'<b>6 semanas + descarga</b>Bloques largos; vigila la fatiga.',
+ 'dd:PLANIFICADA':'<b>Descarga planificada</b>Al final de cada mesociclo, pase lo que pase.','dd:REACTIVA':'<b>Descarga reactiva</b>Solo cuando hace falta: si en la mitad o más de sus ejercicios rinde 2 o más reps por debajo de lo pedido.','dd:AMBAS':'<b>Ambas</b>Planificada al final del mesociclo y reactiva si llega antes la fatiga.','dd:NINGUNA':'<b>Ninguna</b>Sin descargas automáticas.',
+ 'td:VOLUMEN':'<b>Descarga de volumen</b>Mitad de series, mismos kilos y RIR más alto. Es la que mejor mantiene la fuerza.','td:INTENSIDAD':'<b>Descarga de intensidad</b>Mismas series y 10-15 % menos de peso.','td:AMBAS':'<b>Ambas</b>Mitad de series y 10-15 % menos de peso. La más completa para recuperar.',
+ 'pg:AUTO':'<b>Automática</b>En acumulación sube volumen (+1 serie por músculo que esté por debajo de su máximo) y el RIR baja semana a semana (3 → 2 → 1…).','pg:VOLUMEN':'<b>Volumen</b>Prioriza añadir series por músculo, de su mínimo útil a su máximo recuperable.','pg:INTENSIDAD':'<b>Intensidad</b>El RIR baja cada semana (más cerca del fallo) con las mismas series.','pg:REPETICIONES':'<b>Repeticiones</b>Doble progresión: primero repeticiones hasta arriba del rango y luego kilos.','pg:CARGA':'<b>Carga</b>Sube kilos cada semana que le sobren repeticiones (lineal).',
+ 'od:NINGUNA':'<b>Sin ondulación</b>Todas las sesiones del mismo tipo dentro de la fase.','od:DIARIA':'<b>Ondulación diaria (DUP)</b>Cada sesión de la semana con un objetivo distinto (fuerza, hipertrofia, metabólica…).','od:SEMANAL':'<b>Ondulación semanal</b>Toda la semana con un objetivo y la siguiente con otro.',
+ 't:AUTO':'<b>Automático</b>Según la fase del macrociclo y la ondulación.','t:FUERZA':'<b>Sesión de fuerza</b>Básicos a 4-6 reps (aislamiento 6-8), RIR 1-3, 3 min de descanso en básicos.','t:HIPERTROFIA':'<b>Sesión de hipertrofia</b>6-10 reps en básicos y 10-15 en aislamiento, RIR 0-3, 2-2,5 min en básicos y 90 s en aislamiento (Schoenfeld 2016: descansos largos en básicos).','t:POTENCIA':'<b>Sesión de potencia</b>3-5 reps a máxima velocidad, RIR 3-4, tempo explosivo (X).','t:METABÓLICA':'<b>Sesión metabólica / densidad</b>12-20 reps, descansos cortos que se acortan cada semana y superseries antagonistas.','t:FUERZA-RESISTENCIA':'<b>Fuerza-resistencia</b>12-25 reps con descansos de 45-60 s.','t:TÉCNICA':'<b>Sesión técnica</b>5-8 reps lejos del fallo, tempo 3-1-1-0 y pausas.','t:READAPTACIÓN':'<b>Sesión de readaptación</b>Tempo lento, sin dolor, isometrías según la fase.','t:MIXTA':'<b>Mixta (no tocar)</b>Esta sesión no cambia de tipo: solo ajusto cargas.',
+ 'v:carga':'<b>Carga</b>Kilos según su rendimiento real.','v:reps':'<b>Repeticiones</b>Cambia el rango según el tipo de sesión.','v:series':'<b>Series</b>Añade o quita series según el volumen semanal de cada músculo y las descargas.','v:rir':'<b>RIR</b>Cercanía al fallo según la semana del mesociclo.','v:desc':'<b>Descanso</b>Según el tipo de sesión y si es básico o aislamiento (Grgic 2017).','v:tempo':'<b>Tempo</b>Explosivo en potencia, controlado en técnica y readaptación, y como palanca si se estanca.','v:dens':'<b>Densidad</b>Acorta descansos y monta superseries en sesiones metabólicas.','v:tec':'<b>Técnicas</b>Activa el uso automático de técnicas de intensidad.',
+ 'k:DROP':'<b>Drop set</b>Solo en aislamiento y en la última serie, al final del mesociclo. Las revisiones recientes muestran hipertrofia parecida en menos tiempo.','k:RP':'<b>Rest-pause</b>Mini-series tras 15-20 s de descanso. Eficiente en tiempo, más fatiga: con moderación.','k:MYO':'<b>Myo-reps</b>Serie de activación y mini-series de 3-5 reps. Muy eficiente en aislamiento.','k:CLUSTER':'<b>Clusters</b>Pausas de 15-30 s dentro de la serie: más velocidad y calidad en fuerza y potencia (Tufano 2017).','k:PAUSA':'<b>Pausas</b>1-2 s en la posición más difícil. Técnica y palanca si se estanca.','k:EXC':'<b>Excéntrica lenta</b>Bajar en 3-4 s. Más tiempo bajo tensión y control; palanca si se estanca.','k:PARC':'<b>Parciales en estiramiento</b>Repeticiones parciales en la zona más estirada. Evidencia prometedora pero reciente (Pedrosa 2022).','k:SS':'<b>Superseries antagonistas</b>Dos ejercicios de músculos distintos sin descanso: mismo rendimiento en menos tiempo.','k:ISO':'<b>Isometrías</b>En readaptación fase 1: carga del tendón sin movimiento y sin dolor.','k:BFR':'<b>Oclusión (BFR)</b>Cargas del 20-40 % con restricción del flujo. Útil en readaptación (Hughes 2017). Solo con material adecuado y supervisión.'};
+var P93E=null;
+function p93Abrir(cg,nses,sem,guardar,pop){P93E={c:p93Cfg(cg&&cg.p93),nses:nses,sem:+sem||0,g:guardar,orig:JSON.stringify(cg&&cg.p93||{})};pop('<div class="p93" id="p93w"></div>');p93Pinta()}
+function p93Bt(key,lab,on,js){return '<button type="button" class="p93o'+(on?' on':'')+'" data-p93="'+key+'" onclick="'+js+';p93Pinta()">'+lab+'</button>'}
+function p93Pinta(){var w=document.getElementById('p93w');if(!w||!P93E)return;var c=P93E.c,h='',sec=function(t,s,body){return '<div class="p93s"><div class="p93t">'+t+(s?'<small>'+s+'</small>':'')+'</div>'+body+'</div>'};
+ var F=c.macro.modelo?p93Fases(c):[],ini=+c.macro.ini||(P93E.sem+1),cur=Math.max(0,P93E.sem+1-ini);
+ h+='<div class="p93h"><b>PLANIFICADOR</b><small>Pasa el ratón por encima de cualquier opción (sin pulsar) y te explico qué hace y en qué evidencia se basa. En el móvil, mantenla pulsada.</small></div>';
+ h+=sec('1 · OBJETIVO','qué se busca (programación)','<div class="p93g">'+P93OBJ.map(function(o){return p93Bt('o:'+o,o?o.replace(/ · FASE (\d).*/,' F$1').replace(' / DEFINICIÓN','').replace(' / INTRODUCTORIA',''):'SEGÚN LA FASE',c.obj===o,"P93E.c.obj='"+o+"'")}).join('')+'</div>');
+ h+=sec('2 · NIVEL','','<div class="p93g">'+['PRINCIPIANTE','INTERMEDIO','AVANZADO'].map(function(o){return p93Bt('n:'+o,o,c.nivel===o,"P93E.c.nivel='"+o+"'")}).join('')+'</div>');
+ h+=sec('3 · MACROCICLO','la temporada entera','<div class="p93g">'+Object.keys(P93MAC).map(function(o){return p93Bt('m:'+o,P93MAC[o].toUpperCase(),c.macro.modelo===o,"P93E.c.macro.modelo='"+o+"'")}).join('')+'</div>'+
+  (c.macro.modelo?'<div class="p93n"><span>Duración</span><button onclick="P93E.c.macro.sem=Math.max(4,(+P93E.c.macro.sem||12)-1);p93Pinta()">−</button><b>'+c.macro.sem+' semanas</b><button onclick="P93E.c.macro.sem=Math.min(52,(+P93E.c.macro.sem||12)+1);p93Pinta()">+</button></div>'+
+  '<div class="p93n"><span>Competición o evento</span><button onclick="var f=+P93E.c.macro.fin||0;P93E.c.macro.fin=f?Math.max(0,f-1):0;p93Pinta()">−</button><b>'+(c.macro.fin?'en la semana '+c.macro.fin+' del plan':'sin fecha')+'</b><button onclick="P93E.c.macro.fin=Math.min(+P93E.c.macro.sem||12,(+P93E.c.macro.fin||0)+1);p93Pinta()">+</button></div>'+
+  '<div class="p93tl">'+F.map(function(f,i){return '<i class="f'+(f||'').replace(/[^A-Z]/g,'').slice(0,4)+(i===cur?' hoy':'')+'" title="Semana '+(i+1)+': '+f.toLowerCase()+'"></i>'}).join('')+'</div><div class="p93lg">'+F.filter(function(f,i){return F.indexOf(f)===i}).map(function(f){return '<span><i class="f'+f.replace(/[^A-Z]/g,'').slice(0,4)+'"></i>'+f.toLowerCase()+'</span>'}).join('')+'<span><i class="hoy"></i>semana siguiente</span></div>':''));
+ h+=sec('4 · MESOCICLO','bloques de varias semanas','<div class="p93l">DURACIÓN</div><div class="p93g">'+[3,4,5,6].map(function(o){return p93Bt('l:'+o,o+' + 1',+c.meso.len===o,'P93E.c.meso.len='+o)}).join('')+'</div>'+
+  '<div class="p93l">DESCARGA</div><div class="p93g">'+['PLANIFICADA','REACTIVA','AMBAS','NINGUNA'].map(function(o){return p93Bt('dd:'+o,o,c.meso.desc===o,"P93E.c.meso.desc='"+o+"'")}).join('')+'</div>'+
+  '<div class="p93l">CÓMO DESCARGA</div><div class="p93g">'+['VOLUMEN','INTENSIDAD','AMBAS'].map(function(o){return p93Bt('td:'+o,o,c.meso.tdesc===o,"P93E.c.meso.tdesc='"+o+"'")}).join('')+'</div>'+
+  '<div class="p93l">CÓMO PROGRESA DENTRO DEL BLOQUE</div><div class="p93g">'+['AUTO','VOLUMEN','INTENSIDAD','REPETICIONES','CARGA'].map(function(o){return p93Bt('pg:'+o,o==='AUTO'?'AUTOMÁTICA':o,c.meso.prog===o,"P93E.c.meso.prog='"+o+"'")}).join('')+'</div>');
+ h+=sec('5 · MICROCICLO','la semana','<div class="p93g">'+['NINGUNA','DIARIA','SEMANAL'].map(function(o){return p93Bt('od:'+o,o==='NINGUNA'?'SIN ONDULACIÓN':o==='DIARIA'?'ONDULACIÓN DIARIA':'ONDULACIÓN SEMANAL',c.micro.ond===o,"P93E.c.micro.ond='"+o+"'")}).join('')+'</div>');
+ var TS=['AUTO'].concat(Object.keys(P93SES)).concat(['MIXTA']),ses='';for(var n=1;n<=P93E.nses;n++){var v=c.ses['S'+n]||'AUTO';ses+='<div class="p93l">SESIÓN '+n+'</div><div class="p93g">'+TS.map(function(o){return p93Bt('t:'+o,o==='AUTO'?'AUTOMÁTICA':o==='MIXTA'?'MIXTA':P93SES[o].t.toUpperCase(),v===o,"P93E.c.ses['S"+n+"']='"+o+"'")}).join('')+'</div>'}
+ h+=sec('6 · TIPO DE CADA SESIÓN','',ses);
+ h+=sec('7 · QUÉ AUTOMATIZO','',Object.keys(c.vars).map(function(k){var L={carga:'CARGA',reps:'REPETICIONES',series:'SERIES',rir:'RIR',desc:'DESCANSO',tempo:'TEMPO',dens:'DENSIDAD',tec:'TÉCNICAS'}[k];return p93Bt('v:'+k,(c.vars[k]?'✓ ':'')+L,!!c.vars[k],'P93E.c.vars.'+k+'=P93E.c.vars.'+k+'?0:1')}).join(''));
+ h+=sec('8 · TÉCNICAS PERMITIDAS','solo se usan donde tienen sentido',Object.keys(P93TEC).map(function(k){return p93Bt('k:'+k,(c.tec[k]?'✓ ':'')+P93TEC[k].toUpperCase(),!!c.tec[k],'P93E.c.tec.'+k+'=P93E.c.tec.'+k+'?0:1')}).join(''));
+ h+='<div class="p93b"><button class="p93ok" onclick="p93Guardar()">GUARDAR Y RECALCULAR LA SEMANA SIGUIENTE</button><button class="p93no" onclick="p93Quitar()">QUITAR LA PLANIFICACIÓN</button></div>';
+ var y=w.scrollTop;w.innerHTML=h;w.scrollTop=y}
+function p93Guardar(){var c=P93E.c,o={};try{o=JSON.parse(P93E.orig||'{}')}catch(_){}if(c.macro.modelo&&(!c.macro.ini||(o.macro||{}).modelo!==c.macro.modelo))c.macro.ini=P93E.sem+1;P93E.g(c)}
+function p93Quitar(){if(!confirm('¿Quitar la planificación de este cliente? La progresión vuelve a ser solo de carga según lo que hace.'))return;P93E.g({})}
+(function(){var tm=0,lp=0;document.addEventListener('mouseover',function(e){var o=e.target.closest&&e.target.closest('[data-p93]');if(!o)return;clearTimeout(tm);tm=setTimeout(function(){aj90TipH(o,P93TIP[o.getAttribute('data-p93')]||'')},200)});
+ document.addEventListener('mouseout',function(e){var o=e.target.closest&&e.target.closest('[data-p93]');if(!o||(e.relatedTarget&&o.contains(e.relatedTarget)))return;clearTimeout(tm);aj90TipH(o,'')});
+ document.addEventListener('touchstart',function(e){var o=e.target.closest&&e.target.closest('[data-p93]');clearTimeout(lp);if(!o)return;lp=setTimeout(function(){o._lp=1;aj90TipH(o,P93TIP[o.getAttribute('data-p93')]||'')},450)},{passive:true});
+ document.addEventListener('touchend',function(e){clearTimeout(lp);var o=e.target.closest&&e.target.closest('[data-p93]');if(o&&o._lp){o._lp=0;e.preventDefault();setTimeout(function(){aj90TipH(o,'')},2500)}});
+ document.addEventListener('touchmove',function(){clearTimeout(lp)},{passive:true})})();
+var P93ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2.5v3M16 2.5v3"/><path d="M7 13h3v4H7zM12 15h5" /></svg>';
+
+var P93C=null;
+function p93CgA(){var d=enDA()||enD()||{},g=d.prg||{};return {per:g.per,meso:g.meso,fase:d.fase,p93:g.p93,vol:ENCF.vol}}
+enProg=function(it){var d=enDA()||enD()||{},cg=p93CgA(),k=ST.c.id+'|'+(d.semana||'')+'|'+JSON.stringify(cg.p93||{})+'|'+cg.per+'|'+(d._v93||0);if(!P93C||P93C.k!==k){try{P93C={k:k,m:p93Semana(d,cg)}}catch(e){P93C={k:k,m:{}}}}var o=P93C.m[it.clave];return o?JSON.parse(JSON.stringify(o)):prg90(it,{per:cg.per,meso:cg.meso,fase:cg.fase})};
+var enCambia_v93=enCambia;enCambia=function(el){if(el&&el.dataset&&el.dataset.l==='H')P93C=null;return enCambia_v93.apply(this,arguments)};
+var enTabla_v93=enTabla;enTabla=function(it,i,l){var d=enD();if(l!=='N'||(d&&d.solo))return enTabla_v93.apply(this,arguments);var g=enSigDe(it),n0=it.ns,n1=Math.max(1,Math.min(6,+g.ns||n0));it.ns=n1;try{var h=enTabla_v93.apply(this,arguments)}finally{it.ns=n0}
+ if(n1!==n0)h=h.replace('</p>',' <span class="fch90">· '+n1+(n1===1?' serie':' series')+(n1>n0?' (+'+(n1-n0)+')':' ('+(n1-n0)+')')+'</span></p>');return h};
+function enP93(){var d=enDA()||enD();if(!d)return;var id=ST.c.id;p93Abrir(p93CgA(),(d.ses||[]).length,d.semana,function(c){toast('Guardando…');api('appAdmEntP93',id,c).then(function(r){var x=ENT[id];if(x){x.prg=r;x._v93=(x._v93||0)+1}P93C=null;enCierra();enSigRecalc();toast(Object.keys(c).length?'Planificación guardada y semana siguiente recalculada':'Planificación quitada')}).catch(function(e){toast(e.message)})},function(h){enPop(h)})}
+var pintaEnt_v93=pintaEnt;pintaEnt=function(){pintaEnt_v93.apply(this,arguments);var bar=document.querySelector('#cn .enbar'),d=enD();if(!bar||!d||d.solo||bar.querySelector('.p93btn'))return;var b=document.createElement('button');b.className='p93btn';b.type='button';b.innerHTML=P93ICO+'PLANIFICADOR';b.onclick=enP93;var f=bar.firstElementChild;if(f&&f.nextSibling)bar.insertBefore(b,f.nextSibling);else bar.appendChild(b)};
 function enCierra(){var o=$('enov');if(o)o.classList.remove('on')}
 function enPopVal(el){window.ENEL=el;enPop('<h3>¿Seguro?</h3><p>'+esc(enValida(el))+'</p><button class="enop pr" onclick="enCierra();ENEL.focus();ENEL.select()"><b>Corregirlo</b><small>Cambia el valor de esta casilla</small></button><button class="enop" onclick="enDejar()"><b>Dejarlo así</b><small>Se queda marcada en morado y te lo seguiré recordando</small></button>'+(cuOkCnt(el.dataset.c,String(el.value).trim(),enD().semana)>=1?'<button class="enop" onclick="enNoAvisar()"><b>No avisarme más de este valor</b><small>Ya lo has dejado así esta semana</small></button>':''))}
 function enNoAvisar(){var el=window.ENEL,v=String(el.value).trim(),k='siempre|'+el.dataset.c+'|'+v.toUpperCase();ENCF.ok[k]=1;api('appAdmEntConfig',{okKey:k,okOn:1}).catch(function(){});enCierra();enMarca(el);el.classList.remove('ok2');toast('No te avisaré más de «'+v+'»')}
@@ -1011,9 +1196,9 @@ function enProg0(it){var o={},md=enModo(it);ENCAMP.forEach(function(c){o[c]=(it.
   if(base>0&&!isNaN(r)&&!isNaN(hi)){if(r>=hi&&esf){var inc=Math.max(it.aisla?1:2.5,base*(it.aisla?.05:.025));o.kg[k]=enFm(Math.round((base+inc)*2)/2)}else if(!isNaN(lo)&&r<lo-1)o.kg[k]=enFm(Math.round(base*.95*2)/2);else o.kg[k]=enFm(base)}
   else if(!(base>0)&&!isNaN(r)&&!isNaN(hi)&&r>=hi&&esf&&P.length)o.reps[k]=String(it.plan.reps[k]).replace(/\d+/g,function(z){return +z+1})}
  return o}
-function enSigMonta(id){var d=ENT[id];ENSIG[id]={};ENSIGG[id]=!!(d&&d.sig);if(!d)return;d.ses.forEach(function(s){s.items.forEach(function(it){var g=d.sig&&d.sig[it.clave];ENSIG[id][it.clave]=g?{reps:g.reps,kg:g.kg,rir:g.rir,desc:g.desc,tempo:g.tempo}:enProg(it)})})}
+function enSigMonta(id){var d=ENT[id];ENSIG[id]={};ENSIGG[id]=!!(d&&d.sig);if(!d)return;d.ses.forEach(function(s){s.items.forEach(function(it){var g=d.sig&&d.sig[it.clave];ENSIG[id][it.clave]=g?{reps:g.reps,kg:g.kg,rir:g.rir,desc:g.desc,tempo:g.tempo,ns:g.ns,nota:g.nota,ss:g.ss}:enProg(it)})})}
 function enSigDe(it){var id=ST.c.id,S0=ENSIG[id]=ENSIG[id]||{};if(!S0[it.clave])S0[it.clave]=enProg(it);var g=S0[it.clave];ENCAMP.forEach(function(c){g[c]=g[c]||[];while(g[c].length<it.ns)g[c].push('')});return g}
-function enSigGuarda(){var id=ST.c.id,d=ENT[id];if(!d)return;var L=[];d.ses.forEach(function(s){s.items.forEach(function(it){var g=enSigDe(it);L.push({clave:it.clave,reps:g.reps,kg:g.kg,rir:g.rir,desc:g.desc,tempo:g.tempo})})});
+function enSigGuarda(){var id=ST.c.id,d=ENT[id];if(!d)return;var L=[];d.ses.forEach(function(s){s.items.forEach(function(it){var g=enSigDe(it);L.push({clave:it.clave,reps:g.reps,kg:g.kg,rir:g.rir,desc:g.desc,tempo:g.tempo,ns:g.ns,nota:g.nota,ss:g.ss})})});
  return api('appAdmEntSig',id,L).then(function(r){var was=ENSIGG[id];ENSIGG[id]=true;toast('Semana '+r.semana+' guardada. El lunes pasa a ella sola');if(!was&&ST.tab==='ent')pintaEnt()}).catch(function(e){toast(e.message)})}
 function enSigInfo(){enPop('<h3>Semana siguiente</h3><p>Te la relleno sola con lo que pediste y lo que ha hecho:</p><p class="enex">• Con lo que ha hecho esta semana recalculo su <b>1RM estimado</b>.<br>• La semana siguiente sale como el <b>% de ese 1RM</b> según las repeticiones y el RIR que pides, redondeado al material.<br>• Nunca cambia más de un 10 % de golpe. Si no ha apuntado nada, se queda como tu plan.</p><p>'+(ENSIGG[ST.c.id]?'<b>Ya está guardada</b>: el lunes pasa a esta semana sola.':'Es una propuesta: si no la guardas, el lunes sigue con el mismo plan.')+'</p><button class="enop pr" onclick="enCierra();enSigGuarda()"><b>Guardar la semana siguiente así</b></button>')}
 function enPmT(){ENPM=!ENPM;try{localStorage.setItem('kt_enpm',ENPM?'1':'0')}catch(_){}pintaEnt();toast(ENPM?'Botones − y + activados (mantén pulsado)':'Modo solo escribir')}
