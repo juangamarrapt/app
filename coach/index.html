@@ -637,8 +637,9 @@ function prg90(it,cfg0){var C=p90cfg(cfg0),P=C.P,o={reps:[],kg:[],rir:[],desc:[]
   var TG=cfg0&&cfg0.tgt;if(TG&&TG.reps&&TG.reps[k])o.reps[k]=TG.reps[k];
   var tR=p90R(o.reps[k]),tir=isNaN(pir)?2:pir;if(sig&&sig.rir!==''&&sig.rir!=null&&!isNaN(+sig.rir)){tir=+sig.rir;if(String(it.plan.rir[k]).trim()!=='')o.rir[k]=p90rirTxt(it.plan.rir[k],tir)}
   if(TG&&TG.rir&&!isNaN(TG.rir[k])){tir=TG.rir[k];o.rir[k]=String(it.plan.rir[k]).trim()!==''&&!/APROX|DROP/i.test(it.plan.rir[k])?p90rirTxt(it.plan.rir[k],tir):(/APROX|DROP/i.test(it.plan.rir[k])?it.plan.rir[k]:p90fm(tir))}
-  if(!R.length||/"|seg|%|lb|nivel|banda/i.test(pr+String(it.plan.kg[k]))||!(hk>0)||!(r>0)){prop.push(null);continue}
+  var pkT=String(it.plan.kg[k]==null?'':it.plan.kg[k]),bEj=/BANDA|GOMA|EL[AÁ]STIC|MINIBAND/i.test(String(it.ej||''));if(!R.length||/"|seg/i.test(pr)||/%|lb/i.test(pkT)||(/nivel|banda/i.test(pkT)&&bEj)||!(hk>0)||!(r>0)){prop.push(null);continue}if(/banda|nivel/i.test(pkT))why.push('S'+(k+1)+': el plan decía «'+pkT+'» pero apuntó '+p90fm(hk)+' kg, así que uso sus kilos reales')
   if(isNaN(dr)){dr=tir;conf=.5}
+  if(isNaN(pir)){pir=dr;if(!(TG&&TG.rir&&!isNaN(TG.rir[k])))tir=dr}
   if(pk>0&&(hk>pk*1.6||hk<pk*.4)){prop.push(null);why.push('S'+(k+1)+': los kilos apuntados ('+p90fm(hk)+') no cuadran con el plan, no los uso');continue}
   var lo=Math.min.apply(null,R),hi=Math.max.apply(null,R),tlo=Math.min.apply(null,tR),thi=Math.max.apply(null,tR),cap=r+dr,
    needCur=(C.per==='DOBLE PROGRESIÓN'?hi:(lo+hi)/2)+(isNaN(pir)?2:pir),needT=(C.per==='DOBLE PROGRESIÓN'?tlo:(tlo+thi)/2)+tir,ex=p90pct((tlo+thi)/2+tir)/p90pct((lo+hi)/2+(isNaN(pir)?2:pir));
@@ -1117,6 +1118,31 @@ var enTabla_v93=enTabla;enTabla=function(it,i,l){var d=enD();if(l!=='N'||(d&&d.s
  if(n1!==n0)h=h.replace('</p>',' <span class="fch90">· '+n1+(n1===1?' serie':' series')+(n1>n0?' (+'+(n1-n0)+')':' ('+(n1-n0)+')')+'</span></p>');return h};
 function enP93(){var d=enDA()||enD();if(!d)return;var id=ST.c.id;p93Abrir(p93CgA(),(d.ses||[]).length,d.semana,function(c){toast('Guardando…');api('appAdmEntP93',id,c).then(function(r){var x=ENT[id];if(x){x.prg=r;x._v93=(x._v93||0)+1}P93C=null;enCierra();enSigRecalc();toast(Object.keys(c).length?'Planificación guardada y semana siguiente recalculada':'Planificación quitada')}).catch(function(e){toast(e.message)})},function(h){enPop(h)})}
 var pintaEnt_v93=pintaEnt;pintaEnt=function(){pintaEnt_v93.apply(this,arguments);var bar=document.querySelector('#cn .enbar'),d=enD();if(!bar||!d||d.solo||bar.querySelector('.p93btn'))return;var b=document.createElement('button');b.className='p93btn';b.type='button';b.innerHTML=P93ICO+'PLANIFICADOR';b.onclick=enP93;var f=bar.firstElementChild;if(f&&f.nextSibling)bar.insertBefore(b,f.nextSibling);else bar.appendChild(b)};
+// ===== v94 · UNIDADES DE CARGA sin perder datos: conversiones reales (kg ↔ lb ↔ %1RM), solo las que tienen sentido para cada ejercicio, con aviso y deshacer
+function un94Ok(it,u){var e=String(it.ej||'').toUpperCase();if(u==='banda')return /BANDA|GOMA|EL[AÁ]STIC|MINIBAND|TRX/.test(e);if(u==='nivel')return /M[AÁ]QUINA|POLEA|CABLE|BICI|CINTA|EL[IÍ]PTICA|ERG[OÓ]METRO|AIR BIKE|ESCALADORA|REMO EN M/.test(e);return true}
+function un94E1(it){var e=0;(it.hecho||[]).forEach(function(h,k){if(!h)return;var r=p90n(h[0]),kg=p90n(h[1]),dr=p90rir(h[2]);if(!(r>0&&kg>0))return;if(isNaN(dr))dr=2;if(r+dr>15)return;var x=kg*(1+(r+dr)/30);if(x>e)e=x});return e}
+function un94Conv(v,de,a,e1,st){v=String(v==null?'':v).trim();if(v==='')return {v:''};var x=p90n(v);
+ var kg=NaN;if(!isNaN(x)){if(de==='kg')kg=x;else if(de==='lb')kg=x/2.20462;else if(de==='%'&&e1)kg=e1*x/100}
+ if(a==='kg'){if(isNaN(kg))return {v:v,pierde:de==='banda'||de==='nivel'?0:1};return {v:p90fm(Math.round(kg/st)*st)}}
+ if(a==='lb'){if(isNaN(kg))return {v:v,pierde:1};return {v:p90fm(Math.round(kg*2.20462))+' lb'}}
+ if(a==='%'){if(isNaN(kg)||!e1)return {v:v,pierde:1,sin1rm:!e1};return {v:Math.round(kg/e1*100)+'%'}}
+ if(a==='nivel')return {v:'nivel '+(de==='nivel'&&!isNaN(x)?p90fm(x):''),pierde:!isNaN(x)&&de!=='nivel'};
+ if(a==='banda')return {v:'banda',pierde:!isNaN(x)&&de!=='banda'};return {v:v}}
+function un94Plan(it,u){var e1=un94E1(it),st=typeof cuPaso==='function'?cuPaso(it.ej):2.5,out=[],pierde=0,sin=0;
+ for(var k=0;k<it.ns;k++){var v=it.plan.kg[k],de=cuUnK(v),r=un94Conv(v,de,u,e1,st);if(u==='kg'&&isNaN(p90n(r.v))){var hk0=p90n(((it.hecho||[])[k]||[])[1]);if(hk0>0)r={v:p90fm(hk0)};else if(e1&&(de==='banda'||de==='nivel'))r={v:''}}if(r.pierde)pierde++;if(r.sin1rm)sin=1;out.push(r.v)}return {v:out,pierde:pierde,sin1rm:sin,e1:e1}}
+var UN94N={kg:'kilos',lb:'libras','%':'% del 1RM',nivel:'nivel de máquina',banda:'banda elástica'};
+function un94Pregunta(it,u,P){var t='Cambiar la carga de «'+it.ej+'» a '+UN94N[u]+'.';
+ if(P.sin1rm)t+='\n\nTodavía no tengo su 1RM estimado (hace falta que apunte alguna serie con kilos y RIR), así que no puedo convertir a %.';
+ if(!un94Ok(it,u))t+='\n\nOjo: este ejercicio no parece hacerse con '+UN94N[u]+'.';
+ if(P.pierde)t+='\n\nSe sustituirán '+P.pierde+' valores que no se pueden convertir. Lo puedes deshacer con ↶.';
+ else t+='\n\nAsí quedaría: '+P.v.join(' · ');return confirm(t+'\n\n¿Seguir?')}
+cuUnHTML=function(it,c){var u=cuUnits(it.clave);if(c==='reps')return '<span class="cuun"><button class="'+(u.r==='reps'?'on':'')+'" onclick="cuUn(\''+it.clave+'\',\'r\',\'reps\')">REPS</button><button class="'+(u.r==='seg'?'on':'')+'" onclick="cuUn(\''+it.clave+'\',\'r\',\'seg\')">SEG</button></span>';
+ if(c==='kg')return '<span class="cuun">'+[['kg','KG'],['%','%1RM'],['lb','LB'],['nivel','NIV'],['banda','BANDA']].filter(function(q){return u.k===q[0]||un94Ok(it,q[0])}).map(function(q){return '<button class="'+(u.k===q[0]?'on':'')+'" title="Poner la carga en '+UN94N[q[0]]+'" onclick="cuUn(\''+it.clave+'\',\'k\',\''+q[0]+'\')">'+q[1]+'</button>'}).join('')+'</span>';return ''};
+
+var cuUn_v94=cuUn;cuUn=function(cl,q,u){if(q!=='k')return cuUn_v94.apply(this,arguments);var d=enD(),it=null;d.ses[ENS].items.forEach(function(x){if(x.clave===cl)it=x});if(!it)return;if(cuUnits(cl).k===u)return;var P=un94Plan(it,u);if(!un94Pregunta(it,u,P))return;
+ CUP.un[cl]=CUP.un[cl]||{r:'reps',k:'kg'};CUP.un[cl].k=u;cuSave();var L=[];for(var k=0;k<it.ns;k++)if(P.v[k]!==String(it.plan.kg[k]==null?'':it.plan.kg[k]))L.push(['P',0,it.clave,k+1,'kg',P.v[k]]);try{hiRec(L)}catch(_){}L.forEach(function(x){it.plan.kg[x[3]-1]=x[5]});
+ var g=enSigDe(it),st=cuPaso(it.ej);for(var k2=0;k2<g.kg.length;k2++)g.kg[k2]=un94Conv(g.kg[k2],cuUnK(g.kg[k2]),u,P.e1,st).v;
+ if(L.length)enGuarda(L,'Carga en '+UN94N[u]);pintaEnt()};
 function enCierra(){var o=$('enov');if(o)o.classList.remove('on')}
 function enPopVal(el){window.ENEL=el;enPop('<h3>¿Seguro?</h3><p>'+esc(enValida(el))+'</p><button class="enop pr" onclick="enCierra();ENEL.focus();ENEL.select()"><b>Corregirlo</b><small>Cambia el valor de esta casilla</small></button><button class="enop" onclick="enDejar()"><b>Dejarlo así</b><small>Se queda marcada en morado y te lo seguiré recordando</small></button>'+(cuOkCnt(el.dataset.c,String(el.value).trim(),enD().semana)>=1?'<button class="enop" onclick="enNoAvisar()"><b>No avisarme más de este valor</b><small>Ya lo has dejado así esta semana</small></button>':''))}
 function enNoAvisar(){var el=window.ENEL,v=String(el.value).trim(),k='siempre|'+el.dataset.c+'|'+v.toUpperCase();ENCF.ok[k]=1;api('appAdmEntConfig',{okKey:k,okOn:1}).catch(function(){});enCierra();enMarca(el);el.classList.remove('ok2');toast('No te avisaré más de «'+v+'»')}
