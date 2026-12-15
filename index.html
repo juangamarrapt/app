@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612152220';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612152233';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -2252,6 +2252,23 @@ body[data-swd] .pg.on{animation:none!important}
 .dc96f{display:flex;gap:8px;margin-top:14px}.dc96f button{flex:1;border-radius:13px;padding:13px;font:bold 13px Montserrat,Arial;border:0}.dc96c{background:#151b1d;color:#fff;border:1px solid #2a3539!important}.dc96g{color:#2a1a00;background:linear-gradient(180deg,#ffd27a,#ffb020);box-shadow:0 6px 16px rgba(255,176,32,.3)}
 @media (prefers-reduced-motion:reduce){.tu96 .tu95r,.tu96now:before,.tu96tm .tu96h{animation:none}}
 .tu96.noan .tu95r{animation:none}
+
+/* v96 · modo simple como TUS SERIES */
+.rse.rs96 .rseh .rsok.tu96ok{background:conic-gradient(#59e68c calc(var(--p)*360deg),#1b2629 0)!important;border:0!important;width:46px!important;height:46px!important;min-width:46px!important;border-radius:50%!important;padding:0!important;box-shadow:0 6px 16px rgba(0,0,0,.5)!important;color:inherit!important}
+.rse.rs96 .rstb tbody tr:not(.rsdet) td:first-child i{width:34px!important;height:34px!important;border-radius:11px!important;border:0!important}
+.rse.rs96 .rstb tbody tr:not(.rsdet):not(.ok):not(.act) td:first-child i{background:linear-gradient(160deg,#2a3b40,#11191c)!important}
+.rse.rs96 .rstb tbody tr.ok:not(.rsdet) td:first-child i{background:linear-gradient(160deg,#8dffbb,#2fbf68)!important}
+.rse.rs96 .rstb tbody tr.act td:first-child i{background:linear-gradient(160deg,#9ef8ff,#00b8d4)!important}
+
+.rse.rs96{position:relative;overflow:hidden;background:radial-gradient(120% 70% at 100% 0,rgba(0,229,255,.07),transparent 60%),linear-gradient(180deg,#111819,#0a0f10)!important;border:1px solid #1c2c30!important;box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05)!important}
+.rse.rs96:before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#00e5ff,#59e68c,transparent);opacity:.55}
+.rse.rs96 .rseh .tu96ok{width:46px;height:46px}.rse.rs96 .rseh .tu96ok .tu96bt{inset:7px}
+.rs96n{color:#7ff6ff;letter-spacing:0}
+.rse.rs96 .rstb tbody tr:not(.rsdet) td:first-child i{width:34px;height:34px;border-radius:11px;display:inline-grid;place-items:center;font:800 14px Montserrat,Arial;color:#7ff6ff;background:linear-gradient(160deg,#2a3b40,#11191c);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -3px 0 rgba(0,0,0,.45),0 3px 8px rgba(0,0,0,.5);transform:perspective(200px) rotateX(8deg);transition:transform .12s}
+.rse.rs96 .rstb tbody tr.ok:not(.rsdet) td:first-child i{color:#04210f;background:linear-gradient(160deg,#8dffbb,#2fbf68);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,60,20,.45),0 4px 12px rgba(89,230,140,.3)}
+.rse.rs96 .rstb tbody tr.act td:first-child i{color:#002a30;background:linear-gradient(160deg,#9ef8ff,#00b8d4);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(0,60,70,.45),0 4px 14px rgba(0,229,255,.35)}
+.rse.rs96 .rstb tbody tr.act:not(.rsdet){box-shadow:0 0 0 1px rgba(0,229,255,.3),0 8px 22px rgba(0,229,255,.1)}
+.rse.rs96 .rstb tbody tr:not(.rsdet):active td:first-child i{transform:perspective(200px) rotateX(0) translateY(2px) scale(.94)}
 /* v64 · nutrición pro */
 #nul .nuli{padding:0;gap:0;flex-wrap:wrap}.nulm{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;text-align:left;font-family:inherit;padding:8px 6px 8px 10px}.nulm>div{flex:1;min-width:0}.nulm b{display:block;font-size:13.5px;overflow-wrap:anywhere}.nulm small{color:#9fb4b8;font-size:11.5px}.nulm>i{font-style:normal;color:#00e5ff;font-size:22px}.nulm img{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:none}
 .nustar,.numas{width:40px;height:44px;flex:none;border:0;background:none;display:grid;place-items:center;color:#6f8a8f}.nustar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;transition:transform .25s}.nustar.on{color:#ffd166}.nustar.on svg{fill:#ffd166;filter:drop-shadow(0 0 6px rgba(255,209,102,.7));animation:nuSt .4s both}@keyframes nuSt{50%{transform:scale(1.35) rotate(15deg)}}.numas svg{width:20px;height:20px}
@@ -7579,6 +7596,15 @@ var pac95Tog_v96=pac95Tog;pac95Tog=function(e){pac95Tog_v96.apply(this,arguments
 // al refrescar la tabla tras apuntar, las filas no vuelven a entrar animadas (evita el parpadeo)
 var tu95Ref_v96=tu95Ref;tu95Ref=function(){window.TU96R=1;try{return tu95Ref_v96.apply(this,arguments)}finally{window.TU96R=0}};
 var tu95HTML_v96b=tu95HTML;tu95HTML=function(it){var h=tu95HTML_v96b.apply(this,arguments);return window.TU96R?h.replace('class="card allset tu95 tu96','class="card allset tu95 tu96 noan'):h};
+
+
+// ================= v96 · MODO SIMPLE con el mismo aspecto que TUS SERIES: tarjeta, tic con anillo de progreso, números en relieve y «ahora»
+var resumen_v96=resumen;resumen=function(i){resumen_v96.apply(this,arguments);var o=$('rsm'),s=D.sesiones[i];if(!o||!s)return;var L=rsItems(s);
+ o.querySelectorAll('.rse').forEach(function(card,j){var it=L[j];if(!it)return;card.classList.add('rs96');var ns=it.ns||0,n=0;for(var k=0;k<ns;k++)if(serieHecha((it.logs||[])[k]))n++;
+  var ok=card.querySelector('.rseh .rsok');if(ok&&!ok.classList.contains('tu96ok')){ok.classList.add('tu96ok');if(n===ns&&ns)ok.classList.add('hecho');ok.style.setProperty('--p',ns?n/ns:0);ok.innerHTML='<span class="tu96ri"></span><span class="tu96bt">'+OKI+'</span>'}
+  var sm=card.querySelector('.rseh small');if(sm&&ns&&!it.cardio&&!sm.querySelector('.rs96n'))sm.insertAdjacentHTML('beforeend','<span class="rs96n"> · '+n+'/'+ns+' hechas</span>');
+  var act=false;card.querySelectorAll('tbody tr:not(.rsdet)').forEach(function(tr,k){var h=serieHecha((it.logs||[])[k]);tr.classList.toggle('act',!h&&!act&&!it.cardio);if(!h&&!act)act=true;tr.style.setProperty('--i',k)})});
+ o.classList.add('rs96on')};
 
 cargar();
 </script><script>
