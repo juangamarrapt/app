@@ -189,6 +189,13 @@ td input.ok2,.sr input.ok2,.entb input.ok2{box-shadow:inset 0 0 0 1px #c45cff,in
 .enpop h3{margin:0 0 6px;font:900 15px Montserrat,sans-serif}.enpop p{margin:0 0 8px;font-size:13.5px;color:#cfe3e6}.enex{font-size:12px!important;color:var(--mu)!important;border-left:2px solid var(--ln);padding-left:8px}
 .enop{display:block;width:100%;text-align:left;border:1px solid var(--ln);background:var(--bg);border-radius:12px;padding:11px 12px;margin-top:7px}.enop b{display:block;font-size:14px}.enop small{color:var(--mu);font-size:12px}.enop.pr{border-color:var(--cy);background:#0f2a30}
 .endt{width:100%;min-height:100px;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:9px;font-size:14px}.endl div{display:flex;gap:6px;border-top:1px solid var(--ln);padding:5px 0;font-size:13px}.endl div b{flex:1}
+.entb.N>p em.sgok{color:#59e68c;opacity:1;font-weight:bold}.entb.N>p em.sgpr{color:#ffcf6b;opacity:1;font-weight:bold}
+.sgst{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px 10px;font:11.5px/1.35 Arial;border-bottom:1px solid #1b2f34}
+.sgst b{font-size:10.5px;letter-spacing:.08em}.sgst span{flex:1 1 200px;color:#b9c9cc}
+.sgst.ok{background:rgba(89,230,140,.08)}.sgst.ok b{color:#59e68c}
+.sgst.pr{background:rgba(255,176,32,.08)}.sgst.pr b{color:#ffcf6b}
+.sgst button{border:1px solid #ffb020;background:#2a1f08;color:#ffcf6b;border-radius:9px;padding:7px 12px;font:bold 11px Arial;letter-spacing:.06em}
+.sgst button:active{background:#ffb020;color:#1a1200}
 </style></head><body>
 <div id="app"></div><div class="ov" id="ov"></div><div class="toast" id="toast"></div>
 <script>
@@ -452,7 +459,7 @@ function enEj(it,i){var md=enModo(it),hh=enHechas(it);return '<div class="card e
 function enCelda(it,i,l,k,c){var d=enD(),v=l==='P'?(it.plan[c][k]||''):l==='N'?((enSigDe(it)[c]||[])[k]||''):((it.hecho[k]||['','',''])[['reps','kg','rir'].indexOf(c)]||''),dif=l!=='P'&&v!==''&&String(v).replace(',','.')!==String(it.plan[c][k]||'').replace(',','.');
  var inp='<input value="'+esc(v)+'" data-i="'+i+'" data-l="'+l+'" data-k="'+k+'" data-c="'+c+'" class="'+(dif?'dif':'')+'"'+(d.solo?' disabled':'')+(c==='tempo'?' list="cutem"':'')+' inputmode="text" autocomplete="off" onchange="enCambia(this)" onclick="enVer(this)" onkeydown="enTecla(event,this)">';
  return ENPM&&!d.solo&&c!=='tempo'?'<span class="enpm"><b data-d="-1" onpointerdown="enPmDown(event,this)">−</b>'+inp+'<b data-d="1" onpointerdown="enPmDown(event,this)">+</b></span>':inp}
-function enTabla(it,i,l){var d=enD(),C=l==='H'?['reps','kg','rir']:ENCAMP,md=enModo(it),lb=function(c){return c==='rir'?md:ENLAB[c]},tit=l==='P'?'LO QUE PIDES · SEM. '+esc(d.semana):l==='N'?'SEMANA '+(+d.semana+1)+'<em onclick="enSigInfo()">'+(ENSIGG[ST.c.id]?'GUARDADA ✓':'PROPUESTA ⓘ')+'</em>':'LO QUE HA HECHO';
+function enTabla(it,i,l){var d=enD(),C=l==='H'?['reps','kg','rir']:ENCAMP,md=enModo(it),lb=function(c){return c==='rir'?md:ENLAB[c]},tit=l==='P'?'LO QUE PIDES · SEM. '+esc(d.semana):l==='N'?'SEMANA '+(+d.semana+1)+'<em class="'+(ENSIGG[ST.c.id]?'sgok':'sgpr')+'" onclick="enSigInfo()">'+(ENSIGG[ST.c.id]?'SE APLICA TAL CUAL ✓':'SOLO PROPUESTA ⓘ')+'</em>':'LO QUE HA HECHO';
  if(ENCF.est==='S'){var h0='<div class="entb '+l+'"><p>'+tit+'</p><div class="ensrs">';for(var q=0;q<it.ns;q++)h0+='<div class="sr"><span class="sn">S'+(q+1)+'</span>'+C.map(function(c){return '<label>'+lb(c)+enCelda(it,i,l,q,c)+'</label>'}).join('')+'</div>';return h0+'</div></div>'}
  var h='<div class="entb '+l+'"><p>'+tit+'</p><table>';
  if(ENCF.est==='C'){h+='<tr><th>S</th>'+C.map(function(c){return '<th>'+lb(c)+'</th>'}).join('')+'</tr>';for(var k=0;k<it.ns;k++)h+='<tr><td class="l">'+(k+1)+'</td>'+C.map(function(c){return '<td>'+enCelda(it,i,l,k,c)+'</td>'}).join('')+'</tr>'}
@@ -473,6 +480,11 @@ function enValida(el){var it=enIt(el),c=el.dataset.c,k=+el.dataset.k,l=el.datase
 function enMarca(el){var v=String(el.value).trim(),m=enValida(el),ok=m&&ENCF.ok[enOkKey(el,v)];el.classList.toggle('mal',!!m&&!ok);el.classList.toggle('ok2',!!ok);return m&&!ok?m:''}
 function enVer(el){if(!enD())return;if(el.classList.contains('mal')||el.classList.contains('ok2'))enPopVal(el)}
 function enPop(h){var o=$('enov');if(!o){o=document.createElement('div');o.id='enov';o.className='enov';o.onclick=function(e){if(e.target===o)enCierra()};document.body.appendChild(o)}o.innerHTML='<div class="enpop">'+h+'</div>';o.classList.add('on');vib(10)}
+// v89: aviso claro en la tabla de la semana siguiente
+var enTabla_v89=enTabla;enTabla=function(it,i,l){var h=enTabla_v89.apply(this,arguments);if(l!=='N'||i!==0)return h;var d=enD(),nom=String((d&&d.nom)||(ST.c&&ST.c.nombre)||'el cliente').split(' ')[0],g=ENSIGG[ST.c.id];
+ var st=g?'<div class="sgst ok"><b>SE APLICA TAL CUAL</b><span>No es una petición: el lunes '+esc(nom)+' pasa a esta semana sola, con lo que pone aquí. Cada cambio se guarda al momento.</span></div>'
+  :'<div class="sgst pr"><b>SOLO ES UNA PROPUESTA</b><span>Todavía no se aplica. En cuanto cambies algo (o pulses APLICAR) se guarda y el lunes '+esc(nom)+' la tendrá tal cual. Si no, seguirá con el plan de ahora.</span><button onclick="enSigGuarda()">APLICAR ASÍ</button></div>';
+ var k=h.indexOf('</p>');return k<0?h:h.slice(0,k+4)+st+h.slice(k+4)};
 function enCierra(){var o=$('enov');if(o)o.classList.remove('on')}
 function enPopVal(el){window.ENEL=el;enPop('<h3>¿Seguro?</h3><p>'+esc(enValida(el))+'</p><button class="enop pr" onclick="enCierra();ENEL.focus();ENEL.select()"><b>Corregirlo</b><small>Cambia el valor de esta casilla</small></button><button class="enop" onclick="enDejar()"><b>Dejarlo así</b><small>Se queda marcada en morado y te lo seguiré recordando</small></button>'+(cuOkCnt(el.dataset.c,String(el.value).trim(),enD().semana)>=1?'<button class="enop" onclick="enNoAvisar()"><b>No avisarme más de este valor</b><small>Ya lo has dejado así esta semana</small></button>':''))}
 function enNoAvisar(){var el=window.ENEL,v=String(el.value).trim(),k='siempre|'+el.dataset.c+'|'+v.toUpperCase();ENCF.ok[k]=1;api('appAdmEntConfig',{okKey:k,okOn:1}).catch(function(){});enCierra();enMarca(el);el.classList.remove('ok2');toast('No te avisaré más de «'+v+'»')}

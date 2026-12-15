@@ -62,18 +62,24 @@ const aro=new THREE.Mesh(new THREE.RingGeometry(.74,.76,96),new THREE.MeshBasicM
 const matM=()=>new THREE.MeshPhysicalMaterial({color:0xa83a34,roughness:.48,metalness:0,clearcoat:.35,clearcoatRoughness:.5,sheen:.6,sheenColor:new THREE.Color(0xff9a8a),sheenRoughness:.6});
 const matN=new THREE.MeshStandardMaterial({color:0x6e2a27,roughness:.65});
 const matH=new THREE.MeshStandardMaterial({color:0xe9ddc6,roughness:.55,transparent:true,opacity:1});
-let CUERPO=null,MUSC=[],HUESO=null,NEUTRO=null,SEL=null,ALTO=1.8;
+let CUERPO=null,MUSC=[],HUESO=null,NEUTRO=null,SEL=null,ALTO=1.8,ENF=false;
 function tam(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix()}addEventListener('resize',tam);tam();
 const dl=new DRACOLoader();dl.setDecoderPath('./draco/');const gl=new GLTFLoader();gl.setDRACOLoader(dl);
 gl.load('./cuerpo.glb?v=87',g=>{CUERPO=g.scene;const bb=new THREE.Box3().setFromObject(CUERPO),c=bb.getCenter(new THREE.Vector3());ALTO=bb.max.y-bb.min.y;CUERPO.position.set(-c.x,-bb.min.y,-c.z);S.add(CUERPO);
   CUERPO.traverse(o=>{if(!o.isMesh)return;const n=o.name||'';if(n==='HUESO'){HUESO=o;o.material=matH;o.renderOrder=0}else if(n==='M_NEUTRO'){NEUTRO=o;o.material=matN}else if(n.startsWith('M_')){o.userData.id=n.slice(2);o.material=matM();o.userData.base=o.material.color.clone();MUSC.push(o)}});
-  enfocar('f',0);pinta();capa('m');$('carga').style.opacity=0;setTimeout(()=>$('carga').remove(),450);setTimeout(()=>$('hint').style.opacity=0,5000);
+  enfocar('f',0);pinta();capa('m');autoEnf(0);$('carga').style.opacity=0;setTimeout(()=>$('carga').remove(),450);setTimeout(()=>$('hint').style.opacity=0,5000);
   parent.postMessage({c3d:'listo'},'*')},
  x=>{if(x.total)$('pb').style.width=Math.round(100*x.loaded/x.total)+'%'},e=>{$('pt').textContent='NO SE HA PODIDO CARGAR EL MODELO'});
 // vistas
+// v89: si vienes de un ejercicio, la cámara se coloca sola donde se ven sus músculos (delante, detrás o de lado) y se acerca a esa zona
+function autoEnf(ms){if(!ENF||!MUSC.length)return;const ks=Object.keys(MARCA);const L=MUSC.filter(o=>ks.includes(o.userData.id));if(!L.length)return;ENF=false;C.autoRotate=false;
+ const bb=new THREE.Box3();let z=0,x=0;L.forEach(o=>{const b=new THREE.Box3().setFromObject(o);bb.union(b);const c=b.getCenter(new THREE.Vector3()),sz=b.getSize(new THREE.Vector3());z+=c.z;x+=Math.abs(c.x)/(Math.abs(c.x)+sz.x*.5+1e-4)});z/=L.length;x/=L.length;
+ const c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3()),th=.012*ALTO;let v=z<-th?'b':'f';if(Math.abs(z)<=th&&x>.6)v='l';
+ const a=VIS[v][0],d=Math.min(ALTO*1.9,Math.max(ALTO*1.05,Math.max(sz.y,sz.x*.8)*2.5)),ty=Math.min(ALTO*.8,Math.max(ALTO*.25,c.y));
+ irCam(new THREE.Vector3(Math.sin(a)*d,ty+ALTO*.05,Math.cos(a)*d),new THREE.Vector3(0,ty,0),ms);document.querySelectorAll('#vis button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
 const VIS={f:[0,0],b:[Math.PI,0],l:[Math.PI/2,0]};
 let ANIM=null;
-function irCam(pos,tgt,ms=900){const p0=CAM.position.clone(),t0=C.target.clone(),s=performance.now();ANIM=t=>{const u=Math.min(1,(t-s)/ms),q=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;CAM.position.lerpVectors(p0,pos,q);C.target.lerpVectors(t0,tgt,q);if(u>=1)ANIM=null}}
+function irCam(pos,tgt,ms=900){ms=Math.max(1,ms);const p0=CAM.position.clone(),t0=C.target.clone(),s=performance.now();ANIM=t=>{const u=Math.min(1,(t-s)/ms),q=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;CAM.position.lerpVectors(p0,pos,q);C.target.lerpVectors(t0,tgt,q);if(u>=1)ANIM=null}}
 function enfocar(v,ms=900){const a=VIS[v][0],d=ALTO*1.9,tg=new THREE.Vector3(0,ALTO*.52,0);irCam(new THREE.Vector3(Math.sin(a)*d,ALTO*.58,Math.cos(a)*d),tg,ms);document.querySelectorAll('#vis button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
 function capa(v){document.querySelectorAll('#capa button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));const m=v!=='h';MUSC.forEach(o=>o.visible=m);if(NEUTRO)NEUTRO.visible=m;if(HUESO){HUESO.visible=v!=='m';matH.opacity=v==='a'?.55:1;matH.depthWrite=v!=='a'}}
 $('capa').onclick=e=>{const b=e.target.closest('button');if(b){capa(b.dataset.v);vib(8)}};$('vis').onclick=e=>{const b=e.target.closest('button');if(b){C.autoRotate=false;enfocar(b.dataset.v);vib(8)}};
@@ -97,7 +103,7 @@ cv.addEventListener('pointerup',e=>{if(!d0)return;const mv=Math.hypot(e.clientX-
  PT.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);RC.setFromCamera(PT,CAM);const L=MUSC.filter(o=>o.visible);const h=RC.intersectObjects(L,false)[0];selec(h?h.object.userData.id:null)});
 addEventListener('message',e=>{const d=e.data||{};if(d.mus)MUS=d.mus;if(d.marca){MARCA=d.marca;MODO=d.modo||''}if(d.titulo)$('tit').textContent=d.titulo;
  if(d.leyenda){$('leg').innerHTML=d.leyenda.map(x=>'<span><i style="background:'+x[0]+'"></i>'+x[1]+'</span>').join('');$('leg').classList.add('on')}
- pinta();if(d.sel)setTimeout(()=>selec(d.sel),500)});
+ if(d.enfoca)ENF=true;pinta();autoEnf(900);if(d.sel)setTimeout(()=>selec(d.sel),500)});
 parent.postMessage({c3d:'hola'},'*');
 function bucle(t){requestAnimationFrame(bucle);if(ANIM)ANIM(t);C.update();aro.material.opacity=.25+.12*Math.sin(t/700);R.render(S,CAM)}requestAnimationFrame(bucle);
 </script>
