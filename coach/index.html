@@ -1903,4 +1903,14 @@ function ch100Resp(k,b){var w=b.closest('.ch100c'),t=w&&w.querySelector('textare
 function ch100Monta(){try{var d=enD(),s=d&&d.ses&&d.ses[ENS];if(!s)return;document.querySelectorAll('textarea[data-l="H"][data-i]').forEach(function(t){var it=s.items[+t.getAttribute('data-i')];if(!it)return;var box=t.closest('.nts,.ennt');if(!box)return;var nx=box.nextElementSibling;if(nx&&nx.classList.contains('ch100c'))nx.remove();var h=ch100Html(it.clave,it.notaC,it.chat,false);if(h)box.insertAdjacentHTML('afterend',h)});
  var x=document.getElementById('ns99');if(x&&s.notaC!=null){var y=x.querySelector('.ch100c');if(y)y.remove();x.insertAdjacentHTML('beforeend',ch100Html('S'+s.n+'|NOTAC',s.notaC,s.chat,true).replace('<b>CHAT · NOTA DE LA SESIÓN</b>','').replace(/<div class="m c">(?:(?!<\/div>)[\s\S])*<small>Su nota<\/small><\/div>/,'')) }}catch(e){}}
 var pintaEnt_v100c=pintaEnt;pintaEnt=function(){pintaEnt_v100c.apply(this,arguments);ch100Monta();setTimeout(ch100Monta,0)};
-</script></body></html>
+</script>
+<script>
+// v103: rehacer el archivo del cliente con su plan (Google Sheets + app + cuaderno iguales)
+var pintaEnt_v103=pintaEnt;pintaEnt=function(){pintaEnt_v103.apply(this,arguments);var bar=document.querySelector('#cn .enbar'),d=enD();if(!bar||!d||d.solo||bar.querySelector('.sin103'))return;
+ var b=document.createElement('button');b.type='button';b.className='f95btn sin103';b.title='Vuelve a montar su Google Sheets y su app con el plan guardado, para que todo coincida';
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/></svg>REHACER ARCHIVO';
+ b.onclick=function(){if(!confirm('¿Rehacer el archivo de Google Sheets y la app de '+(ST.c.nom||ST.c.nombre||'este cliente')+' con su plan guardado?'))return;b.disabled=true;b.style.opacity=.6;toast('Rehaciendo su archivo… (tarda unos segundos)');
+  api('appAdmSincro103',ST.c.id).then(function(){toast('Listo: Google Sheets, app y cuaderno coinciden');b.disabled=false;b.style.opacity=''}).catch(function(e){toast('No he podido: '+(e&&e.message||e));b.disabled=false;b.style.opacity=''})};
+ bar.appendChild(b)};
+</script>
+</body></html>
