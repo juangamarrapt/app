@@ -415,6 +415,26 @@ em.frz98g.on svg{animation:frzSp 8s linear infinite}@keyframes frzSp{to{transfor
 .frz98t{font:bold 10.5px Arial,sans-serif;letter-spacing:.1em;color:#7d9599;margin:14px 0 2px}.frz98t em{font-style:normal;letter-spacing:0;color:#ffcf6b;font-weight:normal;margin-left:8px}
 .frz98n{margin-top:12px;font-size:11.5px;color:#8fa9ad;line-height:1.5;border-left:2px solid #2b5a78;padding-left:9px}.frz98.busy{opacity:.6;pointer-events:none}
 .frz98c{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:8px}.frz98c svg{width:15px;height:15px}
+.c99tab{display:flex;gap:4px;padding:4px;margin:0 30px 12px 0;border-radius:14px;background:#0b1214;border:1px solid #1f3a40}
+.c99tab button{flex:1;border:0;border-radius:10px;padding:9px 8px;background:none;color:#8fa9ad;font:800 11px Arial;letter-spacing:.8px;cursor:pointer}
+.c99tab button.on{background:linear-gradient(180deg,#ff8aa0,#ff5a7a);color:#2a0710}
+.c99on,.c99tt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;margin:6px 0;border-radius:13px;border:1px solid #1f3a40;background:#0b1214;color:#e6f3f4;cursor:pointer;font:13px Arial}
+.c99on b,.c99tt b{display:block;font-size:13.5px}.c99on small,.c99tt small{display:block;color:#7d9599;font-size:11.5px;margin-top:2px}
+.c99on.on,.c99tt.on{border-color:#ff5a7a;background:linear-gradient(90deg,rgba(255,90,122,.14),rgba(255,90,122,.02))}
+.c99on .frz98sw,.c99tt .frz98sw{flex:none;width:40px;height:23px;border-radius:12px;background:#1a2a2e;border:1px solid #2a4248;position:relative}
+.c99on .frz98sw i,.c99tt .frz98sw i{position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#7d9599;transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
+.c99on.on .frz98sw,.c99tt.on .frz98sw{background:#7a2a3a;border-color:#ff8aa0}.c99on.on .frz98sw i,.c99tt.on .frz98sw i{transform:translateX(17px);background:#ffe2e8}
+.c99g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.c99g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.c99sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.c99s{padding:10px;border-radius:13px;border:1px solid #1f3a40;background:#0b1214}.c99s b{display:block;font-size:12px;letter-spacing:.6px}.c99s small{display:block;color:#7d9599;font-size:11px;margin:2px 0 6px;min-height:28px}
+.c99s.mia{border-color:#ffb020;background:linear-gradient(160deg,rgba(255,176,32,.1),#0b1214)}
+.c99mc{display:flex;flex-direction:column;gap:5px;max-height:340px;overflow:auto;padding-right:4px}
+.c99w{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:11px;background:#0b1214;border:1px solid #17292d;border-left:4px solid var(--fc)}
+.c99w.de{opacity:.75;background:repeating-linear-gradient(135deg,#0b1214 0 8px,#0d1618 8px 16px)}.c99w.act{border-color:#7ff6ff;box-shadow:0 0 12px rgba(127,246,255,.18)}
+.c99wh{width:118px;flex:none}.c99wh b{display:block;font-size:13px}.c99wh small{display:block;font-size:9.5px;letter-spacing:.5px;color:#8fa9ad}
+.c99ws{display:flex;flex-wrap:wrap;gap:4px}.c99ws span{font:700 10.5px Arial;padding:4px 8px;border-radius:999px;background:#13262a;color:#bfe8ff}
+.c99ws span.oUMBRAL,.c99ws span.oFARTLEK{background:#3a2a0a;color:#ffcf6b}.c99ws span.oVO2,.c99ws span.oVEL,.c99ws span.oANA{background:#3a0f18;color:#ff9fb0}.c99ws span.oREC{background:#142a1a;color:#9ff0bb}.c99ws span.oTEST{background:#2a1a3a;color:#d8b4ff}.c99ws span.mia{outline:1px solid #ffb020}
+.ns99{margin:8px 0 2px;padding:10px 14px;border-radius:12px;border:1px solid #6a4c14;background:linear-gradient(160deg,rgba(255,176,32,.12),rgba(255,176,32,.03));color:#f5e6c8;font:13px/1.45 Arial}.ns99 b{display:block;font:800 10px Arial;letter-spacing:1.2px;color:#ffb020;margin-bottom:2px}
 </style></head><body>
 <div id="app"></div><div class="ov" id="ov"></div><div class="toast" id="toast"></div>
 <script>
@@ -1841,4 +1861,34 @@ var FRZ98IO_ADM={vista:function(){var d=enD()||{};return {F:(d.prg||{}).frz||{},
   d.ses.forEach(function(s){s.items.forEach(function(it){var cur=S0[it.clave];if(!cur)return;frz98Mezcla(cur,A[it.clave]||{},enProg(it),it.ns)})});pintaEnt();enSigGuarda()}};
 FRZ98.io=FRZ98IO_ADM;
 var pintaEnt_v98f=pintaEnt;pintaEnt=function(){pintaEnt_v98f.apply(this,arguments);var bar=document.querySelector('#cn .enbar'),d=enD();if(!bar||!d||d.solo)return;var F=(d.prg||{}).frz||{},o=bar.querySelector('.frz98b'),n=frz98Boton(F);if(o)o.replaceWith(n);else{var c=bar.querySelector('.c95btn')||bar.querySelector('.d95btn');if(c&&c.nextSibling)bar.insertBefore(n,c.nextSibling);else bar.appendChild(n)}};
+
+// ===== v99 · PLANIFICACIÓN DEL CARDIO: macrociclo → mesociclos (3+1 o 2+1) → semana, con prioridad de sesiones
+var C99={v:null,busy:0};
+function c99Abrir(){var io=C95.io;if(!io||!io.c99v)return;var w=document.getElementById('c95w');if(w)w.innerHTML='<div class="f95cg"><i></i><i></i><i></i><span>Cargando la planificación…</span></div>';C99.on=1;
+ io.c99v().then(function(v){C99.v=v;c99Pinta()}).catch(function(e){C99.on=0;io.aviso(e.message||String(e),1)})}
+function c99Vuelve(){C99.on=0;c95Pinta()}
+function c99Set(o){var io=C95.io;if(C99.busy)return;C99.busy=1;var w=document.getElementById('c95w');if(w)w.classList.add('f95busy');io.c99s(o).then(function(v){C99.busy=0;C99.v=v;c99Pinta()}).catch(function(e){C99.busy=0;if(w)w.classList.remove('f95busy');io.aviso(e.message||String(e),1)})}
+function c99Aplica(){var io=C95.io;if(!confirm('¿Monto ya las sesiones de cardio que tocan esta semana? Sustituye lo que haya en sus huecos de CARDIO.'))return;var w=document.getElementById('c95w');if(w)w.classList.add('f95busy');io.c99a().then(function(r){io.aviso(r.msg,!r.ok);return io.c99v()}).then(function(v){C99.v=v;c99Pinta()}).catch(function(e){if(w)w.classList.remove('f95busy');io.aviso(e.message||String(e),1)})}
+var C99FC={G:'#2fbf71',E:'#ffb020',A:'#ff5a7a'};
+function c99Pinta(){var w=document.getElementById('c95w');if(!w||!C99.v)return;w.classList.remove('f95busy');var v=C99.v,c=v.cfg,ON=!!c.on;
+ var h='<div class="c99tab"><button onclick="c99Vuelve()">UNA SESIÓN</button><button class="on">PLANIFICACIÓN</button></div>';
+ h+='<div class="f95h"><div><b>Planificación del cardio</b><small>'+d95e(v.nom)+' · Macrociclo → mesociclos con descarga → semana. Cada lunes le monta solo sus sesiones de cardio, en orden de prioridad (la 1 es la que no debe saltarse).</small></div></div>';
+ h+='<button class="c99on'+(ON?' on':'')+'" onclick="c99Set({on:'+(ON?0:1)+'})"><span class="frz98sw"><i></i></span><div><b>'+(ON?'Planificación activada':'Planificación desactivada')+'</b><small>'+(ON?'Cada semana se montan solas sus sesiones de cardio.':'Actívala y cada semana se le montan solas.')+'</small></div></button>';
+ if(v.falta&&v.falta.length)h+='<div class="d95aj">Le falta: <b>'+v.falta.map(d95e).join(', ')+'</b>. La app se lo pide en cuanto tenga cardio que lo necesite; mientras tanto se guía por sensaciones (RPE).</div>';
+ h+='<p class="d95t">OBJETIVO DEL MACROCICLO</p><div class="c95ob">'+v.obj.map(function(x){return '<button class="'+(c.obj===x.k?'on':'')+'" onclick="c99Set({obj:\''+x.k+'\'})" title="'+d95e(x.d)+'"><b>'+d95e(x.n)+'</b><small>'+d95e(x.d)+'</small></button>'}).join('')+'</div>';
+ h+='<p class="d95t">MODALIDAD</p><div class="d95an">'+v.mods.filter(function(m){return m!=='OTRO'}).map(function(m){return '<button class="'+(c.mod===m?'on':'')+'" onclick="c99Set({mod:\''+m+'\'})">'+d95e(m)+'</button>'}).join('')+'</div>';
+ var mx=function(k,val,min,max,st,u){return '<div class="d95mx"><button onclick="c99Set({'+k+':'+Math.max(min,val-st)+'})">−</button><b>'+val+(u||'')+'</b><button onclick="c99Set({'+k+':'+Math.min(max,val+st)+'})">+</button></div>'};
+ h+='<div class="c99g"><div><p class="d95t">SESIONES / SEMANA</p>'+mx('ses',+c.ses,1,4,1)+'</div><div><p class="d95t">MINUTOS / SESIÓN</p>'+mx('min',+c.min,15,150,5,"'")+'</div><div><p class="d95t">SEMANAS DEL MACRO</p>'+mx('sem',+c.sem,4,52,2)+'</div><div><p class="d95t">EMPIEZA EN LA SEMANA</p>'+mx('ini',+c.ini,1,999,1)+'</div></div>';
+ h+='<div class="c99g2"><div><p class="d95t">MESOCICLOS</p>'+d95Seg('c99Meso',[['4','3 + 1','3 semanas subiendo y 1 de descarga (−30 %). Lo habitual.'],['3','2 + 1','2 de carga y 1 de descarga: para quien recupera peor o empieza.']],String(c.meso))+'</div><div><p class="d95t">INTENSIDAD</p>'+d95Seg('c99Dist',[['POLAR','POLARIZADA','~80 % suave (Z1-Z2) y ~20 % duro: la que más evidencia tiene (Seiler).'],['PIRAM','PIRAMIDAL','Más trabajo medio (Z3): útil en fases de base o con poca experiencia.']],c.dist)+'</div><div><p class="d95t">NIVEL</p>'+d95Seg('c99Niv',[['SIMPLE','SIMPLE','Se guía por sensaciones (RPE).'],['PRO','PRO','Zonas de FC, ritmo, potencia o split.']],c.nivel)+'</div></div>';
+ h+='<button class="c99tt'+(c.test?' on':'')+'" onclick="c99Set({test:'+(c.test?0:1)+'})"><span class="frz98sw"><i></i></span><div><b>Test en la primera semana</b><small>La sesión 1 de la primera semana es un test para fijar sus zonas.</small></div></button>';
+ h+='<p class="d95t">SESIONES TUYAS <span class="c96i" title="Marca un hueco como TUYA y la planificación usará tu sesión (la que tengas en ese CARDIO), subiendo volumen cada semana y bajándolo en la descarga.">¿qué es?</span></p><div class="c99sl">'+[1,2,3,4].slice(0,+c.ses).map(function(n){var mia=(c.slots||{})[n]==='MIA'&&(c.tpl||{})[n],hu=(v.huecos||[])[n-1]||{};return '<div class="c99s'+(mia?' mia':'')+'"><b>CARDIO '+n+(n===1?' · PRIORIDAD':'')+'</b><small>'+(mia?'Tu sesión: '+d95e((c.tpl[n]||{}).titulo||'sin título'):'La crea el cuaderno'+(hu.tramos?' · ahora tiene «'+d95e(hu.titulo||hu.tramos+' tramos')+'»':''))+'</small><div class="d95an"><button class="'+(mia?'':'on')+'" onclick="c99Set({slot:{n:'+n+',m:\'AUTO\'}})">AUTOMÁTICA</button><button class="'+(mia?'on':'')+'" onclick="c99Set({slot:{n:'+n+',m:\'MIA\'}})" title="Usa la sesión que tienes ahora en CARDIO '+n+' y la hace progresar">LA MÍA</button></div></div>'}).join('')+'</div>';
+ h+='<p class="d95t">ASÍ QUEDA · '+v.weeks.length+' SEMANAS</p><div class="c99mc">'+v.weeks.map(function(W){var act=W.sem===v.semA;return '<div class="c99w'+(W.desc?' de':'')+(act?' act':'')+'" style="--fc:'+C99FC[W.fase]+'"><div class="c99wh"><b>S'+W.sem+'</b><small>'+d95e(W.faseN)+(W.desc?' · DESCARGA':' · semana '+W.mw)+(act?' · AHORA':'')+'</small></div><div class="c99ws">'+W.ses.map(function(x){return '<span class="o'+x.obj+(x.mia?' mia':'')+'" title="CARDIO '+x.slot+' · '+x.min+'\'">'+x.slot+'. '+d95e(x.tit)+'</span>'}).join('')+'</div></div>'}).join('')+'</div>';
+ h+='<div class="f95b"><button class="f95s" onclick="c99Vuelve()">VOLVER</button><button class="f95ok" onclick="c99Aplica()"'+(ON?'':' disabled title="Actívala primero"')+'>MONTAR ESTA SEMANA YA</button></div>';
+ w.innerHTML=h}
+function c99Meso(x){c99Set({meso:+x})}function c99Dist(x){c99Set({dist:x})}function c99Niv(x){c99Set({nivel:x})}
+if(typeof c95Pinta==='function'){var c95Pinta_v99=c95Pinta;c95Pinta=function(){if(C99.on){c99Pinta();return}c95Pinta_v99.apply(this,arguments);var w=document.getElementById('c95w');if(!w||!C95.io||!C95.io.c99v||w.querySelector('.c99tab'))return;var t=document.createElement('div');t.className='c99tab';t.innerHTML='<button class="on">UNA SESIÓN</button><button onclick="c99Abrir()">PLANIFICACIÓN</button>';w.insertBefore(t,w.firstChild)}}
+var c95Abrir_v99=typeof c95Abrir==='function'?c95Abrir:null;if(c95Abrir_v99)c95Abrir=function(){C99.on=0;return c95Abrir_v99.apply(this,arguments)};
+
+C95IO_ADM.c99v=function(){return api('appAdmCardio99',ST.c.id)};C95IO_ADM.c99s=function(o){return api('appAdmCardio99Set',ST.c.id,o)};C95IO_ADM.c99a=function(){return api('appAdmCardio99Aplica',ST.c.id)};
+var pintaEnt_v99n=pintaEnt;pintaEnt=function(){pintaEnt_v99n.apply(this,arguments);try{var d=enD(),s=d&&d.ses&&d.ses[ENS],tb=document.querySelector('#cn .entabs');if(!tb)return;var x=document.getElementById('ns99');if(!s||!s.notaC){if(x)x.remove();return}if(!x){x=document.createElement('div');x.id='ns99';x.className='ns99';tb.insertAdjacentElement('afterend',x)}x.innerHTML='<b>NOTA DEL CLIENTE · SESIÓN '+s.n+'</b><span>'+esc(s.notaC)+'</span>'}catch(er){}};
 </script></body></html>

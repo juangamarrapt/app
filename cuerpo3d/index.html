@@ -10,7 +10,7 @@ html,body{margin:0;height:100%;background:#05080a;color:#e6f3f4;font:14px/1.4 -a
 .top b{flex:1;font:800 13px Montserrat,Arial,sans-serif;letter-spacing:1.6px;color:#7ff6ff}
 .ib{width:40px;height:40px;border-radius:50%;border:1px solid #1d4a52;background:rgba(12,22,25,.85);color:#fff;font:400 22px/1 Arial;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .ib svg{width:20px;height:20px}
-.bar{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:6px;padding:0 10px;flex-wrap:wrap}
+.bar{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom) + var(--pb,0px));transition:bottom .35s;display:flex;justify-content:center;gap:6px;padding:0 10px;flex-wrap:wrap}
 .seg{display:flex;background:rgba(10,18,20,.9);border:1px solid #1d4a52;border-radius:14px;padding:3px}
 .seg button{border:0;background:none;color:#9fb4b8;padding:8px 11px;border-radius:11px;font:800 11px Arial;letter-spacing:.4px;cursor:pointer}
 .seg button.on{background:linear-gradient(180deg,#7ff6ff,#00c2da);color:#001a1f}
@@ -26,19 +26,29 @@ html,body{margin:0;height:100%;background:#05080a;color:#e6f3f4;font:14px/1.4 -a
 .carga i{width:180px;height:4px;border-radius:3px;background:#12292e;overflow:hidden}.carga i b{display:block;height:100%;width:0;background:linear-gradient(90deg,#00c2da,#7ff6ff);transition:width .2s}
 .carga span{font:700 11px Arial;letter-spacing:1px;color:#7fa9b0}
 .hint{position:fixed;top:calc(62px + env(safe-area-inset-top));left:0;right:0;text-align:center;font:700 11px Arial;color:#7fa9b0;letter-spacing:.4px;transition:opacity .6s;pointer-events:none}
-.cred{position:fixed;right:10px;bottom:calc(122px + env(safe-area-inset-bottom));font:10px Arial;color:#3d5a60;pointer-events:none}
+.cred{position:fixed;right:10px;bottom:calc(122px + env(safe-area-inset-bottom) + var(--pb,0px));font:10px Arial;color:#3d5a60;pointer-events:none}
 .leg{position:fixed;left:12px;top:calc(62px + env(safe-area-inset-top));display:none;flex-direction:column;gap:4px;font:700 10.5px Arial;color:#9fb4b8}
+.mz{position:fixed;right:12px;top:calc(62px + env(safe-area-inset-top));display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.mz .seg button{padding:7px 10px;font-size:10.5px}
+.zb{position:fixed;left:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px}
+.zb button{width:42px;height:42px;border-radius:50%;border:1px solid #1d4a52;background:rgba(12,22,25,.88);color:#e6f3f4;font:700 22px/1 Arial;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.45);transition:transform .15s,background .2s}
+.zb button:active{transform:scale(.9);background:#00c2da;color:#001a1f}.zb button svg{width:19px;height:19px}
+.zb small{font:800 8px Arial;letter-spacing:.6px;color:#7fa9b0;text-align:center;margin-top:-4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{border:1px solid #1d6a75;background:rgba(0,229,255,.08);color:#bff8ff;border-radius:999px;padding:6px 10px;font:700 11px Arial;cursor:pointer}
+.chips button:active{background:#00c2da;color:#001a1f}
+.bar .seg button{padding:8px 9px;font-size:10.5px}
+.info{bottom:calc(118px + env(safe-area-inset-bottom) + var(--pb,0px));transition:transform .3s cubic-bezier(.2,1.2,.4,1),opacity .25s,bottom .35s}
 .leg.on{display:flex}.leg span{display:flex;align-items:center;gap:6px}.leg i{width:10px;height:10px;border-radius:50%}
 </style>
 <script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
 </head><body>
 <div class="bg"></div><canvas id="c"></canvas>
 <div class="top"><button class="ib" id="cerrar" aria-label="Cerrar">×</button><b id="tit">TU CUERPO EN 3D</b><button class="ib" id="reset" aria-label="Volver a centrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
-<div class="hint" id="hint">Gira con un dedo · acerca con dos · toca un músculo</div>
-<div class="leg" id="leg"></div>
+<div class="hint" id="hint">Gira con un dedo · acerca con dos · toca un músculo o una zona</div>
+<div class="leg" id="leg"></div><div class="mz"><div class="seg" id="modo"><button data-v="z" class="on" title="Toca y se marca la región entera (por ejemplo, todo el cuádriceps)">ZONA</button><button data-v="m" title="Toca y se marca solo esa parte (por ejemplo, el vasto lateral)">MÚSCULO</button></div></div><div class="zb"><button id="zmas" aria-label="Acercar">+</button><button id="zmen" aria-label="Alejar">−</button><button id="zvta" aria-label="Dar la vuelta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6M10 6L4 12l6 6"/></svg></button><small>VUELTA</small><button id="zgir" aria-label="Girar solo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg></button><small>GIRAR</small></div>
 <div class="carga" id="carga"><i><b id="pb"></b></i><span id="pt">CARGANDO EL MODELO 3D…</span></div>
-<div class="info" id="info"><small id="ig"></small><h3 id="in"></h3><p id="if"></p><div class="act"><button class="p" id="iej">VER SUS EJERCICIOS</button><button class="g" id="ifoc">ACERCAR</button></div></div>
-<div class="bar"><div class="seg" id="capa"><button data-v="m" class="on">MÚSCULOS</button><button data-v="a">LOS DOS</button><button data-v="h">ESQUELETO</button></div><div class="seg" id="vis"><button data-v="f">FRENTE</button><button data-v="b">ESPALDA</button><button data-v="l">LADO</button></div></div>
+<div class="info" id="info"><small id="ig"></small><h3 id="in"></h3><p id="if"></p><div class="chips" id="ich"></div><div class="act"><button class="p" id="iej">VER SUS EJERCICIOS</button><button class="g" id="ifoc">ACERCAR</button></div></div>
+<div class="bar"><div class="seg" id="capa"><button data-v="m" class="on" title="Todos los músculos">SUPERFICIAL</button><button data-v="p" title="Quita la capa de fuera y verás los músculos profundos">PROFUNDA</button><button data-v="a" title="Músculos con el esqueleto debajo">+ HUESOS</button><button data-v="h">ESQUELETO</button></div><div class="seg" id="vis"><button data-v="f">FRENTE</button><button data-v="b">ESPALDA</button><button data-v="l">LADO</button></div></div>
 <div class="cred">Modelo: Z-Anatomy · CC BY-SA 4.0</div>
 <script type="module">
 import * as THREE from 'three';
@@ -62,7 +72,11 @@ const aro=new THREE.Mesh(new THREE.RingGeometry(.74,.76,96),new THREE.MeshBasicM
 const matM=()=>new THREE.MeshPhysicalMaterial({color:0xa83a34,roughness:.48,metalness:0,clearcoat:.35,clearcoatRoughness:.5,sheen:.6,sheenColor:new THREE.Color(0xff9a8a),sheenRoughness:.6});
 const matN=new THREE.MeshStandardMaterial({color:0x6e2a27,roughness:.65});
 const matH=new THREE.MeshStandardMaterial({color:0xe9ddc6,roughness:.55,transparent:true,opacity:1});
-let CUERPO=null,MUSC=[],HUESO=null,NEUTRO=null,SEL=null,ALTO=1.8,ENF=false;
+let CUERPO=null,MUSC=[],HUESO=null,NEUTRO=null,SEL=null,SELS=[],ALTO=1.8,ENF=false,MZ='z',CAPA='m';
+// músculos que quedan debajo de otros: con PROFUNDA se quita la capa de fuera
+const PROF=['pectoral_menor','supraespinoso','romboides_mayor','romboides_menor','elevador_escapula','erectores','cuadrado_lumbar','transverso','oblicuo_int','gluteo_medio','gluteo_menor','piriforme','iliopsoas','vasto_intermedio','semimembranoso','aductor_mayor','pectineo','soleo','tibial_posterior','braquial','redondo_menor','escalenos','esplenio','biceps_corta','triceps_medial','infraespinoso'];
+const grupoDe=id=>(MUS[id]||[])[1]||'';
+const miembros=id=>{const g=grupoDe(id);return g?MUSC.map(o=>o.userData.id).filter(x=>grupoDe(x)===g):[id]};
 function tam(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix()}addEventListener('resize',tam);tam();
 const dl=new DRACOLoader();dl.setDecoderPath('./draco/');const gl=new GLTFLoader();gl.setDRACOLoader(dl);
 gl.load('./cuerpo.glb?v=87',g=>{CUERPO=g.scene;const bb=new THREE.Box3().setFromObject(CUERPO),c=bb.getCenter(new THREE.Vector3());ALTO=bb.max.y-bb.min.y;CUERPO.position.set(-c.x,-bb.min.y,-c.z);S.add(CUERPO);
@@ -81,7 +95,7 @@ const VIS={f:[0,0],b:[Math.PI,0],l:[Math.PI/2,0]};
 let ANIM=null;
 function irCam(pos,tgt,ms=900){ms=Math.max(1,ms);const p0=CAM.position.clone(),t0=C.target.clone(),s=performance.now();ANIM=t=>{const u=Math.min(1,(t-s)/ms),q=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;CAM.position.lerpVectors(p0,pos,q);C.target.lerpVectors(t0,tgt,q);if(u>=1)ANIM=null}}
 function enfocar(v,ms=900){const a=VIS[v][0],d=ALTO*1.9,tg=new THREE.Vector3(0,ALTO*.52,0);irCam(new THREE.Vector3(Math.sin(a)*d,ALTO*.58,Math.cos(a)*d),tg,ms);document.querySelectorAll('#vis button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
-function capa(v){document.querySelectorAll('#capa button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));const m=v!=='h';MUSC.forEach(o=>o.visible=m);if(NEUTRO)NEUTRO.visible=m;if(HUESO){HUESO.visible=v!=='m';matH.opacity=v==='a'?.55:1;matH.depthWrite=v!=='a'}}
+function capa(v){CAPA=v;document.querySelectorAll('#capa button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));const m=v!=='h';MUSC.forEach(o=>o.visible=m&&(v!=='p'||PROF.includes(o.userData.id)));if(NEUTRO)NEUTRO.visible=m&&v!=='p';if(HUESO){HUESO.visible=v!=='m';matH.opacity=v==='a'||v==='p'?.55:1;matH.depthWrite=!(v==='a'||v==='p');matH.transparent=true}if(SEL&&!MUSC.some(o=>o.visible&&SELS.includes(o.userData.id)))selec(null);pinta()}
 $('capa').onclick=e=>{const b=e.target.closest('button');if(b){capa(b.dataset.v);vib(8)}};$('vis').onclick=e=>{const b=e.target.closest('button');if(b){C.autoRotate=false;enfocar(b.dataset.v);vib(8)}};
 $('reset').onclick=()=>{selec(null);enfocar('f');C.autoRotate=true;vib(8)};
 $('cerrar').onclick=()=>parent.postMessage({c3d:'cerrar'},'*');
@@ -89,21 +103,32 @@ function vib(n){try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}}
 // colores: seleccionado (cian), marcados por la app (verde → ámbar según nivel), resto (rojo músculo)
 function pinta(){MUSC.forEach(o=>{const id=o.userData.id,m=o.material;let col=o.userData.base,em=0x000000,ei=0;
   if(MARCA[id]!=null){const v=MARCA[id];col=new THREE.Color().lerpColors(new THREE.Color(0x2fbf71),new THREE.Color(0xff8a2a),Math.min(1,v));em=col.getHex();ei=.18}
-  if(SEL===id){col=new THREE.Color(0x00d8f0);em=0x00a8c0;ei=.55}
-  m.color.copy(col);m.emissive.setHex(em);m.emissiveIntensity=ei;m.transparent=SEL&&SEL!==id&&!MARCA[id];m.opacity=m.transparent?.5:1;m.depthWrite=!m.transparent});
+  const es=SELS.includes(id);if(es){col=new THREE.Color(id===SEL&&SELS.length>1?0x7ff6ff:0x00d8f0);em=0x00a8c0;ei=id===SEL&&SELS.length>1?.7:.55}
+  m.color.copy(col);m.emissive.setHex(em);m.emissiveIntensity=ei;m.transparent=!!SEL&&!es&&!MARCA[id];m.opacity=m.transparent?.5:1;m.depthWrite=!m.transparent});
  if(NEUTRO){NEUTRO.material.transparent=!!SEL;NEUTRO.material.opacity=SEL?.35:1}}
-function selec(id){SEL=id;pinta();const I=$('info');if(!id){I.classList.remove('on');return}const M=MUS[id]||[id.replace(/_/g,' '),'',''];
- $('in').textContent=(M[0]||'').replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());$('ig').textContent=(M[1]||'').toUpperCase();$('if').textContent=M[2]||'';I.classList.add('on');vib(12);C.autoRotate=false}
-$('iej').onclick=()=>{if(SEL)parent.postMessage({c3d:'musculo',id:SEL},'*')};
-$('ifoc').onclick=()=>{const o=MUSC.find(x=>x.userData.id===SEL);if(!o)return;const bb=new THREE.Box3().setFromObject(o),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3()).length();const dir=CAM.position.clone().sub(C.target).normalize();irCam(c.clone().add(dir.multiplyScalar(Math.max(.5,sz*2.6))),c)};
+function nom(id){return ((MUS[id]||[id])[0]||'').replace(/_/g,' ').replace(/^./,c=>c.toUpperCase())}
+function selec(id,modo,avisa){SEL=id;SELS=id?(((modo||MZ)==='z')?miembros(id):[id]):[];pinta();const I=$('info');if(!id){I.classList.remove('on');return}const M=MUS[id]||[id.replace(/_/g,' '),'',''],zona=(modo||MZ)==='z'&&SELS.length>1;
+ $('in').textContent=zona?(M[1]||nom(id)):nom(id);$('ig').textContent=zona?'ZONA · '+SELS.length+' PARTES':(M[1]||'').toUpperCase();$('if').textContent=zona?'Toca una parte para verla sola:':M[2]||'';
+ $('ich').innerHTML=zona?SELS.map(x=>'<button data-id="'+x+'">'+nom(x)+'</button>').join(''):'';I.classList.add('on');vib(12);C.autoRotate=false;if(avisa!==false)manda()}
+function manda(){if(!SEL)return;const zona=SELS.length>1;parent.postMessage({c3d:'musculo2',id:SEL,grupo:zona?grupoDe(SEL):'',ids:SELS},'*')}
+$('ich').onclick=e=>{const b=e.target.closest('button');if(!b)return;selec(b.dataset.id,'m');enfocaSel()};
+$('modo').onclick=e=>{const b=e.target.closest('button');if(!b)return;MZ=b.dataset.v;document.querySelectorAll('#modo button').forEach(x=>x.classList.toggle('on',x===b));vib(8);if(SEL)selec(SEL,MZ,false)};
+function zoom(f){const dir=CAM.position.clone().sub(C.target),d=Math.max(C.minDistance,Math.min(C.maxDistance,dir.length()*f));C.autoRotate=false;irCam(C.target.clone().add(dir.normalize().multiplyScalar(d)),C.target.clone(),450)}
+$('zmas').onclick=()=>{zoom(1/1.35);vib(8)};$('zmen').onclick=()=>{zoom(1.35);vib(8)};
+$('zvta').onclick=()=>{const dir=CAM.position.clone().sub(C.target);dir.x=-dir.x;dir.z=-dir.z;C.autoRotate=false;irCam(C.target.clone().add(dir),C.target.clone(),800);vib(8)};
+$('zgir').onclick=()=>{C.autoRotate=!C.autoRotate;$('zgir').style.background=C.autoRotate?'#00c2da':'';$('zgir').style.color=C.autoRotate?'#001a1f':'';vib(8)};
+function enfocaSel(){const L=MUSC.filter(x=>SELS.includes(x.userData.id));if(!L.length)return;const bb=new THREE.Box3();L.forEach(o=>bb.union(new THREE.Box3().setFromObject(o)));const c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3()).length();const dir=CAM.position.clone().sub(C.target).normalize();irCam(c.clone().add(dir.multiplyScalar(Math.max(.5,sz*2.2))),c)}
+$('iej').onclick=()=>manda();
+$('ifoc').onclick=()=>enfocaSel();
 // tocar: si el dedo apenas se mueve es un toque
 const RC=new THREE.Raycaster(),PT=new THREE.Vector2();let d0=null;
 cv.addEventListener('pointerdown',e=>{d0=[e.clientX,e.clientY,performance.now()];C.autoRotate=false});
 cv.addEventListener('pointerup',e=>{if(!d0)return;const mv=Math.hypot(e.clientX-d0[0],e.clientY-d0[1]),t=performance.now()-d0[2];d0=null;if(mv>8||t>450)return;
- PT.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);RC.setFromCamera(PT,CAM);const L=MUSC.filter(o=>o.visible);const h=RC.intersectObjects(L,false)[0];selec(h?h.object.userData.id:null)});
+ PT.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);RC.setFromCamera(PT,CAM);const L=MUSC.filter(o=>o.visible);const h=RC.intersectObjects(L,false)[0];if(!h){selec(null);return}const id=h.object.userData.id;if(SEL&&SELS.includes(id)&&MZ==='z'&&SELS.length>1&&SEL!==id){selec(id,'m');return}selec(id)});
 addEventListener('message',e=>{const d=e.data||{};if(d.mus)MUS=d.mus;if(d.marca){MARCA=d.marca;MODO=d.modo||''}if(d.titulo)$('tit').textContent=d.titulo;
  if(d.leyenda){$('leg').innerHTML=d.leyenda.map(x=>'<span><i style="background:'+x[0]+'"></i>'+x[1]+'</span>').join('');$('leg').classList.add('on')}
- if(d.enfoca)ENF=true;pinta();autoEnf(900);if(d.sel)setTimeout(()=>selec(d.sel),500)});
+ if(d.pad!=null){document.documentElement.style.setProperty('--pb',(+d.pad||0)+'px');return}
+ if(d.enfoca)ENF=true;pinta();autoEnf(900);if(d.sel)setTimeout(()=>selec(d.sel,'m',false),500);if(d.desel)selec(null)});
 parent.postMessage({c3d:'hola'},'*');
 function bucle(t){requestAnimationFrame(bucle);if(ANIM)ANIM(t);C.update();aro.material.opacity=.25+.12*Math.sin(t/700);R.render(S,CAM)}requestAnimationFrame(bucle);
 </script>
