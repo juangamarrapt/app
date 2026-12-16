@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612152246';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612160855';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -6237,7 +6237,9 @@ var ir_v84=ir;ir=function(p){if(p!=='hoy'&&(ANV.w||ANV.d!==null)){ANV={w:0,d:nul
 // ===== v85 · deslizar el dedo para cambiar de página del menú (de PERFIL vuelve a INICIO y al revés)
 (function(){var ORD=['hoy','ent','pro','msg','yo'],x0=null,y0=0,t0=0,dx=0,dir=0,pg=null;
  var libre=function(t){if(!t||!t.closest)return false;
-  if(t.closest('input,textarea,select,iframe,canvas,video,[type=range],.ckd,.anvn,.andd,.anw,.noswipe,.nav,.modal,.ia,.iabg'))return false;
+  if(t.closest('input,textarea,select,iframe,canvas,video,svg,[type=range],.ckd,.anvn,.andd,.anw,#anw,.anw2,#anat,#c3dw,.noswipe,.nav,.modal,.ia,.iabg,.dc96,.an95p,.bibw,#bibw,.rsm,.cuerpoc,.anfig,.smw,.tu95,.paco,.crw,.rs97d,.mtg,.lab3d'))return false;
+  if(document.body.classList.contains('fs97')||document.body.classList.contains('noscroll')||document.querySelector('.pg.on.tu95on,.dc96,.an95p,#bibw.on,.bibw.on,.rsm.on,.ckd.on,[data-noswipe]'))return false;
+  for(var q=t;q&&q!==document.body;q=q.parentElement){var ta=getComputedStyle(q).touchAction;if(ta&&ta!=='auto'&&ta!=='manipulation'&&ta.indexOf('pan-x')<0&&ta!=='pan-y pinch-zoom'&&ta!=='pinch-zoom')return false;if(q.id==='anw'||q.classList&&q.classList.contains('noswipe'))return false}
   if(document.querySelector('.modal.on,.ia.on,.iabg.on,.ov.on,#rsm.on,#ejdet,#c3dw,.ejdet'))return false;
   if(t.closest('#pg-ent')&&document.querySelector('#pg-ent [onclick^="mover("]'))return false;
   for(var e=t;e&&e!==document.body;e=e.parentElement){if(e.scrollWidth>e.clientWidth+4){var o=getComputedStyle(e).overflowX;if(o==='auto'||o==='scroll')return false}}return true};
@@ -7644,6 +7646,29 @@ var resumen_v97=resumen;resumen=function(i){resumen_v97.apply(this,arguments);va
 var resumen_v97b=resumen;resumen=function(i){resumen_v97b.apply(this,arguments);var o=$('rsm'),s=D.sesiones[i];if(!o||!s)return;var L=rsItems(s);
  o.querySelectorAll('.rse').forEach(function(card,j){var it=L[j];if(!it)return;card.querySelectorAll('tbody tr:not(.rsdet)').forEach(function(tr,k){var l=(it.logs||[])[k];if(!(l&&/NO HECHA/i.test(String(l[2]||''))))return;tr.classList.add('no97');tr.classList.remove('ok');var c=tr.querySelector('td i');if(c)c.textContent='–';
   var cells=tr.querySelectorAll('td');cells.forEach(function(td,q){if(q>0&&/NO HECHA|^0$/i.test(td.textContent.trim()))td.textContent=q===1?'—':'no hecha'});var d=tr.nextElementSibling;var hc=d&&d.querySelector('.hc');if(hc)hc.innerHTML='<i>NO REALIZADA</i>Marcada como no hecha'})})};
+
+// ===== v98 · brillos más lentos (cada 10 s y 15 s) y MI CUERPO sin retardo
+(function(){var st=document.createElement('style');st.textContent=
+'.sesc .num::after{animation:numBri98 10s cubic-bezier(.45,0,.25,1) infinite!important;animation-delay:calc(var(--d,0s) * 2)!important}'+
+'@keyframes numBri98{0%,74%{left:-60%}100%{left:130%}}'+
+'.card.bibc2:after{width:34%;background:linear-gradient(90deg,transparent,rgba(127,233,245,.14),transparent)!important;animation:bibSh98 10s cubic-bezier(.45,0,.25,1) infinite!important;animation-delay:2.5s!important}'+
+'@keyframes bibSh98{0%,74%{left:-45%}100%{left:135%}}'+
+'#meta .msem:after{display:none!important;animation:none!important}'+
+'#meta .msem{animation:msem98 15s ease-in-out infinite;animation-delay:4s;transform-origin:50% 60%;will-change:transform;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .18s cubic-bezier(.2,1.4,.4,1),box-shadow .3s,border-color .3s}'+
+'#meta .msem svg,#meta .msem .msd{transition:transform .25s}'+
+'@keyframes msem98{0%,88%,100%{transform:perspective(260px) rotateX(0) translateY(0);border-color:rgba(0,229,255,.45);box-shadow:0 0 14px rgba(0,229,255,.18),inset 0 1px 0 rgba(255,255,255,.12)}'+
+'91%{transform:perspective(260px) rotateX(14deg) translateY(-1px);border-color:rgba(0,229,255,.75);box-shadow:0 3px 12px rgba(0,229,255,.26),inset 0 1px 0 rgba(255,255,255,.2)}'+
+'94%{transform:perspective(260px) rotateX(-6deg) translateY(0)}97%{transform:perspective(260px) rotateX(2deg)}}'+
+'#meta .msem:active{animation:none;transform:perspective(260px) rotateX(18deg) scale(.95);box-shadow:0 0 6px rgba(0,229,255,.3)}'+
+'#pg-pro>.card,#pg-pro>.hx-wrap,#pg-pro .hx-cue,#pg-pro .hx-wrap{animation:none!important}'+
+'.cuerpoc,.anfig,.anw2{touch-action:pan-y pinch-zoom}'+
+'.pg.on:not(.pgin)>.card,.pg.on:not(.pgin)>.sesc,.pg.on:not(.pgin)>h2{animation:none!important}'+
+'@media (prefers-reduced-motion:reduce){#meta .msem,.sesc .num::after,.card.bibc2:after{animation:none!important}}';
+ // la animación de entrada de las tarjetas solo al cambiar de página (antes se repetía cada vez que se repintaba algo → parpadeo)
+ var pin=function(g){if(!g)return;g.classList.add('pgin');clearTimeout(g._t98);g._t98=setTimeout(function(){g.classList.remove('pgin')},1100)};
+ var ir_v98=ir;ir=function(pg){var r=ir_v98.apply(this,arguments);pin(document.getElementById('pg-'+pg));return r};
+ pin(document.querySelector('.pg.on'));
+document.head.appendChild(st)})();
 
 cargar();
 </script><script>
