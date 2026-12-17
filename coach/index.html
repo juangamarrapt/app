@@ -1912,5 +1912,25 @@ var pintaEnt_v103=pintaEnt;pintaEnt=function(){pintaEnt_v103.apply(this,argument
  b.onclick=function(){if(!confirm('¿Rehacer el archivo de Google Sheets y la app de '+(ST.c.nom||ST.c.nombre||'este cliente')+' con su plan guardado?'))return;b.disabled=true;b.style.opacity=.6;toast('Rehaciendo su archivo… (tarda unos segundos)');
   api('appAdmSincro103',ST.c.id).then(function(){toast('Listo: Google Sheets, app y cuaderno coinciden');b.disabled=false;b.style.opacity=''}).catch(function(e){toast('No he podido: '+(e&&e.message||e));b.disabled=false;b.style.opacity=''})};
  bar.appendChild(b)};
+</script><script>
+// v105: perfil del cliente en la app de entrenador
+function pf105Esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function pf105Html(o){var v=o.v||{},h='<div class="pf105"><div class="pf105h"><b>PERFIL · '+pf105Esc(String(o.nombre||'').toUpperCase())+'</b><small>Se guarda en su archivo y en la hoja PERFILES de PLANES AUTO.</small></div>';
+ var f=o.ficha||{};if(f.objCliente||f.expCliente||f.salud)h+='<div class="pf105f"><i>LO QUE DICE EN SU FICHA</i>'+(f.objCliente?'<p><b>Objetivo:</b> '+pf105Esc(f.objCliente)+'</p>':'')+(f.expCliente?'<p><b>Experiencia:</b> '+pf105Esc(f.expCliente)+'</p>':'')+(f.salud?'<p><b>Salud:</b> '+pf105Esc(f.salud)+'</p>':'')+'</div>';
+ (o.campos||[]).forEach(function(c){var k=c[0],val=v[k]==null?'':String(v[k]);h+='<label class="pf105c"><span>'+pf105Esc(c[1])+'</span>';
+  if(c[2]==='sel')h+='<select data-k="'+k+'"><option value="">—</option>'+c[3].map(function(x){return '<option'+(x===val?' selected':'')+'>'+pf105Esc(x)+'</option>'}).join('')+'</select>';
+  else if(c[2]==='chk'){var L=val?val.split(' | '):[];h+='<div class="pf105k" data-k="'+k+'">'+c[3].map(function(x){return '<button type="button" class="'+(L.indexOf(x)>-1?'on':'')+'" onclick="this.classList.toggle(\'on\')">'+pf105Esc(x)+'</button>'}).join('')+'</div>'}
+  else if(k==='notas'||k==='prec'||k==='mat')h+='<textarea data-k="'+k+'" rows="2">'+pf105Esc(val)+'</textarea>';
+  else h+='<input data-k="'+k+'" '+(c[2]==='num'?'inputmode="numeric" ':'')+'value="'+pf105Esc(val)+'">';
+  h+='</label>'});
+ return h+'<div class="pf105b"><button type="button" class="pf105g" onclick="pf105Guarda(this)">GUARDAR PERFIL</button></div></div>'}
+function pf105Lee(w){var v={};w.querySelectorAll('[data-k]').forEach(function(e){var k=e.getAttribute('data-k');if(e.classList.contains('pf105k')){v[k]=[].map.call(e.querySelectorAll('button.on'),function(b){return b.textContent}).join(' | ')}else v[k]=e.value.trim()});return v}
+var PF105CSS='.pf105{font:13px Arial,sans-serif;color:#e8f2f3}.pf105h b{display:block;font-size:15px;color:#fff}.pf105h small{color:#8fa6aa}.pf105f{margin:10px 0;padding:10px;border:1px solid #23414a;border-radius:12px;background:#0b1517}.pf105f i{font:bold 10px Arial;letter-spacing:1px;color:#00e5ff;font-style:normal}.pf105f p{margin:4px 0 0}.pf105c{display:block;margin:10px 0}.pf105c span{display:block;font:bold 11px Arial;color:#9fb4b8;margin-bottom:4px}.pf105c input,.pf105c select,.pf105c textarea{width:100%;box-sizing:border-box;background:#0d1618;border:1px solid #24393d;border-radius:10px;color:#fff;padding:10px;font:14px Arial}.pf105k{display:flex;flex-wrap:wrap;gap:6px}.pf105k button{border:1px solid #2a4448;background:#0d1618;color:#cfe;border-radius:10px;padding:7px 10px;font:12px Arial;cursor:pointer}.pf105k button.on{background:#00c2da;color:#001a1f;border-color:#00c2da;font-weight:bold}.pf105b{position:sticky;bottom:0;padding:10px 0;background:linear-gradient(transparent,#0a0f10 30%)}.pf105g{width:100%;height:46px;border:0;border-radius:12px;background:#00e5ff;color:#001a1f;font:900 13px Arial;letter-spacing:1px;cursor:pointer}';
+
+(function(){var st=document.createElement('style');st.textContent=PF105CSS+'.pf105{padding:4px}';document.head.appendChild(st)})();
+function pf105Abre(){enPop('<div id="pf105w">Cargando…</div>');api('appAdmPerfil105',ST.c.id).then(function(o){var w=document.getElementById('pf105w');if(w)w.innerHTML=pf105Html(o)}).catch(function(e){toast('No he podido: '+(e&&e.message||e))})}
+function pf105Guarda(b){b.disabled=true;b.textContent='GUARDANDO…';api('appAdmPerfil105Guardar',ST.c.id,pf105Lee(document.getElementById('pf105w'))).then(function(){toast('Perfil guardado (también en la hoja PERFILES)');try{enCierra()}catch(_){}}).catch(function(e){b.disabled=false;b.textContent='GUARDAR PERFIL';toast('No he podido: '+(e&&e.message||e))})}
+var pintaEnt_v105=pintaEnt;pintaEnt=function(){pintaEnt_v105.apply(this,arguments);var bar=document.querySelector('#cn .enbar'),d=enD();if(!bar||!d||d.solo||bar.querySelector('.pf105btn'))return;var b=document.createElement('button');b.type='button';b.className='f95btn pf105btn';b.title='Perfil del cliente';b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>PERFIL';b.onclick=pf105Abre;bar.insertBefore(b,bar.firstChild)};
 </script>
+
 </body></html>
