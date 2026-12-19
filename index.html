@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612191946';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612191948';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -8188,6 +8188,7 @@ var P111CSS=[
 '#ini110 .q1ses h2{font-weight:500!important;font-size:21px!important;letter-spacing:-.015em!important;line-height:1.2!important;margin:4px 0 12px!important;color:inherit!important}',
 '#ini110 .q1rw{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}',
 '#ini110 .q1bt{border:0;background:#17191A;color:#F7F7F5;border-radius:30px;padding:11px 22px;font:600 14px "DM Sans",Inter,sans-serif;flex:none}html.dk110 #ini110 .q1bt{background:#7FC3C7;color:#111517}#ini110 .q1bt:active{transform:scale(.96)}',
+'#ini110 h1:before,#ini110 h1:after,#ini110 h2:before,#ini110 h2:after{display:none!important;content:none!important}#ini110 h1,#ini110 h2{padding:0!important;border:0!important;background:none!important}',
 '#ini110 .q1gr{display:grid;grid-template-columns:repeat(3,1fr)}',
 '#ini110 .q1gr button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:13px 10px 12px;border-right:1px solid #E1E2DF;-webkit-tap-highlight-color:transparent;transition:background .15s}',
 'html.dk110 #ini110 .q1gr button{border-color:#272B2B}',
@@ -8201,7 +8202,7 @@ var P111IC={bike:'<circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5
  scale:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 10a3.5 3.5 0 0 1 6 0M12 10l1.5-1.5"/>',chart:'<path d="M4 19h16M7 15v-3M12 15V8M17 15v-5"/>',msg:'<path d="M5 5.5h14v10H10l-4 3.5v-3.5H5z"/>',medal:'<circle cx="12" cy="9" r="5"/><path d="M9 13.2 8 20.5l4-2.2 4 2.2-1-7.3"/>'};
 function p111sv(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+P111IC[k]+'</svg>'}
 function p111sig(){var sg=-1;try{D.sesiones.some(function(s,i){if(!s.hecha){sg=i;return true}})}catch(e){}return sg}
-function p111card(){var l=[];try{l=cardioSes()}catch(e){}for(var i=0;i<l.length;i++){if(!(D.cardioLogs&&D.cardioLogs['C'+l[i].n+'|HECHA']===true))return [i,l[i]]}return null}
+function p111card(){var l=[];try{l=cardioSes()}catch(e){}if(!l.length)return 0;for(var i=0;i<l.length;i++){if(!(D.cardioLogs&&D.cardioLogs['C'+l[i].n+'|HECHA']===true))return [i,l[i]]}return null}
 function p111ent(sel){try{ir('ent')}catch(e){}setTimeout(function(){var c=document.querySelector('#pg-ent '+sel);if(c){c.scrollIntoView({block:'center'});c.click()}},320)}
 function p111emp(){p111ent('.sesc.sig')}
 function p111cardio(){p111ent('.sesc.cardio:not(.hecha)')}
@@ -8217,7 +8218,7 @@ function p111HTML(){var now=new Date(),h=now.getHours(),DN=['domingo','lunes','m
   o+='<div class="q1ses"><span class="q1mu">'+(hh?'Sigues con':'Hoy')+'</span><h2>'+esc(s.titulo||('Sesión '+s.n))+'</h2><div class="q1rw"><span class="q1mu">'+(hh?hh+' de '+n+' ejercicios hechos':n+(n===1?' ejercicio':' ejercicios')+(ser?', unos '+mi+' minutos':''))+'</span><button class="q1bt" onclick="p111emp()">'+(hh?'Seguir':'Empezar')+'</button></div></div>'}
  else o+='<div class="q1ses"><span class="q1mu">Esta semana</span><h2>Has hecho todas tus sesiones</h2><div class="q1rw"><span class="q1mu">Buen trabajo. Descansa y recupera.</span></div></div>';
  var cd=p111card(),pe='',nl=0,ck=false;try{pe=ultimoPeso()}catch(e){}try{nl=+D.noLeidos||0;ck=!!D.checkin}catch(e){}
- var G=[['bike','Cardio',cd?(cd[1].titulo?String(cd[1].titulo).split(/[·.]/)[0].trim().toLowerCase().replace(/^./,function(c){return c.toUpperCase()}).slice(0,22):'Sesión '+cd[1].n):'Hecho esta semana','p111cardio()'],
+ var G=[['bike','Cardio',cd===0?'Sin cardio en tu plan':cd?(cd[1].titulo?String(cd[1].titulo).split(/[·.]/)[0].trim().toLowerCase().replace(/^./,function(c){return c.toUpperCase()}).slice(0,22):'Sesión '+cd[1].n):'Hecho esta semana','p111cardio()'],
   ['check','Check-in',ck?'Hecho hoy':'Sin hacer','checkin()'],['scale','Peso',pe?pe+' kg':'Sin apuntar','p111peso()'],
   ['chart','Progreso','Tu evolución',"ir('pro')"],['msg','Mensajes',nl?(nl===1?'1 nuevo':nl+' nuevos'):'Al día',"ir('msg')"],['medal','Retos','Misiones e hitos','p111retos()']];
  o+='<div class="q1gr">'+G.map(function(g){return '<button onclick="'+g[3]+'">'+p111sv(g[0])+'<b>'+g[1]+'</b><small>'+esc(g[2])+'</small></button>'}).join('')+'</div>';
