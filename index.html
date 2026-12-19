@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612192345';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612192346';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -8660,14 +8660,14 @@ function p127HTML(){var nom='',ini='',full='';try{full=String(D.nombre||'').trim
   '<p class="pf1d">Entrenando con JuanGamarraPT</p>'+
   '<div class="pf1b"><button onclick="ajustes()">Ajustes</button><button onclick="ir(\'msg\')">Escribir a Juan</button></div>'+
   '<div class="pf2">'+
-   '<div class="pf2c"><div class="pf2a">'+esc(ini)+'</div><b>Mi ficha</b><span>Tus datos para que el plan encaje contigo</span><button onclick="p127ficha()">Ver ficha</button></div>'+
+   '<div class="pf2c"><div class="pf2a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></div><b>Mi ficha</b><span>Tus datos para que el plan encaje contigo</span><button onclick="p127ficha()">Ver ficha</button></div>'+
    '<button class="pf2f" onclick="p126abre()" style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.65)),url('+p127foto(10908014)+')"><b>Herramientas</b><span>Calculadoras y más</span></button>'+
   '</div>'+
   '<button class="pf3" onclick="p127apr()"><div><small>Aprende</small><b>¿Por qué cuesta tanto ganar fuerza al principio?</b><span>Ver explicaciones</span></div><i style="background-image:url('+p127foto(29224211)+')"></i></button></div>'}
 function p127ficha(){var b=document.querySelector('#fic button');if(b){b.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){try{b.click()}catch(e){}},350)}}
 function p127apr(){var e=document.getElementById('plg_apr');if(!e)return;e.classList.add('pf127v');if(!e.classList.contains('on'))plgTog('apr');setTimeout(function(){e.scrollIntoView({behavior:'smooth',block:'start'})},120)}
 var P127CSS=[
-'html body #pg-yo #pf127{margin:4px 0 10px}','html body #pg-yo #pf127 .pf1n::before,html body #pg-yo #pf127 .pf1n::after{display:none!important;content:none!important}',
+'html body #pg-yo #pf127{margin:4px 12px 14px}','html body #pg-yo #pf127 .pf1n::before,html body #pg-yo #pf127 .pf1n::after{display:none!important;content:none!important}',
 'html body #pg-yo #pf127 .pf1h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:22px 18px 0;background:#1C1C1A;border-radius:28px 28px 0 0}',
 'html body #pg-yo #pf127 .pf1n,html body #pg-yo #pf127 .pf1d,html body #pg-yo #pf127 .pf1b{background:#1C1C1A;margin:0}',
 'html body #pg-yo #pf127 .pf1b{border-radius:0 0 28px 28px;padding:16px 16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}',
