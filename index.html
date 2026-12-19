@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612192312';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612192313';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -8554,7 +8554,7 @@ function p125activo(salto){var L=p125bts(),i=-1;L.forEach(function(b,k){if(b.cla
  L.forEach(function(b,k){b.classList.toggle('a125',k===i)});P125.ix=i;p125icono(L[i]);P125.t=p125cx(L[i]);if(salto||!P125.x){P125.x=P125.t;P125.v=0;p125pinta()}else p125anim()}
 function p125arranca(){if(P125.ok||!PRO110.on)return;var n=document.querySelector('.nav');if(!n||!n.querySelector('button'))return;P125.ok=1;window.P125on=true;document.documentElement.classList.add('nav125');
  var st=document.createElement('style');st.id='p125css';st.textContent=P125CSS;document.head.appendChild(st);
- var sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.id='nv125';sv.setAttribute('preserveAspectRatio','none');sv.setAttribute('data-p110no','1');sv.innerHTML='<path/>';n.insertBefore(sv,n.firstChild);
+ var sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.id='nv125';sv.setAttribute('preserveAspectRatio','none');sv.setAttribute('data-p110no','1');sv.innerHTML='<path/>';sv.style.cssText='position:absolute!important;left:0!important;top:0!important;display:block!important;pointer-events:none;overflow:visible;z-index:0;margin:0!important;width:auto;height:auto';n.insertBefore(sv,n.firstChild);
  var bb=document.createElement('div');bb.id='nb125';bb.setAttribute('data-p110no','1');n.appendChild(bb);
  p125activo(true);window.addEventListener('resize',function(){p125activo(true)});
  // arrastrar manteniendo pulsado
