@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612192314';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612192315';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -8544,7 +8544,7 @@ var P124CSS=[
 var P125={x:0,t:0,v:0,raf:0,sc:false,ix:-1};window.P125on=false;
 function p125bts(){var n=document.querySelector('.nav');return n?[].slice.call(n.querySelectorAll(':scope > button')):[]}
 function p125cx(b){var n=document.querySelector('.nav');if(!n||!b)return 0;var r=b.getBoundingClientRect(),q=n.getBoundingClientRect();return r.left-q.left+r.width/2}
-function p125path(x,w,s,H){H=H||80;var y=0,d=30+Math.min(6,s*.2),a=44+s,c=26+s*.6;x=Math.max(a,Math.min(w-a,x));
+function p125path(x,w,s,H){H=H||80;var y=0,d=36+Math.min(6,s*.2),a=50+s,c=30+s*.6;x=Math.max(a,Math.min(w-a,x));
  return 'M0 '+(y+18)+'Q0 '+y+' 18 '+y+'L'+(x-a).toFixed(1)+' '+y+'C'+(x-c).toFixed(1)+' '+y+' '+(x-c+4).toFixed(1)+' '+(y+d)+' '+x.toFixed(1)+' '+(y+d)+'C'+(x+c-4).toFixed(1)+' '+(y+d)+' '+(x+c).toFixed(1)+' '+y+' '+(x+a).toFixed(1)+' '+y+'L'+(w-18)+' '+y+'Q'+w+' '+y+' '+w+' '+(y+18)+'L'+w+' '+H+'L0 '+H+'Z'}
 function p125pinta(){var n=document.querySelector('.nav'),sv=document.getElementById('nv125'),bb=document.getElementById('nb125');if(!n||!sv||!bb)return;var w=n.clientWidth,s=Math.min(28,Math.abs(P125.v)*1.6);
  var H=Math.max(40,n.clientHeight);sv.setAttribute('viewBox','0 0 '+w+' '+H);sv.setAttribute('width',w);sv.setAttribute('height',H);sv.style.setProperty('width',w+'px','important');sv.style.setProperty('height',H+'px','important');sv.querySelector('path').setAttribute('d',p125path(P125.x,w,s,H));bb.style.transform='translateX('+(P125.x-27).toFixed(1)+'px) scale('+(1+s*.012).toFixed(3)+','+(1-s*.008).toFixed(3)+')'}
@@ -8575,7 +8575,7 @@ var P125CSS=[
 'html.pro110.nav125.nav125 body .nav>button.a125{color:#6B1A25!important}html.pro110.dk110.nav125.nav125 body .nav>button.a125{color:#D98C95!important}',
 'html.pro110.nav125.nav125 body .nav>button.a125 svg{opacity:0!important}',
 'html.pro110.nav125.nav125 body .nav button[data-p=ent] .fab110,html.pro110.dk110.nav125.nav125 body .nav button[data-p=ent] .fab110{width:auto!important;height:auto!important;background:transparent!important;color:inherit!important;box-shadow:none!important;border-radius:0!important;margin:0!important}',
-'html.nav125 #nb125{position:absolute;left:0;top:-24px;width:54px;height:54px;border-radius:50%;z-index:2;pointer-events:none;display:flex;align-items:center;justify-content:center;background:#6B1A25;color:#FFFFFF;box-shadow:0 8px 20px rgba(107,26,37,.35);will-change:transform}',
+'html.nav125 #nb125{position:absolute;left:0;top:-31px;width:54px;height:54px;border-radius:50%;z-index:2;pointer-events:none;display:flex;align-items:center;justify-content:center;background:#6B1A25;color:#FFFFFF;box-shadow:0 8px 20px rgba(107,26,37,.35);will-change:transform}',
 'html.nav125.dk110 #nb125{background:#A8323F;box-shadow:0 8px 24px rgba(168,50,63,.45)}',
 'html.nav125 #nb125 svg{width:24px;height:24px;stroke:currentColor!important;fill:none}html.nav125 #nb125 svg *{stroke:currentColor!important}'
 ].join('\n');
