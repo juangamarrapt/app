@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612200044';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612200051';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -8723,15 +8723,17 @@ p125bts=function(){var n=document.querySelector('.nav');return n?[].slice.call(n
  if(cs.length===2){var pr=[].slice.call(cs[0].children).filter(function(x){return /ir\('pro'\)/.test(x.getAttribute('onclick')||'')})[0];
   var fo=p124t({f:3763872,h:190,c:'q3f',m:'Antes y después',b:'<div class="q3n">Mis fotos</div>',on:"p122foco('fot')"});
   if(pr)pr.outerHTML=fo;else cs[0].insertAdjacentHTML('beforeend',fo);
-  cs[1].insertAdjacentHTML('beforeend',p124t({h:212,c:'q3cal',m:'Tus días activos',b:p132cal()+'<span class="q3s"><b>'+act+'</b> '+(act===1?'día':'días')+' este mes</span>',on:"p122foco('cal')"}));[].slice.call(cs).forEach(function(c){var L=c.querySelectorAll('.q3t');L.forEach(function(t,i){t.insertAdjacentHTML('beforeend','<i class="q3num">'+(i+1)+'<em>/'+L.length+'</em></i>')})})}
+  cs[1].insertAdjacentHTML('beforeend',p124t({h:212,c:'q3cal',m:'Tus días activos',b:p132cal()+'<span class="q3s"><b>'+act+'</b> '+(act===1?'día':'días')+' este mes</span>',on:"p122foco('cal')"}))}
  return d.innerHTML}})();
 // ruleta: movimiento muy lento y arrastre con inercia
 var P128={c:[],raf:0,t:0};
 function p128cols(){return [].slice.call(document.querySelectorAll('#ini110 .q3c'))}
 function p128paso(ts){P128.raf=requestAnimationFrame(p128paso);var dt=P128.t?Math.min(.05,(ts-P128.t)/1000):0;P128.t=ts;var cs=p128cols();if(!cs.length||!cs[0].offsetParent)return;
- cs.forEach(function(c,i){var s=P128.c[i]||(P128.c[i]={off:0,v:0,dr:0}),k=c.querySelector('.q3k'),g=k&&k.querySelector('.q3g2');if(!g)return;var H=g.offsetHeight;if(!H)return;
-  var base=i===0?7:-7;if(!s.dr){s.v+=(base-s.v)*(1-Math.exp(-dt*1.6));s.off+=s.v*dt}
-  var y=((s.off%H)+H)%H-H;k.style.transform='translate3d(0,'+y.toFixed(2)+'px,0)'})}
+ cs.forEach(function(c,i){var s=P128.c[i]||(P128.c[i]={off:0,v:0,dr:0}),k=c.querySelector('.q3k'),g=k&&k.querySelector('.q3g2');if(!g)return;var H=g.offsetHeight,V=(c.parentNode&&c.parentNode.clientHeight)||c.clientHeight;if(!H||!V)return;
+  var mn=Math.min(0,V-H);if(!s.ini){s.ini=1;s.off=i===0?mn:0;s.v=0}
+  if(!s.dr){if(!s.fin){var base=i===0?7:-7;s.v+=(base-s.v)*(1-Math.exp(-dt*1.6))}else s.v*=Math.exp(-dt*4);s.off+=s.v*dt}
+  if(s.off>0){s.off=0;s.v=0;if(i===0)s.fin=1}if(s.off<mn){s.off=mn;s.v=0;if(i===1)s.fin=1}
+  k.style.transform='translate3d(0,'+s.off.toFixed(2)+'px,0)'})}
 function p128ini(){if(P128.raf)return;P128.raf=requestAnimationFrame(p128paso);
  var cur=null;
  document.addEventListener('pointerdown',function(e){var c=e.target.closest&&e.target.closest('#ini110 .q3c');if(!c)return;var i=p128cols().indexOf(c);if(i<0)return;var s=P128.c[i]||(P128.c[i]={off:0,v:0,dr:0});
@@ -8739,7 +8741,7 @@ function p128ini(){if(P128.raf)return;P128.raf=requestAnimationFrame(p128paso);
  document.addEventListener('pointermove',function(e){if(!cur||e.pointerId!==cur.id)return;var dy=e.clientY-cur.ly,now=performance.now();
   if(!cur.mv&&Math.abs(e.clientY-cur.y)>7){cur.mv=true;try{cur.el.setPointerCapture(e.pointerId)}catch(x){}}
   if(cur.mv){cur.s.off+=dy;var dtt=Math.max(1,now-cur.lt);cur.s.v=cur.s.v*.6+(dy/dtt*1000)*.4;e.preventDefault()}cur.ly=e.clientY;cur.lt=now},{capture:true,passive:false});
- var fin=function(e){if(!cur||e.pointerId!==cur.id)return;var c=cur;cur=null;c.s.dr=0;if(c.mv){if(performance.now()-c.lt>90)c.s.v=0;c.s.v=Math.max(-2600,Math.min(2600,c.s.v));
+ var fin=function(e){if(!cur||e.pointerId!==cur.id)return;var c=cur;cur=null;c.s.dr=0;if(c.mv)c.s.fin=1;if(c.mv){if(performance.now()-c.lt>90)c.s.v=0;c.s.v=Math.max(-2600,Math.min(2600,c.s.v));
    var bloq=function(ev){ev.stopPropagation();ev.preventDefault();document.removeEventListener('click',bloq,true)};document.addEventListener('click',bloq,true);setTimeout(function(){document.removeEventListener('click',bloq,true)},350)}};
  document.addEventListener('pointerup',fin,true);document.addEventListener('pointercancel',fin,true)}
 // perfil
@@ -8748,7 +8750,7 @@ function p128perfil(){document.body.classList.toggle('p128y',!!document.querySel
 p127ficha=function(){var f=document.getElementById('fic');if(!f)return;f.classList.add('p128fv');var b=f.querySelector('button');setTimeout(function(){try{if(b&&!b.closest('.on'))b.click()}catch(e){}f.scrollIntoView({behavior:'smooth',block:'start'})},60)};
 var P128CSS=[
 '#rd122 .rdi[data-k=ses]{--x:-112px!important;--y:-84px!important}#rd122 .rdi[data-k=car]{--x:0px!important;--y:-158px!important}#rd122 .rdi[data-k=prg]{--x:112px!important;--y:-84px!important}',
-'#ini110 .q3c .q3k{animation:none!important}#ini110 .q3c{touch-action:none;cursor:grab}',
+'#ini110 .q3k>.q3g2+.q3g2{display:none!important}#ini110 .q3c{overflow:hidden!important}'+'#ini110 .q3c .q3k{animation:none!important}#ini110 .q3c{touch-action:none;cursor:grab}',
 // progreso solo se ve dentro de Entrenar
 'html.pro110 .nav>button[data-p=pro]{display:none!important}',
 'html.pro110 #pg-pro>*{display:revert}',
