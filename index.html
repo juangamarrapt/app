@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612200051';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612200055';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -8723,7 +8723,7 @@ p125bts=function(){var n=document.querySelector('.nav');return n?[].slice.call(n
  if(cs.length===2){var pr=[].slice.call(cs[0].children).filter(function(x){return /ir\('pro'\)/.test(x.getAttribute('onclick')||'')})[0];
   var fo=p124t({f:3763872,h:190,c:'q3f',m:'Antes y después',b:'<div class="q3n">Mis fotos</div>',on:"p122foco('fot')"});
   if(pr)pr.outerHTML=fo;else cs[0].insertAdjacentHTML('beforeend',fo);
-  cs[1].insertAdjacentHTML('beforeend',p124t({h:212,c:'q3cal',m:'Tus días activos',b:p132cal()+'<span class="q3s"><b>'+act+'</b> '+(act===1?'día':'días')+' este mes</span>',on:"p122foco('cal')"}))}
+  var rt=[].slice.call(cs[1].children).filter(function(x){return /p124hoja\('ret'\)/.test(x.getAttribute('onclick')||'')})[0];(rt||cs[1]).insertAdjacentHTML(rt?'beforebegin':'beforeend',p124t({h:212,c:'q3cal',m:'Tus días activos',b:p132cal()+'<span class="q3s"><b>'+act+'</b> '+(act===1?'día':'días')+' este mes</span>',on:"p122foco('cal')"}))}
  return d.innerHTML}})();
 // ruleta: movimiento muy lento y arrastre con inercia
 var P128={c:[],raf:0,t:0};
