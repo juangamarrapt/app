@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612192306';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612192307';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -8482,7 +8482,7 @@ window.addEventListener('resize',function(){try{p124ajusta()}catch(e){}});
 function p124limpia(){var pg=document.getElementById('pg-hoy');if(!pg)return;var keep=false;[].slice.call(pg.children).forEach(function(e){if(e.id==='ini110'){return}var t=(e.textContent||'').toUpperCase();
  if(keep){keep=false;return}if(e.tagName==='H2'&&/CITA/.test(t)){keep=true;return}if(/MODO PAUSA|EN PAUSA/.test(t)&&!/RETOS/.test(t))return;e.classList.add('p124x')})}
 // hojas a pantalla completa con degradado (Tu semana y Retos)
-function p124hoja(k){var src=null,tit='';if(k==='sem'){src=document.getElementById('anw');if(src)src=src.closest('.card')||src;tit='Tu semana'}else{var l=document.querySelectorAll('#pg-hoy .card');for(var i=0;i<l.length;i++)if(/RETOS, MISIONES|MISIONES E INSIGNIAS/i.test(l[i].textContent)){src=l[i];break}tit='Retos'}
+function p124hoja(k){var src=null,tit='';if(k==='sem'){src=document.querySelector('#pg-hoy .card.anil');if(!src){src=document.getElementById('anw');if(src)src=src.closest('.card')||src}tit='Tu semana'}else{var l=document.querySelectorAll('#pg-hoy .card');for(var i=0;i<l.length;i++)if(/RETOS, MISIONES|MISIONES E INSIGNIAS/i.test(l[i].textContent)){src=l[i];break}tit='Retos'}
  var o=document.getElementById('hj124');if(!o){o=document.createElement('div');o.id='hj124';o.innerHTML='<div class="hjh"><b></b><button class="hjx" aria-label="Cerrar" onclick="p124cierra()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="hjc"></div>';document.body.appendChild(o)}
  o.querySelector('.hjh b').textContent=tit;var c=o.querySelector('.hjc');c.innerHTML='';
  if(src){o.__ph=document.createComment('hj124');src.parentNode.insertBefore(o.__ph,src);src.classList.remove('p124x');c.appendChild(src);o.__src=src}else c.innerHTML='<p class="p122m">Aún no hay nada que enseñar aquí.</p>';
