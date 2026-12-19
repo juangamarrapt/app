@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612192106';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612192108';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -8280,7 +8280,7 @@ try{var ajPinta_p113=ajPinta;ajPinta=function(){var h=ajPinta_p113.apply(this,ar
 setTimeout(function(){try{var m=/[?&]dbg110=([^&]+)/.exec(location.search);if(!m)return;var sel=decodeURIComponent(m[1]);setInterval(function(){var d=document.getElementById('dbg110');if(!d){d=document.createElement('pre');d.id='dbg110';d.style.cssText='position:fixed;left:0;right:0;top:0;max-height:60vh;overflow:auto;z-index:2147483647;background:#fff;color:#000;font:11px monospace;padding:6px;white-space:pre-wrap;margin:0';document.body.appendChild(d)}var o='';[].slice.call(document.querySelectorAll(sel)).slice(0,6).forEach(function(e){var c=getComputedStyle(e);o+=e.tagName+'.'+e.className+' | color '+c.color+' | fill '+c.webkitTextFillColor+' | clip '+(c.webkitBackgroundClip||c.backgroundClip)+' | bgimg '+c.backgroundImage.slice(0,60)+' | bg '+c.backgroundColor+' | inline '+(e.getAttribute('style')||'').slice(0,120)+'\n'});d.textContent=o||'nada'},1500)}catch(e){}},500);
 
 // ---------- v119 · guardián de contraste: nada se vuelve invisible al seleccionarlo ----------
-var P119NO='[data-p110no],.dsp,.dskp,#av,#avi,#avm,#avf,#avc,.avhab,#anat,#anfig,.anfig,.med,.cue3d,.hx-cue .hxo,video,iframe,canvas';
+var P119NO='[data-p110no],#av,#avi,#avm,#avf,#avc,.avhab,#anat,#anfig,.anfig,.med,.cue3d,.hx-cue .hxo,video,iframe,canvas';
 function p119rgb(s){var m=/rgba?\(([^)]+)\)/.exec(s||'');if(!m)return null;var n=m[1].split(/[\s,\/]+/).filter(Boolean).map(parseFloat);return [n[0],n[1],n[2],n.length>3?n[3]:1]}
 function p119lum(c){function f(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])}
 function p119ratio(a,b){var x=p119lum(a),y=p119lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
