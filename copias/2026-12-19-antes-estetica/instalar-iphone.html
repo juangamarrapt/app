@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instala tu app en el iPhone · JuanGamarraPT</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#000;--panel:#0d1315;--linea:#1d2a2d;--cian:#00e5ff;--oro:#ffb020;--texto:#eef3f4;--suave:#93a3a6;--verde:#4cd964}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--negro);color:var(--texto);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:560px;margin:0 auto;padding:28px 20px 64px}
+h1,h2,h3,.marca{font-family:Montserrat,Arial,sans-serif}
+.marca{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px}
+.marca img{width:44px;height:44px;border-radius:11px}
+h1{font-size:30px;line-height:1.15;font-weight:900;margin:26px 0 10px;letter-spacing:-.3px}
+.intro{color:var(--suave);margin:0 0 8px}
+.tiempo{display:inline-flex;gap:8px;align-items:center;margin-top:8px;padding:6px 12px;border:1px solid var(--linea);border-radius:999px;font-size:14px;color:var(--texto)}
+.tiempo b{color:var(--oro)}
+.copiar{display:none;width:100%;margin:18px 0 0;padding:15px;border:0;border-radius:14px;background:var(--cian);color:#00262b;font:800 16px Montserrat,Arial,sans-serif;cursor:pointer}
+.copiar.on{display:block}
+ol.pasos{list-style:none;margin:36px 0 0;padding:0;counter-reset:p}
+.paso{counter-increment:p;position:relative;padding:0 0 46px 54px}
+.paso::before{content:counter(p);position:absolute;left:0;top:-2px;width:38px;height:38px;border-radius:50%;background:var(--oro);color:#1a1200;font:900 18px/38px Montserrat,Arial,sans-serif;text-align:center}
+.paso:not(:last-child)::after{content:"";position:absolute;left:18px;top:44px;bottom:8px;width:2px;background:linear-gradient(var(--linea),transparent)}
+.paso h2{font-size:19px;line-height:1.3;margin:4px 0 6px;font-weight:800}
+.paso p{margin:0 0 6px;color:#c9d3d5}
+.paso p.nota{font-size:14px;color:var(--suave)}
+kbd{font:inherit;font-weight:700;color:var(--cian)}
+/* móvil dibujado */
+.movil{width:236px;margin:18px 0 0;border-radius:36px;padding:9px;background:#1c1f20;box-shadow:inset 0 0 0 1.5px #3a3f41,0 18px 40px rgba(0,229,255,.06)}
+.pantalla{position:relative;height:430px;border-radius:28px;overflow:hidden;background:#f2f2f7;color:#111;font:13px/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+.oscura{background:#050708;color:#fff}
+.isla{position:absolute;top:8px;left:50%;width:74px;height:20px;margin-left:-37px;border-radius:12px;background:#000;z-index:3}
+.hora{position:absolute;top:10px;left:22px;font-weight:700;font-size:12px;z-index:2}
+/* marcador de toque */
+.toque{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid var(--cian);background:rgba(0,229,255,.18);z-index:5;pointer-events:none}
+.toque::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid var(--cian);animation:onda 1.6s ease-out infinite}
+@keyframes onda{to{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.toque::after{animation:none;opacity:.5}}
+/* piezas de pantalla */
+.chat{padding:46px 12px 0}
+.burbuja{max-width:88%;margin:8px 0;padding:9px 11px;border-radius:16px;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.burbuja a{color:#0a64d8;word-break:break-all}
+.burbuja.mia{margin-left:auto;background:#dcf8c6}
+.web{position:absolute;inset:0;padding-top:40px;background:#050708;color:#fff}
+.web .card{margin:10px;padding:12px;border-radius:14px;background:#12191b;border:1px solid #1d2a2d;font-size:11.5px}
+.web .card b{display:block;font:800 12.5px Montserrat,Arial,sans-serif;margin-bottom:6px}
+.web .btn{margin-top:8px;padding:9px;border-radius:10px;background:#1f2729;text-align:center;font-weight:800;font-size:11px}
+.web .btn.c{background:var(--cian);color:#00262b}
+.barra{position:absolute;left:0;right:0;bottom:0;height:72px;padding:12px 10px 0;display:flex;gap:8px;align-items:flex-start;background:rgba(245,245,247,.96);border-top:1px solid #d9d9de}
+.barra .bt{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:18px;color:#333;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.barra .dir{flex:1;height:36px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:11.5px;color:#333;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.velo{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:3}
+.menu{color:#111;position:absolute;right:10px;bottom:80px;width:180px;border-radius:14px;background:#fbfbfd;overflow:hidden;z-index:4;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.menu div{padding:10px 12px;border-bottom:1px solid #e6e6ea;display:flex;justify-content:space-between}
+.menu div:last-child{border:0}
+.hoja{color:#111;position:absolute;left:0;right:0;bottom:0;height:300px;border-radius:18px 18px 0 0;background:#f2f2f7;z-index:4;padding:12px 10px}
+.hoja .cab{display:flex;gap:9px;align-items:center;padding:4px 4px 12px}
+.hoja .cab img{width:34px;height:34px;border-radius:8px}
+.hoja .cab small{display:block;color:#777}
+.apps{display:flex;gap:10px;padding:0 4px 12px}
+.apps i{width:40px;height:40px;border-radius:10px;background:#d8d8de;display:block}
+.lista{border-radius:12px;background:#fff;overflow:hidden}
+.lista div{padding:10px 12px;border-bottom:1px solid #ececf0;display:flex;justify-content:space-between}
+.lista div:last-child{border:0}
+.lista .clave{font-weight:700}
+.dialogo{position:absolute;inset:0;background:#f2f2f7;z-index:4;padding:44px 12px 0}
+.dialogo .top{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:16px}
+.dialogo .top b{color:#0a64d8}
+.dialogo .top span{color:#0a64d8}
+.fila{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:#fff}
+.fila img{width:46px;height:46px;border-radius:11px}
+.fila small{display:block;color:#888;font-size:11px}
+.interr{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:10px 12px;border-radius:12px;background:#fff}
+.sw{width:40px;height:24px;border-radius:12px;background:var(--verde);position:relative}
+.sw::after{content:"";position:absolute;right:2px;top:2px;width:20px;height:20px;border-radius:50%;background:#fff}
+.inicio{position:absolute;inset:0;padding:48px 12px 0;background:radial-gradient(120% 80% at 30% 10%,#2a5d73,#0c1d2a 60%,#060a10);display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;align-content:start}
+.ap{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:8px;color:#fff;white-space:nowrap}
+.ap i{width:38px;height:38px;border-radius:11px;display:block}
+.ap img{width:38px;height:38px;border-radius:11px}
+.bienv{position:absolute;inset:0;padding:70px 18px 0;background:radial-gradient(120% 80% at 50% 0%,#06262c,#000 60%);color:#fff;text-align:center}
+.bienv img{width:56px;height:56px;border-radius:14px}
+.bienv b{display:block;margin:10px 0 4px;color:var(--cian);font:900 15px Montserrat,Arial,sans-serif;letter-spacing:1.5px}
+.bienv .in{margin-top:16px;padding:10px;border-radius:10px;border:1px solid #2a3a3d;background:#0d1314;text-align:left;color:#9aa;font-size:11px}
+.bienv .en{margin-top:8px;padding:10px;border-radius:10px;background:var(--cian);color:#000;font-weight:900;font-size:12px}
+.pegar{position:absolute;left:26px;top:226px;padding:7px 12px;border-radius:9px;background:#2b2b2e;color:#fff;font-size:12px;z-index:4}
+/* ayuda */
+.ayuda{margin-top:8px;border-top:1px solid var(--linea);padding-top:28px}
+.ayuda h2{font-size:22px;margin:0 0 14px;font-weight:900}
+details{border:1px solid var(--linea);border-radius:14px;background:var(--panel);margin:10px 0}
+summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--cian);font-weight:900}
+details[open] summary::after{content:"–"}
+details div{padding:0 16px 14px;color:#c9d3d5}
+details p{margin:0 0 8px}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.pie{margin-top:36px;color:var(--suave);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<div class="marca"><img src="icon-192.png" alt="">JuanGamarraPT</div>
+<h1>Instala tu app en el iPhone</h1>
+<p class="intro">Tendrás el icono JG en tu pantalla de inicio, se abrirá a pantalla completa y funcionará aunque no tengas cobertura en el gimnasio.</p>
+<span class="tiempo">Te lleva <b>1 minuto</b> y solo se hace una vez</span>
+<button class="copiar" id="copiar" type="button">Copiar mi enlace</button>
+
+<ol class="pasos">
+
+<li class="paso">
+<h2>Abre tu enlace con Safari</h2>
+<p>Toca el enlace que te ha mandado tu entrenador por WhatsApp o correo.</p>
+<p class="nota">Si se abre dentro de WhatsApp, Gmail o Instagram, busca la opción <kbd>Abrir en Safari</kbd> (suele estar en el icono de la brújula o en los tres puntos). Tiene que ser Safari: desde otras apps no aparece la opción de instalar.</p>
+<div class="movil" aria-hidden="true"><div class="pantalla">
+<div class="isla"></div><div class="hora">9:41</div>
+<div class="chat">
+<div class="burbuja">¡Hola! Aquí tienes tu app de entrenamiento 💪<br><a>https://juangamarrapt.github.io/app/?u=…</a></div>
+<div class="burbuja mia">¡Genial, gracias!</div>
+</div>
+<span class="toque" style="left:42%;top:112px"></span>
+</div></div>
+</li>
+
+<li class="paso">
+<h2>Copia tu enlace antes de instalar</h2>
+<p>En la pantalla de inicio de tu app baja hasta la tarjeta <kbd>Pon la app en tu móvil</kbd>, elige iPhone y toca <kbd>Copiar mi enlace</kbd>.</p>
+<p class="nota">Es por si la app te lo pide la primera vez que la abras desde el icono. Así lo tendrás listo para pegar.</p>
+<div class="movil" aria-hidden="true"><div class="pantalla oscura">
+<div class="isla"></div><div class="hora">9:41</div>
+<div class="web" style="padding-top:44px">
+<div class="card"><b>PON LA APP EN TU MÓVIL</b>Se abre con un toque y funciona aunque no tengas cobertura.<div class="btn c">COPIAR MI ENLACE</div><div class="btn">YA LA TENGO EN MI MÓVIL</div></div>
+</div>
+<span class="toque" style="left:50%;top:168px"></span>
+</div></div>
+</li>
+
+<li class="paso">
+<h2>Toca los tres puntos ··· de abajo a la derecha</h2>
+<p>Están en la barra de abajo de Safari, al lado de la dirección de la web.</p>
+<p class="nota">¿Tu iPhone es más antiguo y no tiene esos tres puntos? Toca directamente el botón Compartir (un cuadrado con una flecha hacia arriba) y salta al paso 5.</p>
+<div class="movil" aria-hidden="true"><div class="pantalla oscura">
+<div class="isla"></div><div class="hora" style="color:#fff">9:41</div>
+<div class="web"><div class="card"><b>Hola, tu plan</b>Sesión 1 · Pierna</div><div class="card"><b>Tus sesiones</b>5 sesiones esta semana</div></div>
+<div class="barra"><span class="bt">‹</span><span class="dir">juangamarrapt.github.io</span><span class="bt">···</span></div>
+<span class="toque" style="left:190px;top:388px"></span>
+</div></div>
+</li>
+
+<li class="paso">
+<h2>Toca Compartir</h2>
+<p>Se abre un menú pequeño. Elige <kbd>Compartir</kbd>.</p>
+<div class="movil" aria-hidden="true"><div class="pantalla oscura">
+<div class="isla"></div>
+<div class="web"><div class="card"><b>Hola, tu plan</b>Sesión 1 · Pierna</div></div>
+<div class="velo"></div>
+<div class="menu"><div>Compartir <span>⇪</span></div><div>Añadir a favoritos <span>☆</span></div><div>Buscar en la página <span>⌕</span></div><div>Nueva pestaña <span>+</span></div></div>
+<div class="barra"><span class="bt">‹</span><span class="dir">juangamarrapt.github.io</span><span class="bt">···</span></div>
+<span class="toque" style="left:120px;top:211px"></span>
+</div></div>
+</li>
+
+<li class="paso">
+<h2>Baja y toca Añadir a pantalla de inicio</h2>
+<p>En la lista que aparece, desliza hacia abajo hasta encontrar <kbd>Añadir a pantalla de inicio</kbd>.</p>
+<p class="nota">Si no lo ves, sigue bajando: está casi al final de la lista.</p>
+<div class="movil" aria-hidden="true"><div class="pantalla oscura">
+<div class="isla"></div><div class="velo"></div>
+<div class="hoja">
+<div class="cab"><img src="icon-192.png" alt=""><div><b>JuanGamarraPT</b><small>juangamarrapt.github.io</small></div></div>
+<div class="apps"><i></i><i></i><i></i><i></i></div>
+<div class="lista"><div>Copiar <span>⧉</span></div><div>Añadir a favoritos <span>☆</span></div><div class="clave">Añadir a pantalla de inicio <span>⊞</span></div><div>Buscar en la página <span>⌕</span></div></div>
+</div>
+<span class="toque" style="left:110px;top:340px"></span>
+</div></div>
+</li>
+
+<li class="paso">
+<h2>Deja activado Abrir como app web y toca Añadir</h2>
+<p>Verás el icono JG con el nombre de la app. Si aparece el interruptor <kbd>Abrir como app web</kbd>, déjalo en verde. Después toca <kbd>Añadir</kbd>, arriba a la derecha.</p>
+<p class="nota">Ese interruptor es lo que hace que se abra como una app de verdad, sin la barra de Safari.</p>
+<div class="movil" aria-hidden="true"><div class="pantalla">
+<div class="isla"></div>
+<div class="dialogo">
+<div class="top"><span>Cancelar</span><strong>Inicio</strong><b>Añadir</b></div>
+<div class="fila"><img src="icon-192.png" alt=""><div><b>JuanGamarraPT</b><small>juangamarrapt.github.io</small></div></div>
+<div class="interr">Abrir como app web <span class="sw"></span></div>
+</div>
+<span class="toque" style="left:184px;top:53px"></span>
+</div></div>
+</li>
+
+<li class="paso">
+<h2>Abre la app desde el icono JG</h2>
+<p>Cierra Safari. En tu pantalla de inicio tendrás el icono <kbd>JuanGamarraPT</kbd>. Úsalo siempre para entrar a tu app.</p>
+<div class="movil" aria-hidden="true"><div class="pantalla">
+<div class="isla"></div><div class="hora" style="color:#fff">9:41</div>
+<div class="inicio">
+<div class="ap"><i style="background:#34c759"></i>Mensajes</div><div class="ap"><i style="background:#ff9500"></i>Fotos</div><div class="ap"><i style="background:#007aff"></i>Correo</div><div class="ap"><i style="background:#ff3b30"></i>Música</div>
+<div class="ap"><i style="background:#5856d6"></i>Notas</div><div class="ap"><i style="background:#8e8e93"></i>Ajustes</div><div class="ap"><img src="icon-192.png" alt="">JuanGamarraPT</div><div class="ap"><i style="background:#ffcc00"></i>Reloj</div>
+</div>
+<span class="toque" style="left:134px;top:134px"></span>
+</div></div>
+</li>
+
+<li class="paso">
+<h2>Si te pide tu enlace, pégalo</h2>
+<p>A veces, la primera vez que la abres desde el icono, sale la pantalla <kbd>Bienvenido</kbd>. Mantén el dedo en la casilla, toca <kbd>Pegar</kbd> y después <kbd>Entrar</kbd>.</p>
+<p class="nota">Solo pasa una vez. Si no lo copiaste en el paso 2, pídele el enlace a tu entrenador o cópialo del mensaje.</p>
+<div class="movil" aria-hidden="true"><div class="pantalla oscura">
+<div class="isla"></div>
+<div class="bienv"><img src="icon-192.png" alt=""><b>BIENVENIDO</b><span style="font-size:11px;color:#bbb">Abre el enlace que te mandó tu entrenador</span><div class="in">Pega aquí tu enlace</div><div class="en">ENTRAR</div></div>
+<div class="pegar">Pegar</div>
+<span class="toque" style="left:54px;top:240px"></span>
+</div></div>
+</li>
+
+</ol>
+
+<section class="ayuda">
+<h2>¿Algo no sale como aquí?</h2>
+<details><summary>No me aparece «Añadir a pantalla de inicio»</summary><div><p>Casi siempre es porque la web está abierta dentro de otra app (WhatsApp, Instagram, Gmail…). Ábrela en Safari y repite desde el paso 3.</p><p>Si estás en Safari, baja hasta el final de la lista de Compartir: a veces queda escondida abajo.</p></div></details>
+<details><summary>Se abre con la barra de Safari, no como app</summary><div><p>Borra el icono (mantén el dedo encima → Eliminar app o Eliminar marcador) y vuelve a añadirla, esta vez con el interruptor Abrir como app web en verde.</p></div></details>
+<details><summary>Me pide el enlace cada vez que la abro</summary><div><p>Pega tu enlace una vez en la pantalla Bienvenido y toca Entrar. Desde ese momento la app se acuerda de ti. Si sigue pidiéndolo, avisa a tu entrenador.</p></div></details>
+<details><summary>Tengo dos iconos, el antiguo y el nuevo</summary><div><p>Quédate con el icono JG nuevo. Borra el antiguo: mantén el dedo encima → Eliminar. No pierdes nada: todo lo que has apuntado está guardado con tu entrenador.</p></div></details>
+<details><summary>¿Tengo que actualizarla?</summary><div><p>No. Cada vez que la abres con conexión se pone al día sola, con tu plan nuevo y las mejoras de la app.</p></div></details>
+<details><summary>¿Funciona sin cobertura?</summary><div><p>Sí. Ábrela antes de entrar al gimnasio para que cargue tu plan. Lo que apuntes sin cobertura se guarda en el móvil y se envía solo cuando vuelva la señal, aunque cierres la app.</p></div></details>
+</section>
+<p class="pie">¿Te has atascado? Escribe a tu entrenador desde la app y te ayuda.</p>
+</main>
+<script>
+// Dentro de la app: botón para copiar el enlace del cliente
+(function(){var b=document.getElementById('copiar');var p=null;try{p=window.parent!==window&&window.parent.copiarEnlace?window.parent:null}catch(e){}
+ if(!p)return;b.classList.add('on');b.onclick=function(){p.copiarEnlace();b.textContent='Enlace copiado';setTimeout(function(){b.textContent='Copiar mi enlace'},2500)}})();
+</script>
+</body>
+</html>
