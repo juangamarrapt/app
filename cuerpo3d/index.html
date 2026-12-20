@@ -62,7 +62,7 @@ html,body{margin:0;height:100%;background:#05080a;color:#e6f3f4;font:14px/1.4 -a
 @media (prefers-reduced-motion:reduce){.ayr i svg{animation:none!important}}
 .carga{pointer-events:none}.top{z-index:20}</style>
 <script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
-</head><body>
+</head><body><script>document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("#cerrar");if(b){try{parent.postMessage({c3d:"cerrar"},"*")}catch(x){}}},true);</script>
 <div class="bg"></div><canvas id="c"></canvas>
 <div class="top"><button class="ib" id="cerrar" aria-label="Cerrar">×</button><b id="tit">TU CUERPO EN 3D</b><button class="ib" id="reset" aria-label="Volver a centrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button></div>
 <div class="tag" id="tag"></div><div class="hint" id="hint">Desliza rápido: sube o baja y gira · mantén y desliza: inclina · dos dedos: acerca · dos toques fuera: vista inicial</div>
