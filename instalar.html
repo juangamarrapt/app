@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pon la app en tu móvil · JuanGamarraPT</title>
+<link rel="icon" type="image/png" href="jg-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F6F3;--tx:#17191A;--mu:rgba(23,25,26,.55);--ln:rgba(23,25,26,.1);--g:#6B1A25;--gs:rgba(107,26,37,.12);--ph:#1b1819}
+html.dk{--bg:#0E0C0D;--tx:#F3ECEE;--mu:rgba(243,236,238,.55);--ln:rgba(255,255,255,.1);--g:#E07A86;--gs:rgba(224,122,134,.16);--ph:#2a2527}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:16px/1.5 "DM Sans",-apple-system,Roboto,Arial,sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.top{padding:14px 20px 0}
+.bars{display:flex;gap:5px}
+.bars i{flex:1;height:3px;border-radius:2px;background:var(--ln);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:var(--g)}
+.bars i.ok b{width:100%}
+.bars i.on b{animation:llena var(--t,5s) linear forwards}
+.pausa .bars i.on b{animation-play-state:paused}
+@keyframes llena{to{width:100%}}
+.seg{display:flex;gap:4px;margin:16px auto 0;padding:4px;border-radius:22px;background:var(--ln);width:max-content}
+.seg button{all:unset;cursor:pointer;padding:8px 18px;border-radius:18px;font:500 14px "DM Sans",sans-serif;color:var(--mu);transition:background .25s,color .25s}
+.seg button.on{background:var(--bg);color:var(--tx);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.esc{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
+.txt{padding:0 28px 18px;text-align:center;min-height:132px}
+.txt small{display:block;color:var(--g);font:600 12px "DM Sans",sans-serif;letter-spacing:.04em;margin-bottom:6px}
+.txt h1{margin:0;font:500 26px/1.2 "Playfair Display",serif;letter-spacing:-.01em}
+.txt p{margin:8px auto 0;max-width:340px;color:var(--mu);font-size:15px}
+.nav{display:flex;gap:10px;padding:0 20px 18px}
+.nav button{all:unset;cursor:pointer;flex:1;height:50px;border-radius:25px;text-align:center;font:600 15px "DM Sans",sans-serif}
+.nav .a{flex:0 0 50px;border:1px solid var(--ln);color:var(--tx)}
+.nav .s{background:var(--g);color:#fff}
+html.dk .nav .s{background:#A8323F}
+/* móvil dibujado */
+.movil{position:relative;width:min(56vw,236px);aspect-ratio:9/18.6;max-height:100%;border-radius:38px;padding:8px;background:var(--ph);box-shadow:0 24px 60px rgba(0,0,0,.18),inset 0 0 0 1.5px rgba(255,255,255,.08)}
+.pant{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden;background:#F2F1EE;color:#17191A;font:11px/1.35 -apple-system,Roboto,Arial,sans-serif}
+.isla{position:absolute;top:7px;left:50%;width:64px;height:18px;margin-left:-32px;border-radius:10px;background:#000;z-index:6}
+.hora{position:absolute;top:9px;left:20px;font-weight:600;font-size:10.5px;z-index:5}
+.sc{position:absolute;inset:0;opacity:0;transition:opacity .45s ease,transform .45s ease;transform:scale(.98)}
+.sc.on{opacity:1;transform:none}
+.toque{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:2px solid var(--g);background:var(--gs);z-index:9;opacity:0;animation:toca 2.4s ease .9s infinite}
+html.dk .toque{border-color:#E07A86}
+@keyframes toca{0%{opacity:0;transform:scale(1.5)}18%{opacity:1;transform:scale(1)}30%{transform:scale(.82)}42%{transform:scale(1)}75%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.toque{animation:none;opacity:1}.bars i.on b{animation:none;width:100%}}
+/* piezas */
+.chat{position:absolute;inset:0;padding:40px 10px 0;background:#E9E4DD}
+.chat .cab{position:absolute;top:0;left:0;right:0;height:62px;padding:34px 12px 0;background:#F7F6F3;font-weight:600;font-size:11px;border-bottom:1px solid rgba(0,0,0,.06)}
+.bur{position:relative;max-width:86%;margin:30px 0 6px;padding:8px 10px;border-radius:12px 12px 12px 3px;background:#fff;font-size:10.5px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.bur a{color:#1a5fc4;text-decoration:underline;word-break:break-all}
+.hoja{position:absolute;left:8px;right:8px;bottom:10px;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:4}
+.hoja div{padding:10px 12px;border-bottom:1px solid #eee;font-size:11px;display:flex;justify-content:space-between;align-items:center}
+.hoja div.si{background:#f3eeee;font-weight:600}
+.velo{position:absolute;inset:0;background:rgba(0,0,0,.28);z-index:3}
+.web{position:absolute;inset:0;padding:40px 0 0;background:#F7F6F3}
+.web .h{padding:6px 12px;font:600 15px "Playfair Display",serif}
+.web .t{margin:6px 10px;height:58px;border-radius:12px;background:linear-gradient(135deg,#d9d1c9,#bfb2a6)}
+.web .t.b{height:40px;background:linear-gradient(135deg,#6B1A25,#8e3340)}
+.ios{position:absolute;left:0;right:0;bottom:0;height:62px;background:rgba(248,248,250,.96);border-top:1px solid #ddd;display:flex;align-items:flex-start;justify-content:space-around;padding-top:10px}
+.ios svg,.cr svg{width:18px;height:18px;stroke:#1a5fc4;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cr{position:absolute;top:30px;left:0;right:0;height:38px;display:flex;align-items:center;gap:6px;padding:0 8px;background:#fff;border-bottom:1px solid #e5e5e5;z-index:2}
+.cr .dir{flex:1;height:26px;border-radius:13px;background:#f1f1f1;display:flex;align-items:center;padding:0 10px;font-size:10px;color:#555}
+.cr svg{stroke:#444}
+.menu{position:absolute;top:66px;right:6px;width:68%;border-radius:10px;background:#fff;box-shadow:0 8px 26px rgba(0,0,0,.22);z-index:4;overflow:hidden}
+.menu div{padding:9px 12px;font-size:10.5px;border-bottom:1px solid #f0f0f0}
+.menu div.si{background:#f3eeee;font-weight:600}
+.dlg{position:absolute;left:12px;right:12px;top:34%;border-radius:16px;background:#fff;padding:14px;z-index:4;box-shadow:0 12px 34px rgba(0,0,0,.25);text-align:center}
+.dlg img{width:46px;height:46px;border-radius:11px}
+.dlg b{display:block;margin:6px 0 2px;font-size:12px}
+.dlg .bt{display:flex;justify-content:flex-end;gap:14px;margin-top:10px;font-weight:600;color:#1a5fc4;font-size:11px}
+.dlgi{position:absolute;left:0;right:0;top:30px;bottom:0;background:#F2F2F7;z-index:4;padding:10px}
+.dlgi .f{display:flex;justify-content:space-between;font-size:11px;color:#1a5fc4;padding:6px 2px 12px}
+.dlgi .f b{color:#111}
+.dlgi .c{display:flex;gap:10px;align-items:center;background:#fff;border-radius:10px;padding:10px}
+.dlgi .c img{width:40px;height:40px;border-radius:9px}
+.home{position:absolute;inset:0;background:linear-gradient(160deg,#4b3b3f,#1e1719);padding:48px 14px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 10px;align-content:start}
+.home i{display:block;aspect-ratio:1;border-radius:22%;background:rgba(255,255,255,.18)}
+.home span{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;font-size:8.5px}
+.home img{width:100%;aspect-ratio:1;border-radius:22%;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.avi{position:absolute;left:8px;right:8px;bottom:10px;border-radius:16px;background:#fff;padding:12px;z-index:4;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.avi b{display:block;font:500 13px "Playfair Display",serif}
+.avi p{margin:4px 0 8px;color:#777;font-size:9.5px}
+.avi .r{display:flex;gap:6px}.avi .r span{flex:1;text-align:center;padding:7px;border-radius:12px;border:1px solid #ddd;font-size:10px}
+.avi .r span.g{background:#6B1A25;color:#fff;border-color:#6B1A25}
+.toast{position:absolute;left:10px;right:10px;top:34px;border-radius:14px;background:rgba(255,255,255,.95);padding:8px 10px;display:flex;gap:8px;align-items:center;z-index:5;box-shadow:0 6px 20px rgba(0,0,0,.2);font-size:9.5px}
+.toast img{width:22px;height:22px;border-radius:6px}
+.toast b{display:block;font-size:10px}
+</style>
+</head>
+<body>
+<div class="top"><div class="bars" id="bars"></div>
+ <div class="seg" id="seg"><button data-m="ios">iPhone</button><button data-m="and">Android</button></div></div>
+<div class="esc" id="esc"><div class="movil"><div class="pant" id="pant"><div class="isla"></div><div class="hora">9:41</div></div></div></div>
+<div class="txt" id="txt"></div>
+<div class="nav"><button class="a" id="atr" aria-label="Paso anterior">‹</button><button class="s" id="sig">Siguiente</button></div>
+<script>
+(function(){
+try{var q=new URLSearchParams(location.search);if(q.get('dk')==='1'||(!q.get('dk')&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dk')}catch(e){}
+var IC='<img src="jg-192.png" alt="">';
+var LINK='<a>juangamarrapt.github.io/app</a>';
+var chat=function(){return '<div class="chat"><div class="cab">Juan Gamarra</div><div class="bur">¡Hola! Aquí tienes tu app de entrenamiento '+LINK+'</div></div>'};
+var web=function(){return '<div class="web"><div class="h">Buenos días</div><div class="t"></div><div class="t b"></div><div class="t"></div></div>'};
+var SH='<svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg>';
+var home=function(){var h='';for(var i=0;i<11;i++)h+='<span><i></i></span>';return '<div class="home">'+h+'<span style="grid-column:4;grid-row:3">'+IC+'JuanGamarraPT</span></div>'};
+var avi='<div class="velo"></div><div class="avi"><b>¿Te aviso en el móvil?</b><p>Cuando te escriba, antes de tus citas y para recordarte entrenar.</p><div class="r"><span>Ahora no</span><span class="g">Activar</span></div></div>';
+var T=function(x,y){return '<div class="toque" style="left:'+x+'%;top:'+y+'%"></div>'};
+var P={ios:[
+ {s:chat()+T(46,22),h:'Abre tu enlace',p:'Toca el enlace que te mandé por WhatsApp o por correo.'},
+ {s:chat()+'<div class="velo"></div><div class="hoja"><div class="si">Abrir en Safari</div><div>Copiar</div><div>Compartir</div></div>'+T(30,80),h:'Ábrelo en Safari',p:'Si se abre dentro de WhatsApp, elige abrirlo en Safari. Solo desde Safari se puede añadir.'},
+ {s:web()+'<div class="ios"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'+SH+'<svg viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/></svg></div>'+T(50,92),h:'Toca el botón de compartir',p:'Es el cuadrado con la flecha hacia arriba. En algunos iPhone está dentro de los tres puntos de abajo.'},
+ {s:web()+'<div class="velo"></div><div class="hoja"><div>Copiar</div><div>Añadir a favoritos</div><div class="si">Añadir a pantalla de inicio <span>⊞</span></div><div>Buscar en la página</div></div>'+T(44,85),h:'Añadir a pantalla de inicio',p:'Baja un poco en la lista hasta que lo veas.'},
+ {s:'<div class="dlgi"><div class="f"><span>Cancelar</span><b>Añadir</b></div><div class="c">'+IC+'<div><b>JuanGamarraPT</b><br><span style="color:#888">juangamarrapt.github.io</span></div></div></div>'+T(86,11),h:'Pulsa Añadir',p:'Arriba a la derecha. Ya tienes la app con el icono JG en tu pantalla.'},
+ {s:home()+T(87,43),h:'Ábrela desde el icono',p:'A partir de ahora entra siempre desde aquí, como cualquier otra app.'},
+ {s:web()+avi+T(74,92),h:'Activa los avisos',p:'Así te llega lo que te escriba y los recordatorios aunque tengas la app cerrada.'}],
+and:[
+ {s:chat()+T(46,22),h:'Abre tu enlace',p:'Toca el enlace que te mandé por WhatsApp o por correo.'},
+ {s:chat()+'<div class="velo"></div><div class="hoja"><div class="si">Abrir en Chrome</div><div>Copiar enlace</div><div>Compartir</div></div>'+T(30,80),h:'Ábrelo en Chrome',p:'Si se abre dentro de WhatsApp o de Gmail, toca los tres puntos y elige abrirlo en Chrome.'},
+ {s:web()+'<div class="cr"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg><div class="dir">juangamarrapt.github.io</div><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></div>'+T(91,13),h:'Toca los tres puntos',p:'Están arriba a la derecha de Chrome.'},
+ {s:web()+'<div class="velo"></div><div class="menu"><div>Nueva pestaña</div><div>Historial</div><div class="si">Instalar aplicación</div><div>Compartir</div></div>'+T(60,30),h:'Instalar aplicación',p:'En algunos móviles pone «Añadir a pantalla de inicio». Es lo mismo.'},
+ {s:web()+'<div class="velo"></div><div class="dlg">'+IC+'<b>¿Instalar aplicación?</b><span style="color:#888">JuanGamarraPT</span><div class="bt"><span>Cancelar</span><span>Instalar</span></div></div>'+T(82,56),h:'Pulsa Instalar',p:'En unos segundos tendrás el icono JG en tu pantalla de inicio.'},
+ {s:home()+T(87,43),h:'Ábrela desde el icono',p:'A partir de ahora entra siempre desde aquí, como cualquier otra app.'},
+ {s:web()+avi+T(74,92),h:'Activa los avisos',p:'Así te llega lo que te escriba y los recordatorios aunque tengas la app cerrada.'}]};
+var M=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':'and';
+try{var h=location.hash.replace('#','');if(h==='ios'||h==='and')M=h}catch(e){}
+var i=0,tm=0,D=5200,pant=document.getElementById('pant'),bars=document.getElementById('bars'),txt=document.getElementById('txt'),sig=document.getElementById('sig');
+function pinta(){var L=P[M];clearTimeout(tm);
+ [].slice.call(document.querySelectorAll('#seg button')).forEach(function(b){b.classList.toggle('on',b.dataset.m===M)});
+ bars.innerHTML=L.map(function(_,k){return '<i class="'+(k<i?'ok':k===i?'on':'')+'" style="--t:'+D+'ms"><b></b></i>'}).join('');
+ var v=pant.querySelector('.sc.on');if(v){v.classList.remove('on');setTimeout(function(){v.remove()},450)}
+ var n=document.createElement('div');n.className='sc';n.innerHTML=L[i].s;pant.appendChild(n);requestAnimationFrame(function(){requestAnimationFrame(function(){n.classList.add('on')})});
+ txt.innerHTML='<small>Paso '+(i+1)+' de '+L.length+'</small><h1>'+L[i].h+'</h1><p>'+L[i].p+'</p>';
+ sig.textContent=i===L.length-1?'Entendido':'Siguiente';
+ if(i<L.length-1)tm=setTimeout(function(){i++;pinta()},D)}
+function ir(d){var L=P[M];if(d>0&&i===L.length-1){try{parent.postMessage('p174fin','*')}catch(e){}return}i=Math.max(0,Math.min(L.length-1,i+d));pinta()}
+sig.onclick=function(){ir(1)};document.getElementById('atr').onclick=function(){ir(-1)};
+[].slice.call(document.querySelectorAll('#seg button')).forEach(function(b){b.onclick=function(){if(M===b.dataset.m)return;M=b.dataset.m;i=0;pinta()}});
+var x0=null;document.getElementById('esc').addEventListener('touchstart',function(e){x0=e.touches[0].clientX;document.body.classList.add('pausa')},{passive:true});
+document.getElementById('esc').addEventListener('touchend',function(e){document.body.classList.remove('pausa');if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)ir(dx<0?1:-1)},{passive:true});
+pinta()})();
+</script>
+</body>
+</html>
