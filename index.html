@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="jg-180.png"><link rel="icon" type="image/png" href="jg-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612210041';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612210042';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -2958,16 +2958,16 @@ function calent(){var o=$('cwo');if(!o)return;var k=num($('cwk').value);if(!(k>0
  o.innerHTML='<div class="t235v">'+h+pap+'<div class="t235w t235wok"><i>'+T235I.ok+'</i><span><b>'+fk(k)+' kg</b><small>Tu serie de trabajo</small></span></div></div><p class="t235n">Descansa 1 o 2 minutos entre aproximaciones y no llegues cerca del fallo en ninguna.'+(pon?' La potenciación solo funciona si descansas lo suficiente antes de tu serie.':'')+'</p>'}
 // ================= v39: TEMPORIZADOR DE CARDIO (todos los formatos, editable)
 var CXM=[
- ['HIIT','HIIT','Trabajo intenso y descanso, por rondas',[['w','TRABAJO','s',40],['r','DESCANSO','s',20],['n','RONDAS','',8]],[['30/30',{w:30,r:30,n:10}],['40/20',{w:40,r:20,n:8}],['45/15',{w:45,r:15,n:10}],['SPRINTS 15/45',{w:15,r:45,n:8}]]],
+ ['HIIT','HIIT','Trabajo intenso y descanso, por rondas',[['w','TRABAJO','s',40],['r','DESCANSO','s',20],['n','RONDAS','',8]],[['30 Y 30',{w:30,r:30,n:10}],['40 Y 20',{w:40,r:20,n:8}],['45 Y 15',{w:45,r:15,n:10}],['SPRINTS 15 Y 45',{w:15,r:45,n:8}]]],
  ['TABATA','TABATA','20 s a tope, 10 s de descanso, 8 rondas por bloque',[['w','TRABAJO','s',20],['r','DESCANSO','s',10],['n','RONDAS','',8],['b','BLOQUES','',1],['rb','DESCANSO ENTRE BLOQUES','s',60]],[['CLÁSICO',{w:20,r:10,n:8,b:1}],['DOBLE',{w:20,r:10,n:8,b:2,rb:60}],['CUÁDRUPLE',{w:20,r:10,n:8,b:4,rb:60}]]],
  ['EMOM','EMOM','Al empezar cada intervalo haces tu tarea; lo que sobra, descansas',[['min','DURACIÓN','min',12],['cada','CADA','s',60]],[['EMOM 10',{min:10,cada:60}],['EMOM 16',{min:16,cada:60}],['E2MOM 20',{min:20,cada:120}],['E90S 15',{min:15,cada:90}]]],
  ['AMRAP','AMRAP','Todas las rondas que puedas en el tiempo',[['min','DURACIÓN','min',12]],[['8 MIN',{min:8}],['12 MIN',{min:12}],['16 MIN',{min:16}],['20 MIN',{min:20}]]],
  ['FT','FOR TIME','Termina el trabajo lo antes posible, con tiempo límite',[['cap','TIEMPO LÍMITE','min',20]],[['10 MIN',{cap:10}],['15 MIN',{cap:15}],['20 MIN',{cap:20}],['30 MIN',{cap:30}]]],
- ['INT','INTERVALOS','Series largas con recuperación, en bloques',[['w','TRABAJO','s',240],['r','RECUPERACIÓN','s',180],['n','REPETICIONES','',4],['b','BLOQUES','',1],['rb','DESCANSO ENTRE BLOQUES','s',180]],[['4×4 NORUEGO',{w:240,r:180,n:4,b:1}],['6×400 M',{w:90,r:90,n:6,b:1}],['8×1 MIN',{w:60,r:60,n:8,b:1}],['2×(5×30S)',{w:30,r:30,n:5,b:2,rb:180}]]],
- ['CIR','CIRCUITO','Varios ejercicios seguidos, por rondas',[['est','ESTACIONES','',5],['w','TRABAJO POR ESTACIÓN','s',40],['r','CAMBIO DE ESTACIÓN','s',15],['n','RONDAS','',3],['rb','DESCANSO ENTRE RONDAS','s',90]],[['5×40/15',{est:5,w:40,r:15,n:3,rb:90}],['4×45/15',{est:4,w:45,r:15,n:4,rb:60}],['6×30/10',{est:6,w:30,r:10,n:3,rb:120}]]],
+ ['INT','INTERVALOS','Series largas con recuperación, en bloques',[['w','TRABAJO','s',240],['r','RECUPERACIÓN','s',180],['n','REPETICIONES','',4],['b','BLOQUES','',1],['rb','DESCANSO ENTRE BLOQUES','s',180]],[['NORUEGO 4 DE 4 MIN',{w:240,r:180,n:4,b:1}],['6 DE 400 M',{w:90,r:90,n:6,b:1}],['8 DE 1 MIN',{w:60,r:60,n:8,b:1}],['2 BLOQUES DE 5 DE 30 S',{w:30,r:30,n:5,b:2,rb:180}]]],
+ ['CIR','CIRCUITO','Varios ejercicios seguidos, por rondas',[['est','ESTACIONES','',5],['w','TRABAJO POR ESTACIÓN','s',40],['r','CAMBIO DE ESTACIÓN','s',15],['n','RONDAS','',3],['rb','DESCANSO ENTRE RONDAS','s',90]],[['5 ESTACIONES, 40 Y 15',{est:5,w:40,r:15,n:3,rb:90}],['4 ESTACIONES, 45 Y 15',{est:4,w:45,r:15,n:4,rb:60}],['6 ESTACIONES, 30 Y 10',{est:6,w:30,r:10,n:3,rb:120}]]],
  ['PIR','PIRÁMIDE','El trabajo sube y luego baja',[['ini','TRABAJO INICIAL','s',20],['paso','SUBE CADA VEZ','s',10],['top','MÁXIMO','s',60],['r','DESCANSO','s',20]],[['20→60→20',{ini:20,paso:10,top:60,r:20}],['15→45→15',{ini:15,paso:15,top:45,r:15}],['30→90→30',{ini:30,paso:30,top:90,r:30}]]],
  ['DB','DEATH BY','Cada minuto, una repetición más (1, 2, 3…) hasta que no llegues',[['min','MINUTOS MÁXIMOS','min',15]],[['10 MIN',{min:10}],['15 MIN',{min:15}],['20 MIN',{min:20}]]],
- ['FAR','FARTLEK','Cambios de ritmo: rápido y suave alternos',[['min','DURACIÓN','min',20],['rap','RÁPIDO','s',30],['sua','SUAVE','s',90]],[['20 MIN 30/90',{min:20,rap:30,sua:90}],['30 MIN 60/120',{min:30,rap:60,sua:120}],['25 MIN 1/2 MIN',{min:25,rap:60,sua:120}]]],
+ ['FAR','FARTLEK','Cambios de ritmo: rápido y suave alternos',[['min','DURACIÓN','min',20],['rap','RÁPIDO','s',30],['sua','SUAVE','s',90]],[['20 MIN, 30 Y 90 S',{min:20,rap:30,sua:90}],['30 MIN, 60 Y 120 S',{min:30,rap:60,sua:120}],['25 MIN, 1 Y 2 MIN',{min:25,rap:60,sua:120}]]],
  ['LISS','CONTINUO (LISS / Z2)','Ritmo suave y constante, con avisos',[['min','DURACIÓN','min',30],['av','AVISO CADA','min',5]],[['20 MIN',{min:20,av:5}],['30 MIN',{min:30,av:5}],['45 MIN',{min:45,av:10}],['60 MIN',{min:60,av:10}]]]];
 var CXS='HIIT',CXV={},CX=null;
 function cxCfg(k){var m=CXM.filter(function(x){return x[0]===k})[0],v=lsG('kt_cx_'+k)||{},o={};m[3].forEach(function(f){o[f[0]]=v[f[0]]!=null?num(v[f[0]]):f[3]});return o}
@@ -2988,15 +2988,15 @@ function cxMas(k,d){var m=CXM.filter(function(x){return x[0]===CXS})[0],f=m[3].f
  var p=f[2]==='s'?(v>=120?15:v>=60?10:5):1;v=Math.max(f[2]===''?1:(k==='r'||k==='rb'||k==='paso'?0:1),v+d*p);if(f[2]==='s')v=Math.min(1800,v);CXV[k]=v;lsS('kt_cx_'+CXS,CXV);$('cxw').innerHTML=cxForm();vib(4)}
 function cxPre(i){var m=CXM.filter(function(x){return x[0]===CXS})[0],p=m[4][i][1];for(var k in p)CXV[k]=p[k];lsS('kt_cx_'+CXS,CXV);$('cxw').innerHTML=cxForm();vib(8)}
 function cxPlan(){var v=CXV,L=[],add=function(t,lab,sg,sub){if(sg>0)L.push({t:t,lab:lab,s:sg,sub:sub||''})};
- if(CXS==='HIIT'||CXS==='TABATA'||CXS==='INT'){var b=v.b||1;for(var q=1;q<=b;q++){for(var i=1;i<=v.n;i++){add('w','TRABAJO',v.w,(b>1?'Bloque '+q+'/'+b+' · ':'')+'Ronda '+i+'/'+v.n);if(i<v.n)add('r','DESCANSO',v.r,'Siguiente: ronda '+(i+1))}if(q<b)add('r','DESCANSO LARGO',v.rb,'Siguiente: bloque '+(q+1))}}
- else if(CXS==='EMOM'){var k=Math.max(1,Math.round(v.min*60/v.cada));for(var i=1;i<=k;i++)add('w',v.cada===60?'MINUTO '+i:'INTERVALO '+i,v.cada,i+' de '+k+' · haz tu tarea y descansa lo que sobre')}
+ if(CXS==='HIIT'||CXS==='TABATA'||CXS==='INT'){var b=v.b||1;for(var q=1;q<=b;q++){for(var i=1;i<=v.n;i++){add('w','TRABAJO',v.w,(b>1?'Bloque '+q+' de '+b+', ':'')+'Ronda '+i+' de '+v.n);if(i<v.n)add('r','DESCANSO',v.r,'Siguiente: ronda '+(i+1))}if(q<b)add('r','DESCANSO LARGO',v.rb,'Siguiente: bloque '+(q+1))}}
+ else if(CXS==='EMOM'){var k=Math.max(1,Math.round(v.min*60/v.cada));for(var i=1;i<=k;i++)add('w',v.cada===60?'MINUTO '+i:'INTERVALO '+i,v.cada,i+' de '+k+', haz tu tarea y descansa lo que sobre')}
  else if(CXS==='AMRAP')add('a','AMRAP',v.min*60,'Toca +1 RONDA cada vez que completes una');
  else if(CXS==='FT')add('u','FOR TIME',v.cap*60,'Toca TERMINADO al acabar');
- else if(CXS==='CIR'){for(var i=1;i<=v.n;i++){for(var e=1;e<=v.est;e++){add('w','ESTACIÓN '+e,v.w,'Ronda '+i+'/'+v.n);if(e<v.est)add('r','CAMBIO',v.r,'Siguiente: estación '+(e+1))}if(i<v.n)add('r','DESCANSO',v.rb,'Siguiente: ronda '+(i+1))}}
- else if(CXS==='PIR'){var sube=[];for(var x=v.ini;x<=v.top;x+=Math.max(1,v.paso))sube.push(x);var all=sube.concat(sube.slice(0,-1).reverse());all.forEach(function(x,i){add('w','TRABAJO',x,'Escalón '+(i+1)+'/'+all.length);if(i<all.length-1)add('r','DESCANSO',v.r,'Siguiente: '+all[i+1]+' s')})}
- else if(CXS==='DB'){for(var i=1;i<=v.min;i++)add('w','MINUTO '+i,60,'Haz '+i+(i===1?' repetición':' repeticiones')+' · si no llegas, termina')}
+ else if(CXS==='CIR'){for(var i=1;i<=v.n;i++){for(var e=1;e<=v.est;e++){add('w','ESTACIÓN '+e,v.w,'Ronda '+i+' de '+v.n);if(e<v.est)add('r','CAMBIO',v.r,'Siguiente: estación '+(e+1))}if(i<v.n)add('r','DESCANSO',v.rb,'Siguiente: ronda '+(i+1))}}
+ else if(CXS==='PIR'){var sube=[];for(var x=v.ini;x<=v.top;x+=Math.max(1,v.paso))sube.push(x);if(sube.length&&sube[sube.length-1]<v.top)sube.push(v.top);var all=sube.concat(sube.slice(0,-1).reverse());all.forEach(function(x,i){add('w','TRABAJO',x,'Escalón '+(i+1)+' de '+all.length);if(i<all.length-1)add('r','DESCANSO',v.r,'Siguiente: '+all[i+1]+' s')})}
+ else if(CXS==='DB'){for(var i=1;i<=v.min;i++)add('w','MINUTO '+i,60,'Haz '+i+(i===1?' repetición':' repeticiones')+'. Si no llegas, terminas')}
  else if(CXS==='FAR'){var t=v.min*60,i=1;while(t>0){var a=Math.min(v.rap,t);add('w','RÁPIDO',a,'Cambio '+i);t-=a;if(t<=0)break;var b2=Math.min(v.sua,t);add('r','SUAVE',b2,'Siguiente: rápido');t-=b2;i++}}
- else if(CXS==='LISS'){var t=v.min*60,av=Math.max(1,v.av)*60,i=1;while(t>0){var a=Math.min(av,t);add('w','RITMO CONSTANTE',a,'Tramo '+i+' · respira y mantén el ritmo');t-=a;i++}}
+ else if(CXS==='LISS'){var t=v.min*60,av=Math.max(1,v.av)*60,i=1;while(t>0){var a=Math.min(av,t);add('w','RITMO CONSTANTE',a,'Tramo '+i+', respira y mantén el ritmo');t-=a;i++}}
  return L}
 function cxEmpezar(){var L=cxPlan();if(!L.length)return;var m=CXM.filter(function(x){return x[0]===CXS})[0];CX={L:[{t:'p',lab:'PREPÁRATE',s:10,sub:'Empezamos en…'}].concat(L),i:0,fin:0,pa:null,ron:0,nom:m[1],tot:L.reduce(function(a,x){return a+x.s},0)};
  try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(w){CX.wl=w}).catch(function(){})}catch(e){}
@@ -3331,6 +3331,7 @@ function deshacer(k){var it=cur();it.logs[k]=['','',''];ABIERTO[k]=false;pinta(k
 function secs(t){t=String(t).toLowerCase().replace(/[’´\u0060]/g,"'").replace(/["”]/g,"''").trim();var m=t.match(/^(\d+)\s*(''|s|seg)/);if(m)return +m[1];m=t.match(/^(\d+)\s*'\s*(?:(\d+)\s*(?:''|s)?)?$/);if(m)return m[1]*60+(+(m[2]||0));
  m=t.match(/^(\d+(?:[.,]\d+)?)\s*min/);if(m)return Math.round(num(m[1])*60);m=t.match(/^(\d+):(\d{1,2})$/);if(m)return m[1]*60+(+m[2]);m=t.match(/^(\d+)$/);return m?(+m[1]<=10?m[1]*60:+m[1]):0}
 function fmtS(s){var m=Math.floor(s/60),r=s%60;return m?m+"'"+(r?(r<10?'0':'')+r+"''":''):r+"''"}
+function dzReparto(lado,DSP){var U=0.25,T=Math.floor(lado/U+1e-6);if(T<=0)return [];var P=PLACAS.filter(function(p){return DSP.indexOf(p[0])>-1}),W=P.map(function(p){return Math.round(p[0]/U)}),best=[0],from=[-1];for(var s=1;s<=T;s++){best[s]=Infinity;from[s]=-1;for(var j=0;j<P.length;j++){var r=s-W[j];if(r>=0&&best[r]+1<best[s]){best[s]=best[r]+1;from[s]=j}}}var s2=T;while(s2>0&&best[s2]===Infinity)s2--;var out=[];while(s2>0){var j2=from[s2];out.push(P[j2]);s2-=W[j2]}out.sort(function(a,b){return b[0]-a[0]});return out}
 var PLACAS=[[25,'#d32f2f',150,22],[20,'#1565c0',150,20],[15,'#f9a825',132,18],[10,'#2e7d32',112,16],[5,'#f5f5f5',86,14],[2.5,'#212121',66,12],[1.25,'#9e9e9e',52,10]];
 function barraGuardada(){try{return num(localStorage.getItem('kt_barra'))||20}catch(e){return 20}}
 function discosDisp(){try{var v=JSON.parse(localStorage.getItem('kt_disc')||'null');if(v&&v.length)return v}catch(e){}return PLACAS.map(function(p){return p[0]})}
@@ -6302,9 +6303,9 @@ function barBtn(it,k,cls){var t=barTipo(it);if(!t)return '';var kg=kgSerie(it,k)
 function discosDe(k){var it=cur();if(!it)return;var kg=kgSerie(it,k)||num(($('k'+k)||{}).value);discos85(kg||60,barTipo(it)||btGuardado())}
 // la herramienta
 function discos85(tot,tipo){tot=Math.max(0,num(tot)||0);tipo=tipo||btGuardado();window.DTOT=tot;window.DTIPO=tipo;window.DBT=tipo;lsS('kt_btipo',tipo);var bar=btKg(tipo);try{localStorage.setItem('kt_barra',bar)}catch(e){}
- var DSP=discosDisp(),lado=(tot-bar)/2,u=[],x=lado;PLACAS.forEach(function(p){if(DSP.indexOf(p[0])<0)return;while(x>=p[0]-1e-9){u.push(p);x-=p[0]}});
+ var DSP=discosDisp(),lado=(tot-bar)/2,u=dzReparto(lado,DSP),x=lado-u.reduce(function(a,p){return a+p[0]},0);
  var cuenta={};u.forEach(function(p){cuenta[p[0]]=(cuenta[p[0]]||0)+1});
- var lis=PLACAS.filter(function(p){return cuenta[p[0]]}).map(function(p){return '<div class="dl85"><span>'+cuenta[p[0]]+'×</span><i style="--c:'+p[1]+'"><b>'+fk(p[0])+'</b></i><small>'+fk(p[0])+' kg</small></div>'}).join('');
+ var lis=PLACAS.filter(function(p){return cuenta[p[0]]}).map(function(p){return '<div class="dl85"><span>'+cuenta[p[0]]+'</span><i style="--c:'+p[1]+'"><b>'+fk(p[0])+'</b></i><small>'+(cuenta[p[0]]===1?'disco de ':'discos de ')+fk(p[0])+' kg</small></div>'}).join('');
  var bt=BTIPOS.map(function(b){var on=b[0]===tipo;return '<button class="bt85'+(on?' on':'')+'" onclick="discos85(window.DTOT,\''+b[0]+'\')" data-tip="'+esc(b[3])+'">'+btMini(b[0])+'<b>'+b[1]+'</b><small>'+(b[0]==='pro'?fk(btPro())+' kg':fk(b[2])+' kg')+'</small></button>'}).join('');
  $('mb').innerHTML='<div class="d87h"><b>DISCOS POR LADO</b><button onclick="cerrar()" aria-label="Cerrar">×</button></div><div class="d85">'+
   '<div class="d85h"><button class="pm" onclick="d85Paso(-1)" data-dir="-1" aria-label="Menos peso">−</button><div><small>PESO TOTAL</small><input id="d85t" inputmode="decimal" value="'+fk(tot)+'" style="width:'+(String(fk(tot)).length*0.68+0.4)+'em" onchange="d85T(0,this.value)"><em>kg</em></div><button class="pm" onclick="d85Paso(1)" data-dir="1" aria-label="Más peso">+</button></div>'+
