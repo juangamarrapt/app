@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="jg-180.png"><link rel="icon" type="image/png" href="jg-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201916';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201918';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -11873,7 +11873,8 @@ function p226player(box,key){var sc=P226V[key]||p226gen(key),id=++P226.run;
  ].join('\n');document.head.appendChild(st)};setTimeout(k,0)})();
 // ================= v227 · Mensajes de ayuda sin desplegables: cuadrícula de tarjetas; cada una se abre a pantalla completa con su vídeo y se pasa de una a otra deslizando
 var P227={i:0,x:0,y:0};
-function p227sub(a){var v=P226V[a[0]];return v&&v.s&&v.s[0]?v.s[0][0]:'Mira cómo se hace'}
+var P227S={'Modo experto':'Un ejercicio por pantalla, con su vídeo','Modo simple':'Toda la sesión en una lista','Serie a serie':'Apunta cada serie por separado','Molestia':'Avisa si algo te duele','Tu técnica en vídeo':'Grábate y te corrijo','Tu nota':'Cuéntame cómo te ha ido','Cronómetro y tempo':'Tu descanso entre series','RIR y RPE':'Lo duro que ha sido la serie','Pesos con − y +':'Sube y baja los kilos','Tu semana y tu nivel':'Dónde estás en tu plan','Mi cuerpo':'Toca un músculo y aprende','Mi biblioteca':'Tus vídeos, favoritos y diario','Mantener pulsado':'Para saber qué hace cada botón','Sin conexión':'Apunta aunque no tengas internet'};
+function p227sub(a){if(P227S[a[0]])return P227S[a[0]];var v=P226V[a[0]];return v&&v.s&&v.s[0]?v.s[0][0]:'Mira cómo se hace'}
 function p227pag(i,dir){var v=document.getElementById('v227');if(!v||!AYU[i])return;P227.i=i;var a=AYU[i],n=AYU.length;
  var tx=typeof a[1]==='function'?a[1]():'<p>'+a[1]+'</p>';
  var pg=v.querySelector('.v227pg');pg.className='v227pg'+(dir?(dir>0?' dr':' dl'):'');pg.innerHTML='<h2>'+a[0]+'</h2><div class="v226w"></div><div class="v227tx">'+tx+'</div>';
@@ -11899,7 +11900,8 @@ function p227cierra(){var v=document.getElementById('v227');if(!v)return;P226.ru
   '</div><button class="a227r" onclick="var v=lsG(\'kt_tips\')||{};delete v.gui;delete v.res;lsS(\'kt_tips\',v);lsS(\'kt_ssinfo\',\'\');aviso2(\'Las tarjetas de ayuda volverán a salir\')">Volver a mostrar las tarjetas de ayuda</button></div>';
   $('mb').innerHTML=h;$('md').className='modal on big a227m';if(typeof i==='number'&&i>=0&&AYU[i])setTimeout(function(){p227ver(i)},80)};
  var I='html.pro110 #md.a227m',st=document.createElement('style');st.id='p227css';st.textContent=[
- I+' #mb{padding:18px 16px 28px!important}',
+ I+' #mb{padding:18px 16px 28px!important}'+I+' #md150x{display:none!important}',
+ '.a227h b,.v227pg h2{font-family:"Playfair Display",Georgia,serif!important}',
  '.a227h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:4px 2px 18px}.a227h b{display:block;font:500 28px/1.1 "Playfair Display",Georgia,serif;color:#17191A}.a227h small{display:block;margin-top:6px;font-size:14px;color:#6d6567}',
  '.a227x,.v227x{all:unset;cursor:pointer;flex:none;width:40px;height:40px;border-radius:50%;display:grid!important;place-items:center;background:#fff;border:1px solid rgba(23,25,26,.08);color:#17191A;transition:transform .2s}.a227x svg,.v227x svg{width:18px;height:18px}.a227x:active,.v227x:active{transform:scale(.9)}',
  '.a227g{display:grid;grid-template-columns:1fr 1fr;gap:10px}',
