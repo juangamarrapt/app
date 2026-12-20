@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="jg-180.png"><link rel="icon" type="image/png" href="jg-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201900';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201902';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -11731,7 +11731,7 @@ var ALTC={};
  ].join('\n');document.head.appendChild(st)};setTimeout(k,0)})();
 // v224 · el brillo de los botones se quedaba fuera del botón (salía una franja gris en diagonal por la pantalla): ahora va siempre dentro y en blanco suave. Yoga: "Quedan" en minúscula
 (function(){var k=function(){if(!document.head||typeof ygTick!=='function'){setTimeout(k,400);return}
- var st=document.createElement('style');st.id='p224css';st.textContent='html.pro110 .btn:not(.g){position:relative;overflow:hidden;isolation:isolate}html.pro110 .btn:not(.g)::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent)!important;top:0!important;bottom:0!important;height:auto!important;pointer-events:none}';document.head.appendChild(st);
+ var st=document.createElement('style');st.id='p224css';st.textContent='html.pro110 .btn:not(.g),html.pro110 #md.h204on #mb .btn:not(.g),html.pro110 #md #mb .btn:not(.g){position:relative!important;overflow:hidden!important;isolation:isolate}html.pro110 .btn:not(.g)::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent)!important;top:0!important;bottom:0!important;height:auto!important;pointer-events:none}';document.head.appendChild(st);
  var oT=ygTick;ygTick=function(){var r=oT.apply(this,arguments);try{var l=document.getElementById('ygtl');if(l){var t=l.innerText;if(t==='QUEDAN')l.innerText='Quedan';else if(/^DE /.test(t))l.innerText='de '+t.slice(3)}}catch(e){}return r}};setTimeout(k,0)})();
 cargar();
 </script><script>
