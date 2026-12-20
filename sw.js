@@ -1,5 +1,5 @@
 // JuanGamarraPT · guarda la app en el móvil para que se abra aunque no haya cobertura
-var C='jgpt-202612201228',PRE=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+var C='jgpt-202612201239',PRE=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(PRE)}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&k!=='jgpt-3d'}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);
@@ -11,3 +11,8 @@ self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')re
   fetch(r.url,{cache:'no-store',credentials:'same-origin'}).then(function(res){clearTimeout(t);if(res&&res.ok){var cp=res.clone();caches.open(C).then(function(c){c.put(pag,cp)})}fin(res)}).catch(function(){clearTimeout(t);deCache().then(function(m){fin(m||Response.error())})})}));return}
  if(u.origin===location.origin||/(^|\.)fonts\.(googleapis|gstatic)\.com$|^cdn\.jsdelivr\.net$/.test(u.hostname)){
   e.respondWith(caches.match(r).then(function(m){var red=fetch(r).then(function(res){if(res&&(res.ok||res.type==='opaque')){var cp=res.clone();caches.open(C).then(function(c){c.put(r,cp)})}return res}).catch(function(){return m});return m||red}))}});
+// v170: avisos de tu entrenador aunque la app esté cerrada
+self.addEventListener('push',function(e){var d={};try{var j=e.data?e.data.json():{};d=j.data||j.notification||j||{}}catch(x){d={b:e.data?e.data.text():''}}
+ var t=d.t||d.title||'JuanGamarraPT',b=d.b||d.body||'';
+ e.waitUntil(self.registration.showNotification(t,{body:b,icon:'icon-192.png',tag:d.g||'jgpt',renotify:true,data:{g:d.g||''}}))});
+self.addEventListener('notificationclick',function(e){e.notification.close();e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(function(l){for(var i=0;i<l.length;i++){if('focus' in l[i])return l[i].focus()}return clients.openWindow('./')}))});
