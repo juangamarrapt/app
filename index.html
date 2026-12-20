@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201217';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201219';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -10156,7 +10156,7 @@ var P167CSS=[
 var P168={'DATOS PERSONALES':['Personal',417173],'DATOS FÍSICOS':['Físico',1366919],'SALUD':['Salud',2662116],'MIS OBJETIVOS':['Objetivos',3225517],'MI DÍA A DÍA':['Día a día',1287145],'MI ENTRENAMIENTO':['Entreno',1323550]};
 var P168X=[1525041,1072179];
 function p168viste(){if(!PRO110.on)return;var w=document.getElementById('fic');if(!w)return;var S=[];try{S=fichaSec().S}catch(e){}
- if(!P168.ini){P168.ini=1;w.querySelectorAll('.acc.on').forEach(function(a,si){a.classList.remove('on')});try{Object.keys(FAB||{}).forEach(function(k){FAB[k]=0})}catch(e){}}
+ if(!P168.ini&&w.querySelector('.acc')){P168.ini=1;w.querySelectorAll('.acc.on').forEach(function(a,si){a.classList.remove('on')});try{Object.keys(FAB||{}).forEach(function(k){FAB[k]=0})}catch(e){}}
  w.querySelectorAll('.acc').forEach(function(a,si){if(a.classList.contains('f168'))return;var s=S[si]||{},t=s.t||'',m=P168[t]||[(t.charAt(0)+t.slice(1).toLowerCase()).replace(/^mis? /i,''),P168X[si%2]];
   var hd=a.querySelector('.acch');if(!hd)return;var n=s.f?s.f.length:0,ok=s.f?s.f.filter(function(f){return String(f.v||'').trim()!==''}).length:0;
   a.classList.add('f168');a.style.setProperty('--ph','url('+p153u(m[1],900)+')');
@@ -10176,7 +10176,9 @@ var P168CSS=[
 'html.pro110 body #fic .acc.f168 .acch .f168w{position:absolute!important;left:12px!important;right:0!important;bottom:-.17em!important;font:800 clamp(58px,17vw,78px)/1 "DM Sans",-apple-system,Arial,sans-serif!important;letter-spacing:-.04em!important;white-space:nowrap!important;color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:.94!important;text-shadow:0 4px 22px rgba(0,0,0,.28)!important;background:none!important;transition:transform .45s cubic-bezier(.2,.8,.2,1)!important}',
 'html.pro110 body #fic .acc.f168.on .acch .f168w{transform:translateY(-2px) scale(.82);transform-origin:left bottom}',
 'html.pro110 #fic .fpro{display:none!important}',
-'html.pro110 #fic .acc.f168 .accb,html.pro110 #fic .acc.f168 .accb .fl{text-align:left!important;max-width:none!important;width:auto!important}',
+'html.pro110 #fic .acc.f168 .accb,html.pro110 #fic .acc.f168 .accb .fl{text-align:left!important;max-width:none!important;width:auto!important;align-items:stretch!important}',
+'html.pro110 #fic .acc.f168{--c:#6B1A25!important}html.pro110.dk110 #fic .acc.f168{--c:#E07A86!important}',
+'html.pro110 #fic .acc.f168 .faltv,html.pro110 #fic .acc.f168 .fedad{justify-content:center!important}',
 'html.pro110 #fic .acc.f168 .accb .fl>.small{text-align:left!important}',
 'html.pro110 #fic .acc.f168 .accb{background:#FFFFFF!important;border-radius:0 0 24px 24px!important;margin:0!important;padding:4px 16px 18px!important}',
 'html.pro110.dk110 #fic .acc.f168 .accb{background:#1C1C1A!important}',
