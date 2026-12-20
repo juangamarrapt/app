@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201144';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201146';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -9926,6 +9926,23 @@ function p165ico(r){if(!PRO110.on||!r)return;try{
  if(!document.getElementById('p165css')){var s=document.createElement('style');s.id='p165css';s.textContent=P165CSS;document.head.appendChild(s)}
  var t=0;new MutationObserver(function(){if(t)return;t=setTimeout(function(){t=0;p165ico(md)},30)}).observe(md,{childList:true,subtree:true});
  var x=document.getElementById('md150x');if(x&&!x.getAttribute('data-165')){x.setAttribute('data-165','1');var oc=x.onclick;x.onclick=function(e){var i=md.querySelector('.mbox .ajx,.mbox .scnh>button[aria-label=Cerrar]');if(PRO110.on&&i){try{i.click();return}catch(z){}}return oc&&oc.call(this,e)}}};setTimeout(k,1600)})();
+// ================= v166 · deslizar para volver en el resto de secciones y subsecciones
+(function(){var T=null,hs=function(el){while(el&&el!==document.body){try{var cs=getComputedStyle(el);if(/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+4)return true}catch(e){}el=el.parentElement}return false};
+ var vis=function(e){return !!(e&&e.getClientRects().length)};
+ document.addEventListener('touchstart',function(e){if(!document.documentElement.classList.contains('pro110')||e.touches.length!==1){T=null;return}var t=e.touches[0];T={x:t.clientX,y:t.clientY,t:Date.now(),el:e.target}},{passive:true,capture:true});
+ document.addEventListener('touchend',function(e){if(!T)return;var s=T;T=null;var t=e.changedTouches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;if(Date.now()-s.t>700||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2)return;
+  var b=document.body,el=s.el;if(b.classList.contains('hr126on')&&!document.querySelector('#md.on,.modal.on'))return;if(b.classList.contains('r140on'))return;
+  if(hs(el)||(el.closest&&el.closest('input,textarea,select,iframe,canvas,[data-swipe-no],#gv155,#xm157,#mr161,#rd122')))return;
+  try{
+   var md=document.querySelector('#md.on');if(md){if(dx>0){var i=md.querySelector('.mbox .ajx,.mbox .scnh>button[aria-label=Cerrar]'),x=document.getElementById('md150x');if(x&&vis(x))x.click();else if(i)i.click();else cerrar()}return}
+   if(document.querySelector('.modal.on'))return;
+   var rs=document.querySelector('#rsm.on');if(rs){if(dx>0){var r=rs.querySelector('.rsb');if(r)r.click()}return}
+   if(b.classList.contains('f141on'))return;
+   if(b.classList.contains('pv145on')){if(typeof p145cierra==='function')p145cierra();return}
+   if(b.classList.contains('hj124on')){if(typeof p124cierra==='function')p124cierra();return}
+   if(b.classList.contains('f129')){if(b.classList.contains('f129-apr'))return;if(dx>0)p129sale();return}
+   if(b.classList.contains('f122')&&!b.classList.contains('f122-ses')&&!b.classList.contains('f122-car')){var v=document.getElementById('f122v');if(v)v.click();return}
+  }catch(z){}},{passive:true,capture:true})})();
 cargar();
 </script><script>
 // enlaces de la app instalable (sin Google en medio)
