@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="jg-180.png"><link rel="icon" type="image/png" href="jg-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201626';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201629';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -11382,7 +11382,7 @@ function p205sinCardio(){try{return !(cardioSes()||[]).length}catch(e){return fa
 // ================= v208 · Tu muñeco: al tocar una opción concreta (cabeza, barba, pies...) aparece un marco de enfoque con su etiqueta, estilo visor
 var P208Z={cab:[72,12,128,92,'Cabeza'],cara:[78,40,122,92,'Cara'],torso:[44,88,156,278,'Parte de arriba'],piernas:[52,214,148,470,'Parte de abajo'],pies:[58,436,142,506,'Pies'],todo:[38,10,162,506,'Cuerpo']};
 function p208zona(t){t=String(t||'').toLowerCase();if(/barba|cara|ojos/.test(t))return 'cara';if(/pelo|peinado|cabeza|gorra/.test(t))return 'cab';if(/arriba|estampado/.test(t))return 'torso';if(/abajo/.test(t))return 'piernas';if(/calzado|calcetines/.test(t))return 'pies';return 'todo'}
-function p208hud(seccion,valor){try{var o=document.getElementById('pz167');if(!o||!o.classList.contains('ed197'))return;var c=o.querySelector('.z7i.c svg');if(!c)return;var R=c.getBoundingClientRect(),O=o.getBoundingClientRect();if(!R.height)return;
+function p208hud(seccion,valor){try{var o=document.getElementById('pz167');if(!o||!o.classList.contains('ed197'))return;var c=null,hm=0;o.querySelectorAll('svg[viewBox="0 0 200 510"]').forEach(function(s){var q=s.getBoundingClientRect();if(q.height>hm&&q.width>0){hm=q.height;c=s}});if(!c)return;var R=c.getBoundingClientRect(),O=o.getBoundingClientRect();if(!R.height)return;
  var sc=R.height/510,ox=R.left-O.left+(R.width-200*sc)/2,oy=R.top-O.top,z=P208Z[p208zona(seccion)],x0=ox+z[0]*sc,y0=oy+z[1]*sc,x1=ox+z[2]*sc,y1=oy+z[3]*sc,w=x1-x0,h=y1-y0,L=Math.min(14,w*.25);
  var der=(x1+150<O.width),cx=der?Math.min(O.width-150,x1+34):Math.max(10,x0-34-140),cy=Math.max(oy+6,Math.min(y0+h*.35,oy+R.height-70));
  var old=document.getElementById('hud208');if(old)old.remove();var d=document.createElement('div');d.id='hud208';
@@ -11393,7 +11393,7 @@ function p208hud(seccion,valor){try{var o=document.getElementById('pz167');if(!o
   '<div class="cd" style="left:'+cx+'px;top:'+cy+'px"><small>'+esc(seccion)+'</small><b>'+esc(valor)+'</b><i><em></em></i></div>';
  o.appendChild(d);clearTimeout(window.T208);window.T208=setTimeout(function(){d.classList.add('fu');setTimeout(function(){d.remove()},400)},2600)}catch(e){}}
 (function(){var k=function(){if(typeof p197pinta!=='function'||!document.head){setTimeout(k,400);return}
- document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#z9p .z9b button');if(!b)return;var s=b.closest('.z9s'),h=s&&s.querySelector('h4');if(!h)return;var val=b.textContent.trim()||b.getAttribute('aria-label')||'Color';if(b.closest('.z9d'))val=b.getAttribute('aria-label')&&b.getAttribute('aria-label')!=='Color'?b.getAttribute('aria-label'):'Nuevo color';var sec=h.textContent.trim();setTimeout(function(){p208hud(sec,val)},60)},true);
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#z9p .z9s button');if(!b)return;var s=b.closest('.z9s'),h=s&&s.querySelector('h4');if(!h)return;var val=b.textContent.trim()||b.getAttribute('aria-label')||'Color';if(!b.textContent.trim())val=b.getAttribute('aria-label')&&b.getAttribute('aria-label')!=='Color'?b.getAttribute('aria-label'):'Nuevo color';var sec=h.textContent.trim();setTimeout(function(){p208hud(sec,val)},60)},true);
  var st=document.createElement('style');st.id='p208css';st.textContent=[
  '#hud208{position:absolute;inset:0;z-index:35;pointer-events:none;transition:opacity .35s}#hud208.fu{opacity:0}',
  '#hud208 .hb{position:absolute;left:0;top:0;overflow:visible}',
