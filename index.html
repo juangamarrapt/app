@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201207';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201208';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -10064,7 +10064,8 @@ function p167card(){var o=document.querySelector('#hx_cue .hxo');if(o)o.innerHTM
  var oN=atlOutNav;atlOutNav=function(){if(!PRO110.on)return oN.apply(this,arguments);return '<span class="outnv" onclick="event.stopPropagation()"><button onclick="atlOut(-1,event)" aria-label="Anterior">‹</button><em id="outn">'+esc(p167st().n||'Mi muñeco')+'</em><button onclick="atlOut(1,event)" aria-label="Siguiente">›</button></span><button class="aspbt" onclick="aspPanel(event)">Personalizar</button>'};
  var oO=atlOut;atlOut=function(d,ev){if(!PRO110.on)return oO.apply(this,arguments);if(ev)ev.stopPropagation();var L=p167looks(),c=p167st(),i=0;L.forEach(function(x,j){if(x.n===c.n)i=j});i=(i+d+L.length)%L.length;var n=L[i];var a=p167st();['piel','pelo','peinado','barba','cuerpo'].forEach(function(q){n[q]=a[q]});lsS('kt_p167_'+ID,n);try{vib(8)}catch(e){}p167card()};
  var oP=aspPanel;aspPanel=function(ev){if(!PRO110.on)return oP.apply(this,arguments);if(ev)ev.stopPropagation();p167abre()};
- if(!document.getElementById('p167css')){var s=document.createElement('style');s.id='p167css';s.textContent=P167CSS;document.head.appendChild(s)}};setTimeout(k,0)})();
+ if(!document.getElementById('p167css')){var s=document.createElement('style');s.id='p167css';s.textContent=p167imp(P167CSS);document.head.appendChild(s)}};setTimeout(k,0)})();
+function p167imp(css){return css.split('\n').map(function(r){if(r.indexOf('@keyframes')===0)return r;r=r.replace(/html\.dk110 #pz167/g,'html.pro110.dk110 #pz167').replace(/(^|,|\})#pz167/g,'$1html.pro110 #pz167');return r.replace(/([:][^{};]+?)(?=[;}])/g,function(m){return /!important/.test(m)?m:m+'!important'})}).join('\n')}
 var P167M=[['Ropa',[['top','Arriba'],['bot','Abajo'],['shc','Calzado']]],['Complementos',[['acc','Elegir']]],['Aspecto',[['piel','Piel'],['pelo','Pelo'],['peinado','Peinado'],['barba','Barba'],['cuerpo','Complexión']]],['Mis diseños',[['dis','Ver los míos']]]];
 var P167TOP=[['tee','Camiseta'],['tank','Tirantes'],['long','Manga larga'],['hoodie','Sudadera'],['jacket','Chaqueta'],['bra','Top']];
 var P167BOT=[['shorts','Pantalón corto'],['bike','Ciclista'],['leggings','Mallas'],['jogger','Jogger'],['bermuda','Bermuda'],['skirt','Falda']];
