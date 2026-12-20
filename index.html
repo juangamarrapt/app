@@ -1,7 +1,7 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
+<!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="jg-180.png"><link rel="icon" type="image/png" href="jg-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201304';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201309';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -10310,12 +10310,22 @@ var P170CSS=[
  document.addEventListener('pointerup',function(){if(el&&!mov&&el.value!==v0){var t=el;t.value=v0;var b=document.getElementById(t.id.replace('falr','falv'));if(b)b.innerText=v0;t.__p171=1;setTimeout(function(){t.__p171=0},400)}el=null},true);
  document.addEventListener('change',function(e){var t=e.target;if(t&&t.__p171&&t.matches&&t.matches('.falt input[type=range]')){e.stopImmediatePropagation();t.__p171=0}},true);
 })();
+
+// ================= v172 · al abrir Entrenar, la barra de abajo se va a Entrenar a la vez que sale el menú
+(function(){var k=function(){if(typeof p125activo!=='function'||typeof p122abre!=='function'||typeof P125==='undefined'){setTimeout(k,400);return}
+ function entB(){return p125bts().filter(function(b){return b.dataset.p==='ent'})[0]}
+ function enEnt(){var rd=document.getElementById('rd122');return !!(rd&&rd.classList.contains('on'))||/\bf122-(ses|car|pses|pcar)\b/.test(document.body.className)}
+ function aEnt(salto){var L=p125bts(),e=entB();if(!e||!P125.ok)return false;var i=L.indexOf(e);L.forEach(function(b,j){b.classList.toggle('a125',j===i)});P125.ix=i;p125icono(e);P125.t=p125cx(e);if(salto||!P125.x){P125.x=P125.t;P125.v=0;p125pinta()}else p125anim();return true}
+ var oA=p125activo;p125activo=function(salto){if(PRO110.on&&enEnt()&&aEnt(salto))return;return oA.apply(this,arguments)};
+ var oR=p122abre;p122abre=function(){var r=oR.apply(this,arguments);if(PRO110.on)aEnt(false);return r};
+ var oC=p122cierra;p122cierra=function(){var r=oC.apply(this,arguments);if(PRO110.on)setTimeout(function(){p125activo(false)},160);return r};
+};setTimeout(k,0)})();
 cargar();
 </script><script>
 // enlaces de la app instalable (sin Google en medio)
 function urlMia(){return location.origin+location.pathname+'?u='+encodeURIComponent(ID)+'&t='+encodeURIComponent(T)}
 (function(){if(PWA_Q.u&&PWA_Q.t)return;var d=document.createElement('div');d.id='pwaini';
- d.innerHTML='<div class="pwi"><img src="icon-192.png" alt=""><b>BIENVENIDO</b><p>Abre el enlace que te mandó tu entrenador por WhatsApp o correo.</p><p class="pws">¿Ya lo tienes copiado? Pégalo aquí:</p><input id="pwain" placeholder="Pega aquí tu enlace" autocomplete="off"><button id="pwabt">ENTRAR</button><div id="pwaerr"></div></div>';
+ d.innerHTML='<div class="pwi"><img src="jg-192.png" alt=""><b>BIENVENIDO</b><p>Abre el enlace que te mandó tu entrenador por WhatsApp o correo.</p><p class="pws">¿Ya lo tienes copiado? Pégalo aquí:</p><input id="pwain" placeholder="Pega aquí tu enlace" autocomplete="off"><button id="pwabt">ENTRAR</button><div id="pwaerr"></div></div>';
  var st=document.createElement('style');st.textContent='#pwaini{position:fixed;inset:0;z-index:9999;background:radial-gradient(120% 80% at 50% 0%,#06262c,#000 60%);display:flex;align-items:center;justify-content:center;padding:24px;font-family:Montserrat,Arial,sans-serif}.pwi{max-width:360px;width:100%;text-align:center;color:#fff}.pwi img{width:96px;height:96px;border-radius:24px;box-shadow:0 0 40px rgba(0,229,255,.25)}.pwi b{display:block;margin:18px 0 8px;font-size:22px;letter-spacing:2px;color:#00e5ff}.pwi p{color:#bbb;font-size:15px;line-height:1.5;margin:6px 0}.pwi .pws{margin-top:22px;font-size:13px;color:#888}.pwi input{width:100%;box-sizing:border-box;margin-top:8px;padding:14px;border-radius:12px;border:1px solid #2a3a3d;background:#0d1314;color:#fff;font-size:15px}.pwi button{width:100%;margin-top:10px;padding:15px;border:0;border-radius:12px;background:#00e5ff;color:#000;font-weight:900;font-size:16px;letter-spacing:1px;font-family:inherit}#pwaerr{color:#ff8a8a;font-size:13px;margin-top:10px;min-height:18px}';
  document.head.appendChild(st);document.body.appendChild(d);
  document.getElementById('pwabt').onclick=function(){var v=document.getElementById('pwain').value.trim(),u='',t='';try{var x=new URL(v);u=x.searchParams.get('u')||x.searchParams.get('cliente')||'';t=x.searchParams.get('t')||''}catch(e){}
