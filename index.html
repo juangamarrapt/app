@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="jg-180.png"><link rel="icon" type="image/png" href="jg-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201631';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201633';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -11393,7 +11393,7 @@ function p208hud(seccion,valor){try{var o=document.getElementById('pz167');if(!o
   '<div class="cd" style="left:'+cx+'px;top:'+cy+'px"><small>'+esc(seccion)+'</small><b>'+esc(valor)+'</b><i><em></em></i></div>';
  o.appendChild(d);clearTimeout(window.T208);window.T208=setTimeout(function(){d.classList.add('fu');setTimeout(function(){d.remove()},400)},2600)}catch(e){}}
 (function(){var k=function(){if(typeof p197pinta!=='function'||!document.head){setTimeout(k,400);return}
- document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#z9p .z9s button');if(!b)return;var s=b.closest('.z9s'),h=s&&s.querySelector('h4');if(!h)return;var val=b.textContent.trim()||b.getAttribute('aria-label')||'Color';if(!b.textContent.trim())val=b.getAttribute('aria-label')&&b.getAttribute('aria-label')!=='Color'?b.getAttribute('aria-label'):'Nuevo color';var sec=h.textContent.trim();setTimeout(function(){p208hud(sec,val)},60)},true);
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#z9p .z9s button');if(!b)return;var s=b.closest('.z9s'),h=s&&s.querySelector('h4');if(!h)return;var val=b.textContent.trim()||b.getAttribute('aria-label')||'Color';if(!b.textContent.trim())val=b.getAttribute('aria-label')&&b.getAttribute('aria-label')!=='Color'?b.getAttribute('aria-label'):'Nuevo color';var sec=h.textContent.trim();setTimeout(function(){p208hud(sec,val)},480)},true);
  var st=document.createElement('style');st.id='p208css';st.textContent=[
  '#hud208{position:absolute;inset:0;z-index:60;pointer-events:none;transition:opacity .35s}#hud208.fu{opacity:0}',
  '#hud208 .hb{position:absolute;left:0;top:0;overflow:visible}',
