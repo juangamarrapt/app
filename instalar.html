@@ -41,6 +41,7 @@ html.dk .nav .s{background:#A8323F}
 .hora{position:absolute;top:9px;left:20px;font-weight:600;font-size:10.5px;z-index:5}
 .sc{position:absolute;inset:0;opacity:0;transition:opacity .45s ease,transform .45s ease;transform:scale(.98)}
 .sc.on{opacity:1;transform:none}
+.sc.sale{pointer-events:none}
 .toque{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:2px solid var(--g);background:var(--gs);z-index:9;opacity:0;animation:toca 2.4s ease .9s infinite}
 html.dk .toque{border-color:#E07A86}
 @keyframes toca{0%{opacity:0;transform:scale(1.5)}18%{opacity:1;transform:scale(1)}30%{transform:scale(.82)}42%{transform:scale(1)}75%{opacity:1}100%{opacity:0}}
@@ -128,7 +129,7 @@ var i=0,tm=0,D=5200,pant=document.getElementById('pant'),bars=document.getElemen
 function pinta(){var L=P[M];clearTimeout(tm);
  [].slice.call(document.querySelectorAll('#seg button')).forEach(function(b){b.classList.toggle('on',b.dataset.m===M)});
  bars.innerHTML=L.map(function(_,k){return '<i class="'+(k<i?'ok':k===i?'on':'')+'" style="--t:'+D+'ms"><b></b></i>'}).join('');
- var v=pant.querySelector('.sc.on');if(v){v.classList.remove('on');setTimeout(function(){v.remove()},450)}
+ [].slice.call(pant.querySelectorAll('.sc')).forEach(function(v){v.classList.remove('on');v.classList.add('sale');setTimeout(function(){v.remove()},450)});
  var n=document.createElement('div');n.className='sc';n.innerHTML=L[i].s;pant.appendChild(n);requestAnimationFrame(function(){requestAnimationFrame(function(){n.classList.add('on')})});
  txt.innerHTML='<small>Paso '+(i+1)+' de '+L.length+'</small><h1>'+L[i].h+'</h1><p>'+L[i].p+'</p>';
  sig.textContent=i===L.length-1?'Entendido':'Siguiente';
