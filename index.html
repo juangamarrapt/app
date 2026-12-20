@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="jg-180.png"><link rel="icon" type="image/png" href="jg-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201833';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201840';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -4686,7 +4686,7 @@ function evCh(c){if(c==null)return '<em class="evch n">1.ª VEZ</em>';var cl=c>0
 function evFecha(f){var p=String(f).split('-');return p.length===3?(+p[2])+' '+['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][+p[1]-1]:f}
 function evaPinta(){var w=$('evaw');if(!w||!EV.d)return;var R=EV.d.r,C=EV.d.cat,h='';
  h+=(R.prep&&R.prep.n?prepBox(R.prep):'');
- var caps=['FUERZA','SALTO','VELOCIDAD','RESISTENCIA','MOVILIDAD','OTROS'].filter(function(k){return R.res.some(function(x){return x.cap===k})});if(R.vbt&&R.vbt.ejs.length)caps.push('VBT');
+ var caps=['FUERZA','RESISTENCIA MUSCULAR','SALTO','VELOCIDAD','AGILIDAD','RESISTENCIA','EQUILIBRIO','MOVILIDAD','OTROS'].filter(function(k){return R.res.some(function(x){return x.cap===k})});if(R.vbt&&R.vbt.ejs.length)caps.push('VBT');
  var est={};(R.caps||[]).forEach(function(c){est[c.cap]=c.est});
  if(caps.length){h+='<div class="evcaps"><button class="'+(!EV.cap?'on':'')+'" onclick="EV.cap=\'\';evaPinta()">TODO</button>'+caps.map(function(k){var e=est[k];return '<button class="'+(EV.cap===k?'on':'')+'" style="--k:'+EVCAP[k]+'" onclick="EV.cap=\''+k+'\';evaPinta()"><i></i>'+k+(e?'<b class="'+(e==='MEJORA'?'up':e==='ATENCIÓN'?'dn':'n')+'">'+(e==='MEJORA'?'▲':e==='ATENCIÓN'?'▼':'=')+'</b>':'')+'</button>'}).join('')+'</div>'}
  if(R.caps&&R.caps.length&&!EV.cap)h+='<div class="evres">'+R.caps.map(function(c){return '<span style="--k:'+EVCAP[c.cap]+'"><b>'+c.cap+'</b>'+(c.est==='MEJORA'?'mejorando':c.est==='ATENCIÓN'?'necesita atención':'estable')+' <em class="'+(c.est==='MEJORA'?'up':c.est==='ATENCIÓN'?'dn':'n')+'">'+(c.m>0?'+':'')+fk(c.m)+' %</em></span>'}).join('')+'</div>';
@@ -11621,10 +11621,10 @@ var P216F={rm:4464720,discos:27810164,cal:16513601,bo:4959805,int:5563395,ritmo:
  '@media (prefers-reduced-motion:reduce){html.pro110 #md.h204on .h204.h216 .h216f{animation:none}}'
  ].join('\n');document.head.appendChild(st)};setTimeout(k,0)})();
 // ================= v217 · Mis tests y evaluaciones: el CMJ va dentro (no como herramienta suelta) y vuelve el catálogo completo de tests desplegables, con su foto por capacidad, la explicación, el vídeo y el audio del 30-15 IFT. Reproductor del audio con la estética nueva
-var P217={ab:'',cap:'',yt:'',F:{FUERZA:27810163,SALTO:7186312,VELOCIDAD:8533629,RESISTENCIA:37718410,MOVILIDAD:7479769}};
+var P217={ab:'',cap:'',yt:'',F:{FUERZA:27810163,'RESISTENCIA MUSCULAR':4164451,SALTO:7186312,VELOCIDAD:8533629,AGILIDAD:13204961,RESISTENCIA:37718410,EQUILIBRIO:30483062,MOVILIDAD:7479769}};
 function p217u(n,w){return 'https://images.pexels.com/photos/'+n+'/pexels-photo-'+n+'.jpeg?auto=compress&cs=tinysrgb&w='+(w||500)+'&dpr=2'}
 function p217nom(s){return typeof p204caso==='function'?p204caso(String(s||'')):String(s||'')}
-function p217html(){if(!window.EV||!EV.d||!EV.d.cat)return '';var T=EV.d.cat.tests||[],caps=['FUERZA','SALTO','VELOCIDAD','RESISTENCIA','MOVILIDAD'].filter(function(k){return T.some(function(t){return t.cap===k})});
+function p217html(){if(!window.EV||!EV.d||!EV.d.cat)return '';var T=EV.d.cat.tests||[],caps=['FUERZA','RESISTENCIA MUSCULAR','SALTO','VELOCIDAD','AGILIDAD','RESISTENCIA','EQUILIBRIO','MOVILIDAD'].filter(function(k){return T.some(function(t){return t.cap===k})});
  var h='<div class="t217"><div class="p210t">Todos los tests</div><p class="t217s">Toca uno para ver cómo se hace, su vídeo y, si te toca hacerlo a ti, apuntar tu resultado.</p><div class="t217c">'+
   '<button class="t217k'+(!P217.cap?' on':'')+'" onclick="P217.cap=\'\';p217pinta()"><b>Todos</b><small>'+T.length+' tests</small></button>'+
   caps.map(function(k){var n=T.filter(function(t){return t.cap===k}).length;return '<button class="t217k f'+(P217.cap===k?' on':'')+'" style="background-image:url('+p217u(P217.F[k],300)+')" onclick="P217.cap=\''+k+'\';p217pinta()"><b>'+p217nom(k)+'</b><small>'+n+' test'+(n>1?'s':'')+'</small></button>'}).join('')+'</div><div class="t217l">';
@@ -11670,6 +11670,9 @@ function p217apunta(c){if(typeof evApuntar!=='function')return;evApuntar();setTi
  'html.pro110 .au3015{background:#F4E8EA!important;border:0!important}html.pro110 .au3015 b{color:#6B1A25!important;letter-spacing:0!important}html.pro110 .au3015 small{color:#5b4448!important}html.pro110 .au3015 .aubt{background:#6B1A25!important;color:#fff!important}html.pro110 .au3015 a{color:#6B1A25!important}',
  'html.pro110.dk110 .au3015{background:#2a1a1d!important}html.pro110.dk110 .au3015 b,html.pro110.dk110 .au3015 a{color:#E07A86!important}html.pro110.dk110 .au3015 small{color:#c9b5b8!important}html.pro110.dk110 .au3015 .aubt{background:#A8323F!important}'
  ].join('\n');document.head.appendChild(st)};setTimeout(k,0)})();
+
+// v218 · colores de las capacidades nuevas en Mis evaluaciones
+(function(){var k=function(){if(typeof EVCAP==='undefined'){setTimeout(k,400);return}EVCAP['RESISTENCIA MUSCULAR']='#8a4b55';EVCAP.AGILIDAD='#b5704a';EVCAP.EQUILIBRIO='#5d6b8a'};setTimeout(k,0)})();
 cargar();
 </script><script>
 // enlaces de la app instalable (sin Google en medio)
