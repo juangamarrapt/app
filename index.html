@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="jg-180.png"><link rel="icon" type="image/png" href="jg-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201715';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201819';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -11602,6 +11602,8 @@ function p213svg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="current
  'html.pro110 #md .d85 svg rect,html.pro110 #md .d85 svg path{transition:fill .3s ease,stroke .3s ease}'
  ].join('\n');document.head.appendChild(st)};setTimeout(k,0)})();
 function p214pon(){var md=document.getElementById('md');setTimeout(function(){if(md.classList.contains('on')&&!md.classList.contains('h204on'))md.classList.add('d214')},0)}
+// ================= v215 · Herramientas de nutrición: fuera "Escanear alimento" suelto, porque ya está dentro de Mi diario de comidas (botón Escanear, igual que la foto del plato). La función sigue igual desde el diario
+(function(){var k=function(){if(typeof TGR==='undefined'){setTimeout(k,400);return}var G=TGR.filter(function(x){return x[0]==='nut'})[0];if(G)G[3]=G[3].filter(function(q){return q[0]!=='scan'})};setTimeout(k,0)})();
 cargar();
 </script><script>
 // enlaces de la app instalable (sin Google en medio)
