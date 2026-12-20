@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="jg-180.png"><link rel="icon" type="image/png" href="jg-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201404';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201407';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -2358,7 +2358,7 @@ function pintaOff(){var q=cola(),n=q.length,o=$('off'),sin=!navigator.onLine;if(
  var viejo=n?Date.now()-Math.min.apply(null,q.map(function(x){return x.t||Date.now()})):0,ver=sin||(n&&viejo>8000);if(n&&!ver){clearTimeout(window._pof);window._pof=setTimeout(pintaOff,8200-viejo)}
  if(ver&&n)OFFAV=1;OFFN=n;
  o.className='off'+(ver?' on':'')+(sin?' sin':'');
- o.innerHTML=sin?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/><path d="M3 3l18 18" stroke="#ff8a8a"/></svg><div><b>SIN COBERTURA</b><span>'+(n?n+(n>1?' cambios guardados':' cambio guardado')+' en tu móvil. ':'')+'Sigue entrenando: lo guardo aquí y lo envío solo cuando vuelva la señal, aunque cierres la app.</span></div>':
+ o.innerHTML=sin?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/><path d="M3 3l18 18" stroke="#ff8a8a"/></svg><div><b>SIN COBERTURA</b><span>'+(n?n+(n>1?' cambios guardados':' cambio guardado')+' en tu móvil. ':'')+'Sigue entrenando, lo guardo aquí y lo envío solo cuando vuelva la señal, aunque cierres la app.</span></div>':
   (ver?'<i class="offspin"></i><div><b>GUARDADO EN TU MÓVIL</b><span>Subiendo '+n+(n>1?' cambios':' cambio')+'… Puedes seguir entrenando o salir de la app: se termina de enviar solo.</span></div>':'');
  if(!n&&!sin&&OFFAV){OFFAV=0;offListo()}}
 function offListo(){var t=$('offok');if(!t){t=document.createElement('div');t.id='offok';t.className='offok';document.body.appendChild(t)}
@@ -3724,7 +3724,7 @@ HICO.dia='<svg viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-lin
 HICO.cam='<svg viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11a2 2 0 0 1 2-2h4l2.5-3h7l2.5 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" stroke="#00e5ff" stroke-width="2.2"/><circle cx="17" cy="17.5" r="5.5" stroke="#ffb020" stroke-width="2.2"/><path d="M25 12.5h1.5" stroke="#ff5a7a" stroke-width="2.2"/></svg>';
 HICO.lap='<svg viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h13l5 5v19H8z" stroke="#00e5ff" stroke-width="2.2"/><path d="M12 15h10M12 19.5h10M12 24h6" stroke="#ffb020" stroke-width="2"/><path d="M21 5v5h5" stroke="#00e5ff" stroke-width="2"/></svg>';
 // ================= v49: MODO PAUSA
-var PZM=[['VACACIONES','Vacaciones'],['LESIÓN','Lesión'],['ENFERMEDAD','Enfermedad'],['VIAJE','Viaje / trabajo'],['OTRO','Otro motivo']],PZS=0;
+var PZM=[['VACACIONES','Vacaciones'],['LESIÓN','Lesión'],['ENFERMEDAD','Enfermedad'],['VIAJE','Viaje o trabajo'],['OTRO','Otro motivo']],PZS=0;
 HICO.pz='<svg viewBox="0 0 34 34" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="17" r="12" stroke="#7cc8ff" stroke-width="2.4"/><path d="M14 12v10M20 12v10" stroke="#ffb020" stroke-width="2.8"/><path d="M17 3v3M17 28v3M3 17h3M28 17h3" stroke="#7cc8ff" stroke-width="1.6" opacity=".6"/></svg>';
 function pzDias(){if(!D.pausa)return 0;var p=D.pausa.desde.split('-');return Math.max(0,Math.round((new Date().setHours(12)-new Date(+p[0],+p[1]-1,+p[2],12))/864e5))}
 function pzBanner(){var p=D.pausa;if(!p)return '';var m=(PZM.filter(function(x){return x[0]===p.motivo})[0]||[0,p.motivo])[1],d=pzDias(),f=p.desde.split('-');
