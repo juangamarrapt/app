@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201300';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201304';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -5397,7 +5397,7 @@ comDiario=function(f,ok){COM.f=f||COM.f||comHoy();if(COM.l==null)COM.l=lsG('kt_c
  $('mb').innerHTML='<div class="scnh"><span class="scni">'+HICO.dia+'</span><div><b>MI NUTRICIÓN</b><small>Tu diario de comidas · lo ve tu entrenador</small></div><button class="ajx" onclick="cerrar()" aria-label="Cerrar">×</button></div>'+(ok?'<div class="cmok">Guardado en tu diario</div>':'')+
   '<div class="nuac"><button onclick="nuAdd()">'+HICO.dia+'<b>BUSCAR</b></button><button onclick="escaner()">'+HICO.scan+'<b>ESCANEAR</b></button><button onclick="fotoPlato()">'+HICO.cam+'<b>FOTO</b></button><button onclick="nuCrear()">'+HICO.lap+'<b>CREAR</b></button></div>'+
   '<div id="cmdia"></div><div class="nuft"><button class="btn g" onclick="nuSemana()">INFORME DE LA SEMANA</button><button class="btn g" onclick="nuRefs()">MIS REFERENCIAS</button></div>'+
-  '<div class="scnlg">Herramienta de registro orientativa: no es una pauta ni sustituye a un dietista-nutricionista. Los micronutrientes de alimentos sin etiqueta son estimaciones.</div>';$('md').className='modal on big';comPinta();
+  '<div class="scnlg">Herramienta de registro orientativa. No es una pauta ni sustituye a un dietista-nutricionista. Los micronutrientes de alimentos sin etiqueta son estimaciones.</div>';$('md').className='modal on big';comPinta();
  run('appComidas').then(function(l){if(l&&l.length){COM.l=l;lsS('kt_com',l.slice(-300));if($('cmdia'))comPinta()}});nuMA()};
 function nuSum(L){var t={k:0,p:0,c:0,g:0,mi:{}};L.forEach(function(x){t.k+=num(x[8]);t.p+=num(x[9]);t.c+=num(x[10]);t.g+=num(x[11]);var m=nuMi(x);Object.keys(m).forEach(function(k){t.mi[k]=(t.mi[k]||0)+num(m[k])})});return t}
 function nuRing(v,ref,col,lab,u){var pc=ref?Math.min(1,v/ref):0,R=26,C=2*Math.PI*R;return '<div class="nurg"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="'+R+'" stroke="#16262a" stroke-width="7" fill="none"/>'+(ref?'<circle cx="32" cy="32" r="'+R+'" stroke="'+col+'" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="'+(C*pc).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 32 32)" class="nurga"/>':'<circle cx="32" cy="32" r="'+R+'" stroke="'+col+'" stroke-width="7" fill="none" opacity=".35"/>')+'</svg><b>'+Math.round(v)+'<small>'+u+'</small></b><span>'+lab+(ref?'<em>de '+Math.round(ref)+'</em>':'')+'</span></div>'}
@@ -10289,7 +10289,8 @@ var P170CSS=[
 'html.pro110 .p170 .p170h b{display:block;font-size:15px}html.pro110 .p170 .p170h small{display:block;opacity:.7;font-size:12.5px;line-height:1.4;margin-top:2px}',
 'html.pro110 .p170 .p170b{width:100%;height:48px;border-radius:24px;background:#6B1A25!important;color:#fff!important;border:0}',
 'html.pro110.dk110 .p170 .p170b{background:#A8323F!important}',
-'html.pro110 .p170 .p170n{display:block;margin-top:8px;opacity:.7}'
+'html.pro110 .p170 .p170n{display:block;margin-top:8px;opacity:.7}',
+'html.pro110.dk110 body #pg-yo #pf127 .pf1bell svg{color:#f2ecea!important;stroke:#f2ecea!important}'
 ].join('\n');
 (function(){var k=function(){if(typeof pushPinta!=='function'||typeof PRO110==='undefined'||!document.head||typeof D==='undefined'||!D){setTimeout(k,500);return}
  if(!PRO110.on)return;
