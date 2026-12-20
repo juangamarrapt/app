@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="jg-180.png"><link rel="icon" type="image/png" href="jg-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201633';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201637';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -11411,6 +11411,12 @@ function p208hud(seccion,valor){try{var o=document.getElementById('pz167');if(!o
  'html.dk110 #hud208 .cd i em{background:#E07A86}',
  '@keyframes h208b{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:none}}@keyframes h208l{to{stroke-dashoffset:0}}@keyframes h208p{50%{opacity:.35}}@keyframes h208c{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}@keyframes h208w{to{width:100%}}'
  ].join('\n');document.head.appendChild(st)};setTimeout(k,0)})();
+// ================= v209 · Progreso, ficha "Mi cuerpo": siempre muestra el muñeco tal y como lo guardó el cliente (se actualiza al darle a Listo)
+function p209pinta(){try{var r=document.querySelector('#pr145 .r5c .r5av');if(!r||typeof p167fig!=='function')return;r.innerHTML=p167fig(p167st(),{cls:'hx3 atl f167'})}catch(e){}}
+(function(){var k=function(){if(typeof p167card!=='function'||typeof p145monta!=='function'){setTimeout(k,400);return}
+ var oc=p167card;p167card=function(){var r=oc.apply(this,arguments);p209pinta();return r};
+ var om=p145monta;p145monta=function(){var r=om.apply(this,arguments);p209pinta();return r};
+ p209pinta()};setTimeout(k,0)})();
 cargar();
 </script><script>
 // enlaces de la app instalable (sin Google en medio)
