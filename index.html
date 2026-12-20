@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201029';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201030';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -9755,6 +9755,11 @@ function p159lee(i){var A=window.APR||[],a=A[i];if(!a)return;try{vib(8)}catch(e)
  if(!document.getElementById('p159css')){var st=document.createElement('style');st.id='p159css';st.textContent=P159CSS;document.head.appendChild(st)}
  var o=p129abre;p129abre=function(q){var r=o.apply(this,arguments);if(q==='apr'&&document.documentElement.classList.contains('pro110')){try{p159abre()}catch(e){}}return r};
  if(typeof aprVer==='function'){var oa=aprVer;aprVer=function(i){if(document.documentElement.classList.contains('pro110'))return p159lee(i);return oa.apply(this,arguments)}}};setTimeout(k,1700)})();
+// ================= v160 · Deslizar entre pestañas solo en las pantallas principales (no dentro de subsecciones)
+(function(){var C=['f122','f129','r140on','f141on','pv145on','hj124on','hr126on','xb157on','noscroll'];
+ var chk=function(){var b=document.body;if(!b||!document.documentElement.classList.contains('pro110'))return;var sub=C.some(function(c){return b.classList.contains(c)})||!!document.querySelector('#gv155,#xm157,#rd122.on,#rd122.ab');if(sub)b.setAttribute('data-noswipe','1');else b.removeAttribute('data-noswipe')};
+ var k=function(){if(!document.body){setTimeout(k,300);return}chk();new MutationObserver(chk).observe(document.body,{attributes:true,attributeFilter:['class']});new MutationObserver(chk).observe(document.body,{childList:true});
+  document.addEventListener('touchstart',chk,{passive:true,capture:true})};k()})();
 cargar();
 </script><script>
 // enlaces de la app instalable (sin Google en medio)
