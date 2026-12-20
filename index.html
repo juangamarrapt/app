@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201047';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201049';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -9698,13 +9698,12 @@ function p157barra(){var pg=document.getElementById('pg-ent'),ya=document.getEle
 // ================= v158 · DESLIZAR PARA VOLVER: Retos (hacia la izquierda), Sesiones y Cardio (a cualquier lado)
 (function(){var T=null,hs=function(el){while(el&&el!==document.body){try{var cs=getComputedStyle(el);if(/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+4)return true}catch(e){}el=el.parentElement}return false};
  var abierto=function(){return !!document.querySelector('#md.on,.modal.on,#rsm.on,#gv155,#xm157,.rspr.on,#infr.on')};
- document.addEventListener('touchstart',function(e){if(!document.documentElement.classList.contains('pro110')||e.touches.length!==1){T=null;return}var t=e.touches[0];T={x:t.clientX,y:t.clientY,t:Date.now(),el:e.target}},{passive:true});
- document.addEventListener('touchend',function(e){if(!T)return;var s=T;T=null;var t=e.changedTouches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;if(Date.now()-s.t>700||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2)return;if(hs(s.el)||(s.el.closest&&s.el.closest('input,textarea,iframe,.dk,[data-swipe-no]')))return;
+ document.addEventListener('touchstart',function(e){if(!document.documentElement.classList.contains('pro110')||e.touches.length!==1){T=null;return}var t=e.touches[0];T={x:t.clientX,y:t.clientY,t:Date.now(),el:e.target}},{passive:true,capture:true});
+ document.addEventListener('touchend',function(e){if(!T)return;var s=T;T=null;var t=e.changedTouches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;if(Date.now()-s.t>700||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*2)return;if(document.body.classList.contains('hr126on')&&!document.querySelector('#md.on,.modal.on')){var hw=document.querySelectorAll('#hr126 .h126w:not(.sale)'),hb=hw.length&&hw[hw.length-1].querySelector('.h126b');try{if(hb)hb.click()}catch(x){}return}if(hs(s.el)||(s.el.closest&&s.el.closest('input,textarea,iframe,.dk,[data-swipe-no]')))return;
   var b=document.body;
   if(b.classList.contains('r140on')){if(dx<0&&typeof p140atras==='function'){try{p140atras()}catch(x){}}return}
-  if(b.classList.contains('hr126on')){if(dx<0){var hw=document.querySelectorAll('#hr126 .h126w:not(.sale)'),hb=hw.length&&hw[hw.length-1].querySelector('.h126b');try{if(hb)hb.click()}catch(x){}}return}
   if(abierto())return;
-  if((b.classList.contains('f122-ses')||b.classList.contains('f122-car'))&&!document.querySelector('#pg-ent .vmenu')){var v=document.getElementById('f122v');try{if(v)v.click();else p122sale()}catch(x){}}},{passive:true})})();
+  if((b.classList.contains('f122-ses')||b.classList.contains('f122-car'))&&!document.querySelector('#pg-ent .vmenu')){var v=document.getElementById('f122v');try{if(v)v.click();else p122sale()}catch(x){}}},{passive:true,capture:true})})();
 // ================= v159 · APRENDE COMO GALERÍA EN ANILLO (Plano, Inclinado, Anillo, Galería)
 var P159F=[7743320,29495718,4162451,4793245,669580,1192031,6752177,3931367];
 var P159CSS=[
