@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="jg-180.png"><link rel="icon" type="image/png" href="jg-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201434';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201438';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -10691,7 +10691,7 @@ function p189cat(v){if(!v)return '';v=String(v).trim().toLowerCase();if(P189.c[v
   if(d){if(mx===R)hu=60*(((G-B)/d)%6);else if(mx===G)hu=60*((B-R)/d+2);else hu=60*((R-G)/d+4);if(hu<0)hu+=360}
   if(s<.18||d<.08)r=l<.35?'dk':(l>.86?'wh':'gr');else if(hu>=165&&hu<=215)r=l<.33?'dk':(l>.88?'wh':'ink');else r=l<.25?'dk':'acc'}
  P189.c[v]=r;return r}
-function p189marca(s){try{var r=s.getBoundingClientRect();if(!r.width||r.width>64||r.height>64)return;if(s.closest('[data-p110no],.d87h,#c3dw,.lab3d,.cuerpoc,.anfig,.mu99,.cu99,#ejdet .dtfig,.molsil'))return;
+function p189marca(s){try{if(s.hasAttribute('data-p189'))return;var r=s.getBoundingClientRect();if(!r.width)return;if(s.matches('.med,.dzsvg')||s.closest('[data-p110no],.d87h,#c3dw,.lab3d,.cuerpoc,.anfig,.mu99,.cu99,.molsil,.med'))return;
  var L=[s].concat([].slice.call(s.querySelectorAll('[stroke],[fill],stop'))),cs={},n=0;
  L.forEach(function(q){var a=q.getAttribute('stroke');if(a&&a!=='none'&&a.charAt(0)==='#')cs[a.toLowerCase()]=1;a=q.getAttribute(q.nodeName.toLowerCase()==='stop'?'stop-color':'fill');if(a&&a!=='none'&&a.charAt(0)==='#')cs[a.toLowerCase()]=1});
  var ks=Object.keys(cs);if(!ks.length)return;var neon=ks.some(function(c){var k=p189cat(c);return k==='ink'||k==='acc'});if(!neon&&ks.length<2)return;
