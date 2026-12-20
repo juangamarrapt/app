@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201101';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201103';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -9429,7 +9429,7 @@ function p153cat(n,k){n=String(n||'').toLowerCase();if(/rutin|ejerc/.test(n))ret
 function p153her(k,i){return P153T[k]||P153F[(i||0)%P153F.length]}
 function p153pon(w,f){var ph=w.querySelector('.h153p');if(!ph){ph=document.createElement('div');ph.className='h153p';w.insertBefore(ph,w.firstChild)}var u=p153u(f,800);if(ph.getAttribute('data-f')===String(f))return;ph.setAttribute('data-f',f);var im=new Image();im.onload=function(){ph.style.backgroundImage='url('+u+')';ph.classList.remove('h153o');void ph.offsetWidth;ph.classList.add('h153o')};im.src=u}
 var P153CSS=[
-'#hr126 .h153p{position:absolute;left:22px;right:22px;top:calc(176px + env(safe-area-inset-top));height:min(24vh,200px);border-radius:18px;background-size:cover;background-position:center;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%);opacity:0}',
+'#hr126 .h153p{position:absolute;left:22px;right:22px;top:calc(176px + env(safe-area-inset-top));height:min(24vh,200px);border-radius:18px;background-size:cover;background-position:center;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 55%,transparent 100%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 55%,transparent 100%),linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-composite:intersect;opacity:0}',
 '#hr126 .h153p.h153o{animation:h153in .5s ease forwards}@keyframes h153in{from{opacity:0;transform:scale(1.03)}to{opacity:.95;transform:none}}',
 '#hr126 .h153p::after{content:"";position:absolute;inset:0;border-radius:18px;background:linear-gradient(180deg,rgba(107,26,37,.10),rgba(247,247,245,0) 60%)}html.dk110 #hr126 .h153p::after{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 60%)}',
 '#hr126 .p124a,#hr126 .p124l,#hr126 .p124arc,#hr126 .p124ab,#hr126 .h126b{z-index:1}',
@@ -9839,7 +9839,7 @@ function p162rd(){var o=document.getElementById('rd122');if(!o||o.getAttribute('
  if(!document.getElementById('p162css')){var s=document.createElement('style');s.id='p162css';s.textContent=P162CSS;document.head.appendChild(s)}
  var oe=ent;ent=function(){var r=oe.apply(this,arguments);try{var pg=document.getElementById('pg-ent');if(pg)pg.removeAttribute('data-162');var on=document.documentElement.classList.contains('pro110')&&!!(pg&&(pg.querySelector('.vmenu')||pg.querySelector('#rpe')));document.body.classList.toggle('ses162',on);p162txt()}catch(e){}return r};
  var oi=ir;ir=function(p){var r=oi.apply(this,arguments);try{if(p!=='ent')document.body.classList.remove('ses162')}catch(e){}return r};
- var oa=p122abre;p122abre=function(){var r=oa.apply(this,arguments);try{p162rd()}catch(e){}return r}};setTimeout(k,1800)})();
+ var oa=p122abre;p122abre=function(){var r=oa.apply(this,arguments);try{p162rd()}catch(e){}return r};document.addEventListener('pointerdown',function(e){if(e.target&&e.target.closest&&e.target.closest('#rd122')){try{p162rd()}catch(x){}}},true)};setTimeout(k,1800)})();
 cargar();
 </script><script>
 // enlaces de la app instalable (sin Google en medio)
