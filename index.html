@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201117';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612201119';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -9859,7 +9859,8 @@ var P163CSS=[
 'body.f122-cal #hx_cal{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 2px!important;margin:0!important}',
 'body.f122-cal #hx_cal .hxh{display:none!important}',
 'body.f122-cal #hx_cal .hxb,body.f122-cal #hx_cal .hxbi{max-height:none!important;overflow:visible!important;padding:0!important;opacity:1!important}',
-'body.f122-cal #calw{padding:6px 0 0}',
+'body.f122-cal #calw{padding:6px 16px 0!important}',
+'body.f122-cal #pg-pro .card,body.f122-cal #hx_cal .hxb,body.f122-cal #hx_cal .hxbi,body.f122-cal #calw{background:transparent!important;border:0!important;box-shadow:none!important}',
 'body.f122-cal #calw .calh{margin:4px 0 18px!important;align-items:center}',
 'body.f122-cal #calw .calh>div>b{font:400 26px/1.2 "Playfair Display",Georgia,serif!important;text-transform:none!important}',
 'body.f122-cal #calw .calh .small{font-size:14px!important;margin-top:2px}',
