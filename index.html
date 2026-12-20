@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612200135';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612200137';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -8917,7 +8917,7 @@ function p137pinta(){var w=document.getElementById('st137');if(!w)return;var C=w
   c.style.zIndex=String(d<0?200+Math.round(a*10):100-Math.round(d*10));c.style.opacity=op.toFixed(2);
   c.style.filter=a<.05?'none':'brightness('+br.toFixed(2)+')';c.classList.toggle('act',a<.5)})}
 function p137spring(tg,v0){cancelAnimationFrame(P137.raf);P137.tg=tg;P137.v=v0||0;var lt=performance.now(),lr=Math.round(P137.p);
- var st=function(ts){var dt=Math.min(.032,(ts-lt)/1000);lt=ts;if(P137.dr)return;var k=170,c=24;var a=-k*(P137.p-P137.tg)-c*P137.v;P137.v+=a*dt;P137.p+=P137.v*dt;
+ var st=function(ts){var dt=Math.max(0,Math.min(.032,(ts-lt)/1000));lt=ts;if(P137.dr)return;if(!dt){P137.raf=requestAnimationFrame(st);return}var k=170,c=24;var a=-k*(P137.p-P137.tg)-c*P137.v;P137.v+=a*dt;P137.p+=P137.v*dt;
   var r=Math.round(P137.p);if(r!==lr){lr=r;try{if(navigator.vibrate)navigator.vibrate(4)}catch(e){}}
   p137pinta();if(Math.abs(P137.v)>.004||Math.abs(P137.p-P137.tg)>.002)P137.raf=requestAnimationFrame(st);else{P137.p=P137.tg;P137.v=0;p137pinta()}};P137.raf=requestAnimationFrame(st)}
 function p137ir(j){p137spring(Math.max(0,Math.min(P137.n-1,j)),0)}
