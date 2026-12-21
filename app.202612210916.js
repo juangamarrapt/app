@@ -9852,10 +9852,10 @@ p128paso=function(ts){P128.raf=requestAnimationFrame(p128paso);var dt=P128.t?Mat
  var t2=0,pide=function(){clearTimeout(tm);tm=setTimeout(mide,260);clearTimeout(t2);t2=setTimeout(mide,650)};
  p241q(function(){new MutationObserver(pide).observe(document.body,{attributes:true,attributeFilter:['class']});var o=document.getElementById('hr126');addEventListener('scroll',pide,{passive:true});document.addEventListener('click',function(){setTimeout(pide,400)},true);setTimeout(mide,1700)},520)})();
 
-// ================= v245 · Sesiones: cabecera de arriba difuminada, sin franja de otro color (claro y oscuro)
+// ================= v245 · Sesiones: cabecera de arriba difuminada, del mismo color que la franja del móvil y sin borde (claro y oscuro)
 (function(){var st=document.createElement('style');st.id='p245css';st.textContent=[
-'html.pro110 body.f122-ses #f122h{background:radial-gradient(70% 140% at 0% 0%,rgba(201,120,136,.16),rgba(201,120,136,0) 70%),radial-gradient(60% 140% at 100% 0%,rgba(232,196,170,.18),rgba(232,196,170,0) 70%),linear-gradient(180deg,#FBFBF9 0%,rgba(251,251,249,.92) 100%)!important;border:0!important;box-shadow:none!important}',
-'html.pro110 body.f122-ses #f122h::after{content:"";position:absolute;left:0;right:0;top:100%;height:34px;pointer-events:none;background:linear-gradient(180deg,rgba(251,251,249,.92),rgba(251,251,249,0))}',
-'html.pro110.dk110 body.f122-ses #f122h{background:radial-gradient(70% 140% at 0% 0%,rgba(140,36,54,.35),rgba(140,36,54,0) 70%),radial-gradient(60% 140% at 100% 0%,rgba(90,40,52,.3),rgba(90,40,52,0) 70%),linear-gradient(180deg,#000 0%,rgba(0,0,0,.9) 100%)!important}',
+'html.pro110 body.f122-ses #f122h{background:radial-gradient(55% 90% at 0% 75%,rgba(201,120,136,.07),rgba(201,120,136,0) 70%),radial-gradient(50% 90% at 100% 75%,rgba(232,196,170,.09),rgba(232,196,170,0) 70%),linear-gradient(180deg,#FBFBF9 0%,#FBFBF9 55%,rgba(251,251,249,.9) 100%)!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}',
+'html.pro110 body.f122-ses #f122h::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;pointer-events:none;background:linear-gradient(180deg,rgba(251,251,249,.9),rgba(251,251,249,0))}',
+'html.pro110.dk110 body.f122-ses #f122h{background:radial-gradient(55% 90% at 0% 75%,rgba(140,36,54,.18),rgba(140,36,54,0) 70%),radial-gradient(50% 90% at 100% 75%,rgba(90,40,52,.16),rgba(90,40,52,0) 70%),linear-gradient(180deg,#000 0%,#000 55%,rgba(0,0,0,.9) 100%)!important}',
 'html.pro110.dk110 body.f122-ses #f122h::after{background:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,0))}'].join('\n');document.head.appendChild(st)})();
 cargar();
