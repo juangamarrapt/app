@@ -7414,7 +7414,7 @@ function p159modo(m,ya){var o=document.getElementById('ap159');if(!o)return;try{
   if(m==='gal'){var st=o.querySelector('.st');st.scrollLeft=0;p159cont(0);cancelAnimationFrame(P159.raf);P159.raf=0}else{p159pinta();p159loop()}requestAnimationFrame(function(){o.classList.remove('fd9')})};
  if(ya)go();else{o.classList.add('fd9');setTimeout(go,200)}try{localStorage.setItem('kt_ap159',m)}catch(e){}}
 function p159abre(){var A=p251A();var o=document.getElementById('ap159');if(!o){o=document.createElement('div');o.id='ap159';o.setAttribute('data-p110no','1');document.body.appendChild(o)}
- var ph=function(i){var x=A[i];if(p251k(x))return '';return 'background-image:url('+p153u(P159F[(i-p251n())%P159F.length],500)+')'},cl=function(i){var k=p251k(A[i]);return k?' class="x251 x251'+k+'"':''},il=function(i){var k=p251k(A[i]);return k?p251ilu(k):''};
+ var ph=function(i){var x=A[i],kk=p251k(x);if(kk==='bib')return 'background-image:url('+p153u(9064331,500)+')';if(kk)return '';return 'background-image:url('+p153u(P159F[(i-p251n())%P159F.length],500)+')'},cl=function(i){var k=p251k(A[i]);return k?' class="x251 x251'+k+'"':''},il=function(i){var k=p251k(A[i]);return k==='cue'?p251ilu(k):''};
  o.innerHTML='<div class="md">'+[['flat','Plano'],['tilt','Inclinado'],['ring','Anillo'],['gal','Galería']].map(function(x){return '<button data-m="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div><div class="tt"></div><div class="st"><div class="rg">'+A.map(function(a,i){return '<div class="k9" role="button" aria-label="'+esc(a[1])+'" data-i="'+i+'"><i'+cl(i)+' style="'+ph(i)+'">'+il(i)+'</i><span><em>'+String(i+1).padStart(2,'0')+'</em>'+esc(a[1])+'</span></div>'}).join('')+'</div><div class="gl">'+A.map(function(a,i){return '<div class="g" data-i="'+i+'"><i'+cl(i)+' style="'+ph(i)+'">'+il(i)+'</i><b>'+esc(a[1])+'</b><small>'+String(i+1).padStart(2,'0')+' de '+String(A.length).padStart(2,'0')+'</small></div>'}).join('')+'</div></div><div class="ft"><span>Desliza para explorar</span><b></b></div>';
  o.querySelectorAll('.md button').forEach(function(b){b.onclick=function(){p159modo(b.getAttribute('data-m'))}});
  var st=o.querySelector('.st');
@@ -9998,7 +9998,14 @@ function p251ilu(k){
  return '<u class="x251b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3v16H5zM10 4h3v16h-3zM15.5 5l2.9-.8 3.6 15.4-2.9.8z"/></svg></u>'}
 function p251abre(k){try{vib(8)}catch(e){}
  if(k==='bib'){try{bibAbrir()}catch(e){}return}
- if(k==='cue'){try{if(typeof pintaPro==='function'&&!document.getElementById('hx_cue'))pintaPro()}catch(e){}try{p145abre('cue')}catch(e){}}}
+ if(k==='cue'){var abre=function(){try{p145abre('cue')}catch(e){}};
+  if(document.getElementById('hx_cue')){abre();return}
+  // sin Progreso pintado: primero lo guardado en el móvil
+  try{var c=window.PRO||lsG('kt_P_'+ID);if(c&&c.sesiones){PRO=c;pintaPro()}}catch(e){}
+  if(document.getElementById('hx_cue')){abre();return}
+  // sin nada guardado: se abre con la carga y se rellena al llegar los datos
+  abre();var v=document.getElementById('v5c');if(v)v.innerHTML=(typeof skel==='function'?skel(3):'');
+  run('appProgreso').then(function(p){PRO=p;PROF=true;try{lsS('kt_P_'+ID,p)}catch(e){}try{pintaPro()}catch(e){}if(document.getElementById('pv145')&&P145.k==='cue')abre()}).catch(function(){try{aviso('Necesitas conexión para ver tu cuerpo la primera vez')}catch(e){}})}}
 // fila discreta en Mi progreso para abrir los informes
 function p251fila(){var w=document.getElementById('r51w');if(!w||document.getElementById('r251'))return;var y=w.querySelector('.r51y');
  var h='<button id="r251" onclick="p251inf()"><span class="r251i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg></span><span class="r251t"><b>Mis informes</b><small>Tu semana y tu mes en una tarjeta para compartir</small></span><svg class="r251v" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>';
@@ -10010,12 +10017,12 @@ var P251CSS=[
 // Progreso sin Mi cuerpo (ahora está en Perfil, Aprende); dentro de su pantalla se sigue viendo igual
 'html.pro110 #pg-pro #hx_cue{display:none!important}html.pro110 #pg-pro>:has(#hx_cue):not(:has(#hx_res,#hx_peso,#hx_cal,#hx_fot)){display:none!important}#pr145 .r5c{display:none!important}',
 // tarjetas especiales de Aprende
-'#ap159 .k9 i.x251,#ap159 .g i.x251{position:relative;overflow:hidden;background:#E6DED3!important;display:flex!important;align-items:center;justify-content:center}',
-'#ap159 u.x251a,#ap159 u.x251b{text-decoration:none}body.f129-apr #pv145{z-index:60}',
+'#ap159 .k9 i.x251cue,#ap159 .g i.x251cue{position:relative;overflow:hidden;background:#E6DED3!important;display:flex!important;align-items:center;justify-content:center}',
+'#ap159 u.x251a,#ap159 u.x251b{text-decoration:none}body.f129-apr #pv145{z-index:60}body.f129-apr.pv145on #f129h{visibility:hidden!important}',
 '#ap159 .x251a{display:flex;align-items:flex-end;justify-content:center;width:100%;height:100%;padding:8% 0 4%;box-sizing:border-box}#ap159 .x251a svg{height:100%;width:auto;max-width:100%}',
 '#ap159 .x251b{display:grid;place-items:center;width:100%;height:100%;color:#6B1A25}#ap159 .x251b svg{width:46%;height:auto}',
-'#ap159 .k9 i.x251bib,#ap159 .g i.x251bib{background:#EFE2E4!important}',
-'html.dk110 #ap159 .k9 i.x251bib,html.dk110 #ap159 .g i.x251bib{background:#2A1A1D!important}html.dk110 #ap159 .x251b{color:#E07A86}',
+'#ap159 .k9 i.x251bib,#ap159 .g i.x251bib{background-color:#E9E4DF!important;background-size:cover!important;background-position:center!important}',
+
 // fila de informes con la estética de Mi progreso
 '#r251{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:12px 14px;border-radius:18px;background:#fff;border:1px solid rgba(23,25,26,.07);transition:transform .18s cubic-bezier(.2,.8,.2,1),background .2s;-webkit-tap-highlight-color:transparent}',
 '#r251:active{transform:scale(.98);background:#F6EEEF}',
