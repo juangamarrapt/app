@@ -5715,6 +5715,42 @@ function auParar(){var a=AU.a;if(a){a.pause();try{a.currentTime=0}catch(e){}}auS
 var evApuntarF0=evApuntarF;evApuntarF=function(){var r=evApuntarF0.apply(this,arguments);try{var s=$('eat'),f=$('eaf');if(s&&f&&s.value==='IFT3015'&&!document.getElementById('au3015')){var d=document.createElement('div');d.id='au3015';d.className='au3015';
  d.innerHTML='<b>AUDIO DEL TEST</b><small>Campo de 40 metros, en español y con salida a 8 km/h. Cuando le des, sonará aunque cierres esta ventana o te salga otra, y podrás seguir usando la app. Lo controlas con el reproductor que te sale abajo, donde puedes pausarlo, moverlo adelante o atrás, pararlo o quitarlo.</small><button type="button" class="aubt" id="au3015b">'+AUIC.play+'EMPEZAR EL AUDIO</button><a href="'+AUD3015+'" download>Descargar el audio</a>';
  f.insertBefore(d,f.firstChild);document.getElementById('au3015b').onclick=function(e){e.preventDefault();auTog()};if(AU.a)auPinta()}}catch(e){}return r};
+// ================= v277 · CAMBIAR DE PANTALLA EN UN SOLO SITIO: cada módulo apunta aquí lo que tiene que hacer antes y después de ir(p)
+// (antes eran 9 capas de envoltorios aquí encima). El orden es el mismo de siempre: lo último que se apunta, primero antes y último después.
+var IRH={antes:[],despues:[],on:false};
+function irHook(antes,despues){if(antes)IRH.antes.push(antes);if(despues)IRH.despues.push(despues);
+ if(IRH.on||typeof ir!=='function')return;IRH.on=true;var base=ir;
+ ir=function(p){var A=arguments;for(var i=IRH.antes.length-1;i>=0;i--){try{IRH.antes[i].apply(this,A)}catch(e){}}
+  var r=base.apply(this,A);for(var j=0;j<IRH.despues.length;j++){try{IRH.despues[j].call(this,p,r)}catch(e){}}return r}}
+// ================= v277 · CAMBIAR DE PANTALLA EN UN SOLO SITIO: cada módulo apunta aquí lo que tiene que hacer antes y después de ir(p)
+// (antes eran 9 capas de envoltorios aquí encima). El orden es el mismo de siempre: lo último que se apunta, primero antes y último después.
+var IRH={antes:[],despues:[],on:false};
+function irHook(antes,despues){if(antes)IRH.antes.push(antes);if(despues)IRH.despues.push(despues);
+ if(IRH.on||typeof ir!=='function')return;IRH.on=true;var base=ir;
+ ir=function(p){var A=arguments;for(var i=IRH.antes.length-1;i>=0;i--){try{IRH.antes[i].apply(this,A)}catch(e){}}
+  var r=base.apply(this,A);for(var j=0;j<IRH.despues.length;j++){try{IRH.despues[j].call(this,p,r)}catch(e){}}return r}}
+// ================= v277 · CAMBIAR DE PANTALLA EN UN SOLO SITIO: cada módulo apunta aquí lo que tiene que hacer antes y después de ir(p)
+// (antes eran 9 capas de envoltorios aquí encima). El orden es el mismo de siempre: lo último que se apunta, primero antes y último después.
+var IRH={antes:[],despues:[],on:false};
+function irHook(antes,despues){if(antes)IRH.antes.push(antes);if(despues)IRH.despues.push(despues);
+ if(IRH.on||typeof ir!=='function')return;IRH.on=true;var base=ir;
+ ir=function(p){var A=arguments;for(var i=IRH.antes.length-1;i>=0;i--){try{IRH.antes[i].apply(this,A)}catch(e){}}
+  var r=base.apply(this,A);for(var j=0;j<IRH.despues.length;j++){try{IRH.despues[j].call(this,p,r)}catch(e){}}return r}}
+// v278 · PINTAR LA PANTALLA DE ENTRENAR EN UN SOLO SITIO: lo que cada módulo hace después de ent() se apunta aquí, en el mismo orden de antes.
+var ENTH={despues:[],on:false};
+function entHook(f){ENTH.despues.push(f);if(ENTH.on||typeof ent!=='function')return;ENTH.on=true;var base=ent;
+ ent=function(){var r=base.apply(this,arguments);for(var j=0;j<ENTH.despues.length;j++){try{ENTH.despues[j].call(this,r)}catch(e){}}return r}}
+// ================= v277 · CAMBIAR DE PANTALLA EN UN SOLO SITIO: cada módulo apunta aquí lo que tiene que hacer antes y después de ir(p)
+// (antes eran 9 capas de envoltorios aquí encima). El orden es el mismo de siempre: lo último que se apunta, primero antes y último después.
+var IRH={antes:[],despues:[],on:false};
+function irHook(antes,despues){if(antes)IRH.antes.push(antes);if(despues)IRH.despues.push(despues);
+ if(IRH.on||typeof ir!=='function')return;IRH.on=true;var base=ir;
+ ir=function(p){var A=arguments;for(var i=IRH.antes.length-1;i>=0;i--){try{IRH.antes[i].apply(this,A)}catch(e){}}
+  var r=base.apply(this,A);for(var j=0;j<IRH.despues.length;j++){try{IRH.despues[j].call(this,p,r)}catch(e){}}return r}}
+// v278 · PINTAR LA PANTALLA DE ENTRENAR EN UN SOLO SITIO: lo que cada módulo hace después de ent() se apunta aquí, en el mismo orden de antes.
+var ENTH={despues:[],on:false};
+function entHook(f){ENTH.despues.push(f);if(ENTH.on||typeof ent!=='function')return;ENTH.on=true;var base=ent;
+ ent=function(){var r=base.apply(this,arguments);for(var j=0;j<ENTH.despues.length;j++){try{ENTH.despues[j].call(this,r)}catch(e){}}return r}}
 // ================= v110 · ESTILO PROFESIONAL «CUADERNO» (activo para todos los clientes desde el 20-12-2026) =================
 // ================= v241 · arranque de una vez: todos los módulos se instalan juntos antes de pintar (sin ver versiones antiguas)
 var P241={q:[],n:0,ok:false};
@@ -5947,7 +5983,7 @@ function p111ini(){if(!PRO110.on||!window.D)return;var pg=$('pg-hoy');if(!pg)ret
  if(!$('p111css')){var st=document.createElement('style');st.id='p111css';st.textContent=P111CSS;document.head.appendChild(st)}}
 function p111top(){try{document.body.classList.toggle('p111i',PRO110.on&&!!$('pg-hoy')&&$('pg-hoy').classList.contains('on'))}catch(e){}}
 try{var hoy_p111=hoy;hoy=function(){var r=hoy_p111.apply(this,arguments);try{p111ini();p111top()}catch(e){}return r}}catch(e){}
-try{var ir_p111=ir;ir=function(p){var r=ir_p111.apply(this,arguments);try{p111top()}catch(e){}return r}}catch(e){}
+irHook(null,function(p){p111top()});
 
 // ================= v113 · MODO CLARO POR DEFECTO Y MODO OSCURO EN AJUSTES
 function p113tema(v){try{localStorage.setItem('kt_tema110',v)}catch(e){}try{vib(10)}catch(e){}setTimeout(function(){location.reload()},150)}
@@ -6059,8 +6095,8 @@ function p122car(){var pg=document.getElementById('pg-car122');if(!pg)return;var
 function p122ent(){try{var t=document.querySelector('#pg-ent > h2');if(t&&/qu[eé] toca hoy/i.test(t.textContent))t.textContent='¿Qué toca hoy, '+N1()+'?'}catch(e){}if(P122.m!=='car')return;var pg=document.getElementById('pg-ent');if(!pg||pg.querySelector('.sesc.cardio')||pg.querySelector('.p122vac')||!pg.querySelector('.sesc'))return;var d=document.createElement('div');d.className='card p122vac';d.innerHTML='<b>Esta semana no tienes cardio en tu plan</b><small>Cuando tu entrenador te lo programe, aparecerá aquí.</small>';pg.appendChild(d)}
 function p122arranca(){if(P122.on||!PRO110.on)return;P122.on=1;
  var st=document.createElement('style');st.id='p122css';st.textContent=P122CSS;document.head.appendChild(st);
- try{var oi=ir;ir=function(p){if(P122.m){var ok={ses:'ent',car:'ent',pses:'pro',pcar:'car122',prg:'pro',cal:'pro',fot:'pro'}[P122.m];if(p!==ok){P122.m=null;p122quita()}}return oi.apply(this,arguments)}}catch(e){}
- try{var oe=ent;ent=function(){var r=oe.apply(this,arguments);try{p122ent()}catch(e){}return r}}catch(e){}}
+ irHook(function(p){if(P122.m){var ok={ses:'ent',car:'ent',pses:'pro',pcar:'car122',prg:'pro',cal:'pro',fot:'pro'}[P122.m];if(p!==ok){P122.m=null;p122quita()}}},null);
+ entHook(function(){p122ent()});}
 (function(){var k=function(){if(PRO110.on)p122arranca();else setTimeout(k,400)};p241q(k,250)})();
 
 // ================= v123 · INICIO EDITORIAL (mosaico de bloques con fotos, estilo revista)
@@ -6215,7 +6251,7 @@ var P124CSS=[
 (function(){var k=function(){if(!PRO110.on){setTimeout(k,400);return}if(!document.getElementById('p124css')){var st=document.createElement('style');st.id='p124css';st.textContent=P124CSS;document.head.appendChild(st)}
  try{p111HTML=p124HTML;if(document.getElementById('ini110'))p111ini()}catch(e){}
  try{tgHTML=p124rueda}catch(e){}
- try{var oi=ir;ir=function(p){try{p124cierra()}catch(e){}var r=oi.apply(this,arguments);if(p==='hoy')setTimeout(function(){p124ajusta();p124limpia()},60);return r}}catch(e){}};p241q(k,260)})();
+ irHook(function(p){p124cierra()},function(p){if(p==='hoy')setTimeout(function(){p124ajusta();p124limpia()},60)});};p241q(k,260)})();
 
 // ================= v125 · BARRA DE ABAJO LÍQUIDA (burbuja que se desliza y se puede arrastrar)
 var P125={x:0,t:0,v:0,raf:0,sc:false,ix:-1};window.P125on=false;
@@ -6241,7 +6277,7 @@ function p125arranca(){if(P125.ok||!PRO110.on)return;var n=document.querySelecto
  var fin=function(e){clearTimeout(tm);if(!down)return;down=false;if(P125.sc){P125.sc=false;anula=true;var L=p125bts(),b=L[P125.ix];setTimeout(function(){anula=false},350);if(b){var p=b.dataset.p;try{vib(10)}catch(x){}if(p==='ent'){p125activo();try{p122abre()}catch(x){try{ir('ent')}catch(y){}}}else{try{ir(p)}catch(x){}}}}};
  n.addEventListener('pointerup',fin);n.addEventListener('pointercancel',fin);
  n.addEventListener('click',function(e){if(anula){e.stopPropagation();e.preventDefault()}},true);
- try{var oi=ir;ir=function(p){var r=oi.apply(this,arguments);setTimeout(function(){p125activo()},10);return r}}catch(e){}}
+ irHook(null,function(p){setTimeout(function(){p125activo()},10)});}
 function p125scrub(cx){var n=document.querySelector('.nav'),q=n.getBoundingClientRect(),L=p125bts(),x=cx-q.left,best=0,bd=1e9;L.forEach(function(b,k){var d=Math.abs(p125cx(b)-x);if(d<bd){bd=d;best=k}});
  P125.t=Math.max(30,Math.min(n.clientWidth-30,x));p125anim();if(best!==P125.ix){P125.ix=best;L.forEach(function(b,k){b.classList.toggle('a125',k===best)});p125icono(L[best]);try{if(navigator.vibrate)navigator.vibrate(5)}catch(e){}}}
 var P125CSS=[
@@ -6426,7 +6462,7 @@ function p128ini(){if(P128.raf)return;P128.raf=requestAnimationFrame(p128paso);
  document.addEventListener('pointerup',fin,true);document.addEventListener('pointercancel',fin,true)}
 // perfil
 function p128perfil(){document.body.classList.toggle('p128y',!!document.querySelector('#pg-yo.on'))}
-(function(){var oi=ir;ir=function(p){var r=oi.apply(this,arguments);try{p128perfil()}catch(e){}return r}})();
+irHook(null,function(p){p128perfil()});
 p127ficha=function(){var f=document.getElementById('fic');if(!f)return;f.classList.add('p128fv');var b=f.querySelector('button');setTimeout(function(){try{if(b&&!b.closest('.on'))b.click()}catch(e){}f.scrollIntoView({behavior:'smooth',block:'start'})},60)};
 var P128CSS=[
 '#rd122 .rdi[data-k=ses]{--x:0px!important;--y:-158px!important}#rd122 .rdi[data-k=car]{--x:112px!important;--y:-84px!important}#rd122 .rdi[data-k=prg]{--x:-112px!important;--y:-84px!important}',
@@ -6467,7 +6503,7 @@ function p129abre(k){var c=P129K[k];if(!c)return;var b=document.body;p129sale(tr
   if(k==='fic'){var f=document.getElementById('fic');if(f)f.classList.add('p128fv');var tr=function(n){var w=document.getElementById('fchw');if(w&&!w.classList.contains('ld')){if(!w.classList.contains('on'))try{fichOn()}catch(x){}}else if(n<30)setTimeout(function(){tr(n+1)},300)};tr(0)}}catch(e){}
  window.scrollTo(0,0)}
 function p129sale(sil){var b=document.body;if(!b.classList.contains('f129'))return;b.className=b.className.replace(/\s*\bf129(-[a-z]+)?\b/g,'');if(!sil){try{vib(8)}catch(e){}window.scrollTo(0,0)}}
-(function(){var oi=ir;ir=function(p){p129sale(true);return oi.apply(this,arguments)}})();
+irHook(function(p){p129sale(true)},null);
 function p129tile(k,f,t,sub,on,w){return '<button class="pf4t'+(w?' pf4w':'')+'" onclick="'+on+'" style="background-image:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(20,8,10,.78)),url('+p127foto(f)+')"><b>'+t+'</b><span>'+sub+'</span></button>'}
 (function(){var oh=p127HTML;p127HTML=function(){var h=oh.apply(this,arguments),i=h.indexOf('<div class="pf2">');if(i<0)return h;
  var ins=false;try{ins=!!instalarCard(false)}catch(e){}
@@ -6637,7 +6673,7 @@ var P137CSS=[
 ].join('\n');
 (function(){var k=function(){if(!PRO110.on||typeof P122==='undefined'||typeof ent!=='function'){setTimeout(k,300);return}
  if(!document.getElementById('p137css')){var st=document.createElement('style');st.id='p137css';st.textContent=P137CSS;document.head.appendChild(st)}
- var oe=ent;ent=function(){var r=oe.apply(this,arguments);try{p137monta()}catch(e){}return r};
+ entHook(function(){p137monta()});
  var of=p122foco;p122foco=function(){var r=of.apply(this,arguments);setTimeout(function(){try{p137monta()}catch(e){}},30);return r};
  setTimeout(function(){try{p137monta()}catch(e){}},300);setTimeout(function(){try{if(!document.getElementById('st137'))p137monta()}catch(e){}},2500);
  var os=p122sale;p122sale=function(){var w=document.getElementById('st137');if(w)w.remove();document.body.classList.remove('st137on');return os.apply(this,arguments)}};p241q(k,400)})();
@@ -7309,7 +7345,7 @@ var P156I={mol:'<path d="M12 20.5s-7-4.3-7-9.7a4 4 0 0 1 7-2.6 4 4 0 0 1 7 2.6c0
 function p156acc(){if(!document.documentElement.classList.contains('pro110'))return;var tx=function(a,b){document.querySelectorAll('#pg-ent .rstu *').forEach(function(e){if(e.children.length===0&&e.textContent.indexOf(a)>=0)e.textContent=e.textContent.replace(a,b)})};tx('Con el lápiz apuntas otra cosa o la marcas como no realizada.','Toca la fila para apuntar otra cosa o cambiar lo apuntado. Si no la marcas, cuenta como no hecha.');tx('Tus iconos','Los tres puntos');tx('TODO EL EJERCICIO HECHO lo marca de una vez.','Con los tres puntos lo das todo por hecho de una vez.');var hs=document.querySelector('#pg-ent .rstuh small');if(hs&&/MODO EXPERTO/.test(hs.textContent))hs.textContent='Así funciona el modo experto';var sp=document.querySelector('#pg-ent .sht span');if(sp&&/ DE /.test(sp.innerHTML))sp.innerHTML=sp.innerHTML.replace(/ DE /,' de ').replace(/^EJERCICIO/,'Ejercicio');document.querySelectorAll('#pg-ent .acc3 .accb').forEach(function(b){var s=b.querySelector('.acci');if(!s||s.getAttribute('data-156'))return;var k=b.classList.contains('r')?'mol':b.classList.contains('c')?'vid':b.classList.contains('y')?'nota':'';if(!k)return;s.setAttribute('data-156','1');s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+P156I[k]+'</svg>'})}
 (function(){var k=function(){if(typeof ent!=='function'||!document.head){setTimeout(k,300);return}
  if(!document.getElementById('p156css')){var st=document.createElement('style');st.id='p156css';st.textContent=P156CSS;document.head.appendChild(st)}
- var oe=ent;ent=function(){var r=oe.apply(this,arguments);try{p156acc()}catch(e){}return r};try{p156acc()}catch(e){}};p241q(k,1600)})();
+ entHook(function(){p156acc()});try{p156acc()}catch(e){}};p241q(k,1600)})();
 // v156b · MODO SIMPLE afinado
 var P156BCSS=[
 'html.pro110:has(#rsm.on) #f122v,html.pro110:has(#rsm.on) #fab{display:none!important}',
@@ -7366,9 +7402,9 @@ function p157barra(){var pg=document.getElementById('pg-ent'),ya=document.getEle
  b.querySelector('.m').onclick=function(e){e.stopPropagation();p157menu()};var bb=b.querySelector('.b');if(bb)bb.onclick=function(){try{mover(-1)}catch(e){}};b.querySelector('.s').onclick=function(){try{mover(1)}catch(e){}}}
 (function(){var k=function(){if(typeof ent!=='function'||typeof enviarSerie!=='function'||!document.head||typeof P156CSS==='undefined'){setTimeout(k,300);return}
  if(!document.getElementById('p157css')){var st=document.createElement('style');st.id='p157css';st.textContent=P157CSS;document.head.appendChild(st)}
- var oe=ent;ent=function(){var r=oe.apply(this,arguments);try{p157barra()}catch(e){}return r};
+ entHook(function(){p157barra()});
  if(typeof tu95Ed==='function'){var ot=tu95Ed;tu95Ed=function(q){if(p157on())return p157ed(q);return ot.apply(this,arguments)}}
- if(typeof ir==='function'){var oi=ir;ir=function(p){var r=oi.apply(this,arguments);try{document.body.classList.toggle('xb157on',p==='ent'&&!!document.getElementById('xb157'));var m=document.getElementById('xm157');if(m)m.remove()}catch(e){}return r}}
+ irHook(null,function(p){document.body.classList.toggle('xb157on',p==='ent'&&!!document.getElementById('xb157'));var m=document.getElementById('xm157');if(m)m.remove()});
  document.addEventListener('click',function(e){var m=document.getElementById('xm157');if(m&&!e.target.closest('#xm157')&&!e.target.closest('#xb157 .m')){m.remove();var b=document.querySelector('#xb157 .m');if(b)b.classList.remove('on')}
   if(!p157on())return;var r=e.target.closest&&e.target.closest('#pg-ent .tu95r');if(!r||e.target.closest('button,input,a,label'))return;var q=+String(r.id||'').replace('tr','');if(!isNaN(q))p157ed(q)},true);
  try{p157barra()}catch(e){}};p241q(k,1700)})();
@@ -7526,8 +7562,8 @@ var P162G=0;function p162rd(){if(P162G)return;P162G=1;var o=null,gl=null,bloq=0,
  }
 (function(){var k=function(){if(typeof ent!=='function'||typeof p122abre!=='function'||!document.head){setTimeout(k,300);return}
  if(!document.getElementById('p162css')){var s=document.createElement('style');s.id='p162css';s.textContent=P162CSS;document.head.appendChild(s)}
- var oe=ent;ent=function(){var r=oe.apply(this,arguments);try{var pg=document.getElementById('pg-ent');if(pg)pg.removeAttribute('data-162');var on=document.documentElement.classList.contains('pro110')&&!!(pg&&(pg.querySelector('.vmenu')||pg.querySelector('#rpe')));document.body.classList.toggle('ses162',on);p162txt()}catch(e){}return r};
- var oi=ir;ir=function(p){var r=oi.apply(this,arguments);try{if(p!=='ent')document.body.classList.remove('ses162')}catch(e){}return r};
+ entHook(function(){var pg=document.getElementById('pg-ent');if(pg)pg.removeAttribute('data-162');var on=document.documentElement.classList.contains('pro110')&&!!(pg&&(pg.querySelector('.vmenu')||pg.querySelector('#rpe')));document.body.classList.toggle('ses162',on);p162txt()});
+ irHook(null,function(p){if(p!=='ent')document.body.classList.remove('ses162')});
  var oa=p122abre;p122abre=function(){var r=oa.apply(this,arguments);try{p162rd()}catch(e){}return r};try{p162rd()}catch(x){}};p241q(k,1800)})();
 // ================= v163 · calendario de días activos a pantalla completa
 var P163CSS=[
@@ -9633,7 +9669,7 @@ function p229fix(){var pg=document.getElementById('pg-ent');if(!pg||!document.do
  p229bar()}
 function p229go(){clearTimeout(P229.t);P229.t=setTimeout(function(){try{p229fix()}catch(e){}},30)}
 (function(){var k=function(){if(typeof ent!=='function'||typeof p157barra!=='function'||!document.head||!document.getElementById('pg-ent')){setTimeout(k,400);return}
- var oe=ent;ent=function(){var r=oe.apply(this,arguments);p229go();return r};var ob=p157barra;p157barra=function(){var r=ob.apply(this,arguments);p229go();return r};
+ entHook(function(){p229go()});var ob=p157barra;p157barra=function(){var r=ob.apply(this,arguments);p229go();return r};
  P229.ob=new MutationObserver(p229go);P229.ob.observe(document.getElementById('pg-ent'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
  var oc=typeof cerrar==='function'?cerrar:null;if(oc)cerrar=function(){if(document.getElementById('x229f')){p229fsc();return}return oc.apply(this,arguments)};
  var E='html.pro110 body #pg-ent#pg-ent',st=document.createElement('style');st.id='p229css';st.textContent=[
@@ -9704,7 +9740,7 @@ function p234vuelve(g){var o=document.getElementById('hr126');if(!o){o=document.
 (function(){var k=function(){if(typeof p126her!=='function'||typeof herr!=='function'||typeof cerrar!=='function'||!document.getElementById('md')){setTimeout(k,450);return}
  p126her=function(g){if(!g)return;var L=g[3].map(function(q){return {k:q[0],n:p124cap(q[1]),d:q[2],g:p124cap(g[1]),ic:P124IC[q[0]]}});P126.n=2;P126.g=g;
   p126pinta(p124cap(g[1]),g[2],L,'Abrir',function(i){var kk=L[i]&&L[i].k;p126cierra();setTimeout(function(){P234.g=null;try{herr(kk)}catch(e){}var md=document.getElementById('md');if(md&&md.classList.contains('on'))P234.g=g},230)},function(){p126cat()})};
- var oi=typeof ir==='function'?ir:null;if(oi)ir=function(){P234.g=null;return oi.apply(this,arguments)};
+ irHook(function(){P234.g=null},null);
  var md=document.getElementById('md');
  new MutationObserver(function(){if(!P234.g||md.classList.contains('on'))return;var g=P234.g;P234.g=null;setTimeout(function(){if(!md.classList.contains('on')&&!document.getElementById('x229f')&&!document.getElementById('v227'))p234vuelve(g)},180)}).observe(md,{attributes:true,attributeFilter:['class']})};p241q(k,0)})();
 // ================= v235 · Herramientas de 1RM, calentamiento (con potenciación PAP), ritmos de carrera y back-off: diseño minimalista con la estética de la app, cálculo automático al escribir y resultados grandes y claros

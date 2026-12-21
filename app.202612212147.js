@@ -5722,6 +5722,24 @@ function irHook(antes,despues){if(antes)IRH.antes.push(antes);if(despues)IRH.des
  if(IRH.on||typeof ir!=='function')return;IRH.on=true;var base=ir;
  ir=function(p){var A=arguments;for(var i=IRH.antes.length-1;i>=0;i--){try{IRH.antes[i].apply(this,A)}catch(e){}}
   var r=base.apply(this,A);for(var j=0;j<IRH.despues.length;j++){try{IRH.despues[j].call(this,p,r)}catch(e){}}return r}}
+// ================= v277 · CAMBIAR DE PANTALLA EN UN SOLO SITIO: cada módulo apunta aquí lo que tiene que hacer antes y después de ir(p)
+// (antes eran 9 capas de envoltorios aquí encima). El orden es el mismo de siempre: lo último que se apunta, primero antes y último después.
+var IRH={antes:[],despues:[],on:false};
+function irHook(antes,despues){if(antes)IRH.antes.push(antes);if(despues)IRH.despues.push(despues);
+ if(IRH.on||typeof ir!=='function')return;IRH.on=true;var base=ir;
+ ir=function(p){var A=arguments;for(var i=IRH.antes.length-1;i>=0;i--){try{IRH.antes[i].apply(this,A)}catch(e){}}
+  var r=base.apply(this,A);for(var j=0;j<IRH.despues.length;j++){try{IRH.despues[j].call(this,p,r)}catch(e){}}return r}}
+// ================= v277 · CAMBIAR DE PANTALLA EN UN SOLO SITIO: cada módulo apunta aquí lo que tiene que hacer antes y después de ir(p)
+// (antes eran 9 capas de envoltorios aquí encima). El orden es el mismo de siempre: lo último que se apunta, primero antes y último después.
+var IRH={antes:[],despues:[],on:false};
+function irHook(antes,despues){if(antes)IRH.antes.push(antes);if(despues)IRH.despues.push(despues);
+ if(IRH.on||typeof ir!=='function')return;IRH.on=true;var base=ir;
+ ir=function(p){var A=arguments;for(var i=IRH.antes.length-1;i>=0;i--){try{IRH.antes[i].apply(this,A)}catch(e){}}
+  var r=base.apply(this,A);for(var j=0;j<IRH.despues.length;j++){try{IRH.despues[j].call(this,p,r)}catch(e){}}return r}}
+// v278 · PINTAR LA PANTALLA DE ENTRENAR EN UN SOLO SITIO: lo que cada módulo hace después de ent() se apunta aquí, en el mismo orden de antes.
+var ENTH={despues:[],on:false};
+function entHook(f){ENTH.despues.push(f);if(ENTH.on||typeof ent!=='function')return;ENTH.on=true;var base=ent;
+ ent=function(){var r=base.apply(this,arguments);for(var j=0;j<ENTH.despues.length;j++){try{ENTH.despues[j].call(this,r)}catch(e){}}return r}}
 // ================= v110 · ESTILO PROFESIONAL «CUADERNO» (activo para todos los clientes desde el 20-12-2026) =================
 // ================= v241 · arranque de una vez: todos los módulos se instalan juntos antes de pintar (sin ver versiones antiguas)
 var P241={q:[],n:0,ok:false};
@@ -6067,7 +6085,7 @@ function p122ent(){try{var t=document.querySelector('#pg-ent > h2');if(t&&/qu[e�
 function p122arranca(){if(P122.on||!PRO110.on)return;P122.on=1;
  var st=document.createElement('style');st.id='p122css';st.textContent=P122CSS;document.head.appendChild(st);
  irHook(function(p){if(P122.m){var ok={ses:'ent',car:'ent',pses:'pro',pcar:'car122',prg:'pro',cal:'pro',fot:'pro'}[P122.m];if(p!==ok){P122.m=null;p122quita()}}},null);
- try{var oe=ent;ent=function(){var r=oe.apply(this,arguments);try{p122ent()}catch(e){}return r}}catch(e){}}
+ entHook(function(){p122ent()});}
 (function(){var k=function(){if(PRO110.on)p122arranca();else setTimeout(k,400)};p241q(k,250)})();
 
 // ================= v123 · INICIO EDITORIAL (mosaico de bloques con fotos, estilo revista)
@@ -6644,7 +6662,7 @@ var P137CSS=[
 ].join('\n');
 (function(){var k=function(){if(!PRO110.on||typeof P122==='undefined'||typeof ent!=='function'){setTimeout(k,300);return}
  if(!document.getElementById('p137css')){var st=document.createElement('style');st.id='p137css';st.textContent=P137CSS;document.head.appendChild(st)}
- var oe=ent;ent=function(){var r=oe.apply(this,arguments);try{p137monta()}catch(e){}return r};
+ entHook(function(){p137monta()});
  var of=p122foco;p122foco=function(){var r=of.apply(this,arguments);setTimeout(function(){try{p137monta()}catch(e){}},30);return r};
  setTimeout(function(){try{p137monta()}catch(e){}},300);setTimeout(function(){try{if(!document.getElementById('st137'))p137monta()}catch(e){}},2500);
  var os=p122sale;p122sale=function(){var w=document.getElementById('st137');if(w)w.remove();document.body.classList.remove('st137on');return os.apply(this,arguments)}};p241q(k,400)})();
@@ -7316,7 +7334,7 @@ var P156I={mol:'<path d="M12 20.5s-7-4.3-7-9.7a4 4 0 0 1 7-2.6 4 4 0 0 1 7 2.6c0
 function p156acc(){if(!document.documentElement.classList.contains('pro110'))return;var tx=function(a,b){document.querySelectorAll('#pg-ent .rstu *').forEach(function(e){if(e.children.length===0&&e.textContent.indexOf(a)>=0)e.textContent=e.textContent.replace(a,b)})};tx('Con el lápiz apuntas otra cosa o la marcas como no realizada.','Toca la fila para apuntar otra cosa o cambiar lo apuntado. Si no la marcas, cuenta como no hecha.');tx('Tus iconos','Los tres puntos');tx('TODO EL EJERCICIO HECHO lo marca de una vez.','Con los tres puntos lo das todo por hecho de una vez.');var hs=document.querySelector('#pg-ent .rstuh small');if(hs&&/MODO EXPERTO/.test(hs.textContent))hs.textContent='Así funciona el modo experto';var sp=document.querySelector('#pg-ent .sht span');if(sp&&/ DE /.test(sp.innerHTML))sp.innerHTML=sp.innerHTML.replace(/ DE /,' de ').replace(/^EJERCICIO/,'Ejercicio');document.querySelectorAll('#pg-ent .acc3 .accb').forEach(function(b){var s=b.querySelector('.acci');if(!s||s.getAttribute('data-156'))return;var k=b.classList.contains('r')?'mol':b.classList.contains('c')?'vid':b.classList.contains('y')?'nota':'';if(!k)return;s.setAttribute('data-156','1');s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+P156I[k]+'</svg>'})}
 (function(){var k=function(){if(typeof ent!=='function'||!document.head){setTimeout(k,300);return}
  if(!document.getElementById('p156css')){var st=document.createElement('style');st.id='p156css';st.textContent=P156CSS;document.head.appendChild(st)}
- var oe=ent;ent=function(){var r=oe.apply(this,arguments);try{p156acc()}catch(e){}return r};try{p156acc()}catch(e){}};p241q(k,1600)})();
+ entHook(function(){p156acc()});try{p156acc()}catch(e){}};p241q(k,1600)})();
 // v156b · MODO SIMPLE afinado
 var P156BCSS=[
 'html.pro110:has(#rsm.on) #f122v,html.pro110:has(#rsm.on) #fab{display:none!important}',
@@ -7373,7 +7391,7 @@ function p157barra(){var pg=document.getElementById('pg-ent'),ya=document.getEle
  b.querySelector('.m').onclick=function(e){e.stopPropagation();p157menu()};var bb=b.querySelector('.b');if(bb)bb.onclick=function(){try{mover(-1)}catch(e){}};b.querySelector('.s').onclick=function(){try{mover(1)}catch(e){}}}
 (function(){var k=function(){if(typeof ent!=='function'||typeof enviarSerie!=='function'||!document.head||typeof P156CSS==='undefined'){setTimeout(k,300);return}
  if(!document.getElementById('p157css')){var st=document.createElement('style');st.id='p157css';st.textContent=P157CSS;document.head.appendChild(st)}
- var oe=ent;ent=function(){var r=oe.apply(this,arguments);try{p157barra()}catch(e){}return r};
+ entHook(function(){p157barra()});
  if(typeof tu95Ed==='function'){var ot=tu95Ed;tu95Ed=function(q){if(p157on())return p157ed(q);return ot.apply(this,arguments)}}
  irHook(null,function(p){document.body.classList.toggle('xb157on',p==='ent'&&!!document.getElementById('xb157'));var m=document.getElementById('xm157');if(m)m.remove()});
  document.addEventListener('click',function(e){var m=document.getElementById('xm157');if(m&&!e.target.closest('#xm157')&&!e.target.closest('#xb157 .m')){m.remove();var b=document.querySelector('#xb157 .m');if(b)b.classList.remove('on')}
@@ -7533,7 +7551,7 @@ var P162G=0;function p162rd(){if(P162G)return;P162G=1;var o=null,gl=null,bloq=0,
  }
 (function(){var k=function(){if(typeof ent!=='function'||typeof p122abre!=='function'||!document.head){setTimeout(k,300);return}
  if(!document.getElementById('p162css')){var s=document.createElement('style');s.id='p162css';s.textContent=P162CSS;document.head.appendChild(s)}
- var oe=ent;ent=function(){var r=oe.apply(this,arguments);try{var pg=document.getElementById('pg-ent');if(pg)pg.removeAttribute('data-162');var on=document.documentElement.classList.contains('pro110')&&!!(pg&&(pg.querySelector('.vmenu')||pg.querySelector('#rpe')));document.body.classList.toggle('ses162',on);p162txt()}catch(e){}return r};
+ entHook(function(){var pg=document.getElementById('pg-ent');if(pg)pg.removeAttribute('data-162');var on=document.documentElement.classList.contains('pro110')&&!!(pg&&(pg.querySelector('.vmenu')||pg.querySelector('#rpe')));document.body.classList.toggle('ses162',on);p162txt()});
  irHook(null,function(p){if(p!=='ent')document.body.classList.remove('ses162')});
  var oa=p122abre;p122abre=function(){var r=oa.apply(this,arguments);try{p162rd()}catch(e){}return r};try{p162rd()}catch(x){}};p241q(k,1800)})();
 // ================= v163 · calendario de días activos a pantalla completa
@@ -9640,7 +9658,7 @@ function p229fix(){var pg=document.getElementById('pg-ent');if(!pg||!document.do
  p229bar()}
 function p229go(){clearTimeout(P229.t);P229.t=setTimeout(function(){try{p229fix()}catch(e){}},30)}
 (function(){var k=function(){if(typeof ent!=='function'||typeof p157barra!=='function'||!document.head||!document.getElementById('pg-ent')){setTimeout(k,400);return}
- var oe=ent;ent=function(){var r=oe.apply(this,arguments);p229go();return r};var ob=p157barra;p157barra=function(){var r=ob.apply(this,arguments);p229go();return r};
+ entHook(function(){p229go()});var ob=p157barra;p157barra=function(){var r=ob.apply(this,arguments);p229go();return r};
  P229.ob=new MutationObserver(p229go);P229.ob.observe(document.getElementById('pg-ent'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
  var oc=typeof cerrar==='function'?cerrar:null;if(oc)cerrar=function(){if(document.getElementById('x229f')){p229fsc();return}return oc.apply(this,arguments)};
  var E='html.pro110 body #pg-ent#pg-ent',st=document.createElement('style');st.id='p229css';st.textContent=[
