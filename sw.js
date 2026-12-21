@@ -1,5 +1,5 @@
 // JuanGamarraPT · guarda la app en el móvil para que se abra aunque no haya cobertura
-var C='jgpt-202612212031',PRE=['./','./index.html','./app.202612212031.js','./manifest.webmanifest','./jg-180.png','./jg-192.png','./jg-512.png'];
+var C='jgpt-202612212036',PRE=['./','./index.html','./app.202612212036.js','./manifest.webmanifest','./jg-180.png','./jg-192.png','./jg-512.png'];
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(PRE)}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&k!=='jgpt-3d'&&k!=='jgpt-img'&&k!=='jgpt-fotos'}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);
