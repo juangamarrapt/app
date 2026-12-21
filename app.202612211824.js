@@ -10091,4 +10091,13 @@ var P251CSS=[
    setTimeout(vaciar,50)})
   .catch(function(e){fallos++;ENV=false;try{if(!window.__fsav){window.__fsav=1;run('appErrorApp',[{m:'Guardado rápido Firebase: '+String(e&&e.message||e).slice(0,200),w:'firestore',ua:navigator.userAgent,v:'pwa '+(window.PWA_V||'')}])}}catch(x){}v0()})};
  };p241q(k,5)})();
+// v264: Mi ficha se pinta al momento con lo último que se vio en este móvil, y se actualiza por detrás
+(function(){var k=function(){if(typeof ficha!=='function'||typeof fichaPinta!=='function'||typeof run!=='function'||typeof lsG!=='function'){setTimeout(k,400);return}
+ var K=function(){return 'kt_fic_'+ID};
+ ficha=function(dest){var el=$(dest);if(!el)return;window.FPD=null;var c=null;try{c=lsG(K())}catch(e){}
+  if(c&&c.length){FROWS=c;try{fichaPinta(dest)}catch(e){}}
+  else el.innerHTML=dest==='fic'?fchCab(0,0,0,true):'<div class="ft">MI FICHA</div>'+skel(3);
+  run('appHoja','MI FICHA').then(function(rows){if(!rows)return;try{lsS(K(),rows)}catch(e){}var igual=false;try{igual=!!(c&&JSON.stringify(rows)===JSON.stringify(c))}catch(e){}
+   FROWS=rows;var w=$(dest);if(!w||igual)return;var a=document.activeElement;if(a&&w.contains(a)&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))return;try{fichaPinta(dest)}catch(e){}}).catch(function(){})};
+ };p241q(k,5)})();
 cargar();
