@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="jg-180.png"><link rel="icon" type="image/png" href="jg-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612211524';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612211628';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -9,8 +9,8 @@ var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).for
 function pwaGuardaT(t){PWA_Q.t=t;try{localStorage.setItem('kt_pwa',JSON.stringify({u:PWA_Q.u,t:t}))}catch(e){}}
 var PWA_T=[];try{PWA_T=JSON.parse(localStorage.getItem('kt_tms')||'[]')||[]}catch(e){}
 function pwaMide(fn,t,ms){try{PWA_T.push([fn,t,ms||0,Date.now()]);PWA_T=PWA_T.slice(-40);localStorage.setItem('kt_tms',JSON.stringify(PWA_T));if(window.pwaDiag)pwaDiag()}catch(e){}}
-function pwaLlamar(fn,a,rk){var t0m=Date.now(),ctl=typeof AbortController!=='undefined'?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},/^(appIA|appVideo|appFoto|subirFoto|appAvatares)$/.test(fn)?150000:60000);
- var bd=JSON.stringify(rk?{fn:fn,a:a,k:rk}:{fn:fn,a:a});return fetch(PWA_EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:bd,redirect:'follow',keepalive:bd.length<60000,signal:ctl?ctl.signal:undefined})
+function pwaLlamar0(fn,a,rk,fbt){var t0m=Date.now(),ctl=typeof AbortController!=='undefined'?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},/^(appIA|appVideo|appFoto|subirFoto|appAvatares)$/.test(fn)?150000:60000);
+ var bd=JSON.stringify(rk?{fn:fn,a:a,k:rk,fb:fbt||undefined}:{fn:fn,a:a,fb:fbt||undefined});return fetch(PWA_EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:bd,redirect:'follow',keepalive:bd.length<60000,signal:ctl?ctl.signal:undefined})
   .then(function(res){clearTimeout(tm);if(!res.ok)throw new Error('NetworkError '+res.status);return res.text()},function(){clearTimeout(tm);throw new Error('NetworkError: sin conexión')})
   .then(function(tx){var j;try{j=JSON.parse(tx)}catch(e){throw new Error('El servidor no ha respondido bien. Inténtalo en un momento.')}pwaMide(fn+(j&&j.tp?' '+JSON.stringify(j.tp):''),Date.now()-t0m,j&&j.ms);if(!j||!j.ok)throw new Error((j&&j.e)||'Error');return j.r})}
 window.google={script:{get run(){var ok=function(){},ko=function(e){try{console.warn(e)}catch(x){}};var P=new Proxy({},{get:function(_,fn){
@@ -27,6 +27,110 @@ if('serviceWorker' in navigator)window.addEventListener('load',function(){naviga
  window.addEventListener('load',function(){setTimeout(function(){chk(true)},800)});
  window.addEventListener('pageshow',function(e){if(e.persisted)chk(true)});
  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk(false)});})();
+</script>
+<style id="fbcss">
+#fbx{position:fixed;inset:0;z-index:2147483000;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--fb-bg);color:var(--fb-tx);font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--fb-bg:#f6f4f2;--fb-tx:#15110f;--fb-sub:#6b625d;--fb-card:#ffffff;--fb-line:#e4ddd8;--fb-in:#fbfaf9;--fb-acc:#6B1A25;--fb-acc2:#8a2433;--fb-err:#a3202f;--fb-ok:#1f7a45}
+#fbx.dk{--fb-bg:#0d0b0b;--fb-tx:#f3eeeb;--fb-sub:#a59d98;--fb-card:#181414;--fb-line:#2c2525;--fb-in:#110e0e;--fb-acc:#E07A86;--fb-acc2:#c9606d;--fb-err:#ff8f9b;--fb-ok:#6fd69a}
+#fbx.on{display:block;animation:fbin .35s ease both}@keyframes fbin{from{opacity:0}to{opacity:1}}
+#fbx .fbw{min-height:100%;display:flex;flex-direction:column;justify-content:center;max-width:420px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 28px) 22px calc(env(safe-area-inset-bottom) + 28px)}
+#fbx .fbm{font:600 13px/1 'DM Sans',system-ui,sans-serif;letter-spacing:.02em;color:var(--fb-acc);margin-bottom:22px}
+#fbx h1{font-family:'Playfair Display',Georgia,serif!important;color:var(--fb-tx)!important;-webkit-text-fill-color:var(--fb-tx)!important;background:none!important;text-transform:none!important;letter-spacing:0!important;font-weight:600;font-size:34px;line-height:1.08;margin:0 0 10px}
+#fbx .fbs{color:var(--fb-sub);font-size:15px;line-height:1.5;margin:0 0 26px}
+#fbx .fbc{background:var(--fb-card);border:1px solid var(--fb-line);border-radius:22px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+#fbx button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#fbx .fbg{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:14px;border:1px solid var(--fb-line);background:var(--fb-in);color:var(--fb-tx);font-weight:600;font-size:15.5px;transition:transform .15s ease,border-color .2s}
+#fbx .fbg:active,#fbx .fbb:active{transform:scale(.98)}
+#fbx .fbo{display:flex;align-items:center;gap:12px;color:var(--fb-sub);font-size:13px;margin:18px 0}#fbx .fbo:before,#fbx .fbo:after{content:'';flex:1;height:1px;background:var(--fb-line)}
+#fbx label{display:block;font-size:13px;font-weight:600;color:var(--fb-sub);margin:0 0 6px}
+#fbx input{-webkit-appearance:none;appearance:none;display:block;width:100%;box-sizing:border-box;height:50px;border-radius:13px;border:1px solid var(--fb-line);background:var(--fb-in);color:var(--fb-tx);font:inherit;font-size:16px;padding:0 14px;margin:0 0 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+#fbx input:focus{border-color:var(--fb-acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--fb-acc) 22%,transparent)}
+#fbx .fbpw{position:relative}#fbx .fbpw input{padding-right:52px}#fbx .fbver{position:absolute;right:6px;top:5px;width:40px;height:40px;border:0;background:none;color:var(--fb-sub);display:grid;place-items:center}
+#fbx .fbb{width:100%;height:52px;border:0;border-radius:14px;background:var(--fb-acc);color:#fff;font-weight:700;font-size:16px;margin-top:4px;transition:transform .15s ease,opacity .2s}
+#fbx.dk .fbb{color:#1a0b0e}
+#fbx .fbb[disabled],#fbx .fbg[disabled]{opacity:.55;pointer-events:none}
+#fbx .fbl{display:block;margin:16px auto 0;border:0;background:none;color:var(--fb-acc);font-weight:600;font-size:14.5px;padding:8px}
+#fbx .fbe{min-height:20px;font-size:14px;line-height:1.4;color:var(--fb-err);margin:2px 0 8px}#fbx .fbe.ok{color:var(--fb-ok)}
+#fbx .fbsp{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:fbsp .7s linear infinite;display:inline-block;vertical-align:-3px}@keyframes fbsp{to{transform:rotate(360deg)}}
+#fbx .fbn{font-size:12.5px;color:var(--fb-sub);line-height:1.5;margin-top:18px;text-align:center}
+#fbx .fbpaso{animation:fbup .35s cubic-bezier(.2,.8,.2,1) both}@keyframes fbup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#fbx .fbgl path:nth-child(1){fill:#FFC107!important}#fbx .fbgl path:nth-child(2){fill:#FF3D00!important}#fbx .fbgl path:nth-child(3){fill:#4CAF50!important}#fbx .fbgl path:nth-child(4){fill:#1976D2!important}#fbx .fbgl path{stroke:none!important}
+@media (prefers-reduced-motion:reduce){#fbx,#fbx *{animation:none!important;transition:none!important}}
+</style>
+<script>
+// v260: cuentas de los clientes. Si el entrenador ha activado la cuenta de este cliente, la app pide entrar (o crearla una vez con el enlace)
+var FB_CFG={apiKey:'AIzaSyA6MNBUz8O-KaW3D0WYa4ZRy6cp_FafIMc',authDomain:'juangamarrapt-app.firebaseapp.com',projectId:'juangamarrapt-app',appId:'1:852300028406:web:5b3fb9f7ba005fead24fd7'};
+var FB=(function(){
+ var K='kt_fb_'+(PWA_Q.u||''),st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
+ function gst(o){for(var k in o)st[k]=o[k];try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+ var LIBRE={appCuentaEstado:1,appVincularCuenta:1,appErrorApp:1,appFbServidor:1};
+ var sdk=null,uP=null,espera=null,abierto=false,modo='crear';
+ function carga(){if(sdk)return sdk;sdk=new Promise(function(ok,ko){var n=0,L=['https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js','https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js'];
+  (function sig(){if(n>=L.length){try{if(!firebase.apps.length)firebase.initializeApp(FB_CFG);var a=firebase.auth();a.languageCode='es';ok(a)}catch(e){sdk=null;ko(e)}return}
+   var x=document.createElement('script');x.src=L[n++];x.onload=sig;x.onerror=function(){sdk=null;ko(new Error('NetworkError: sin conexión'))};document.head.appendChild(x)})()});return sdk}
+ function usuario(){if(uP)return uP;uP=carga().then(function(a){return new Promise(function(ok){var u=a.onAuthStateChanged(function(us){u();ok(us)})})}).catch(function(){uP=null;return null});return uP}
+ // el token que acompaña a cada petición
+ function tk(fn){if(!st.on||LIBRE[fn]||!PWA_Q.u)return Promise.resolve('');
+  return usuario().then(function(u){if(u)return u.getIdToken().then(function(t){window.FBT=t;return t},function(){return window.FBT||''});
+   if(!navigator.onLine&&!sdk)return '';return pide(st.link?'entrar':'crear')})}
+ function pide(m){if(!espera){var ok;espera=new Promise(function(r){ok=r});espera.ok=ok}if(!abierto)abre(m||(st.link?'entrar':'crear'));return espera}
+ function listo(t){abierto=false;var o=document.getElementById('fbx');if(o){o.classList.remove('on');setTimeout(function(){try{o.remove()}catch(e){}},50)}window.FBT=t;if(espera){var e=espera;espera=null;e.ok(t)}}
+ function esc(x){return String(x||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ var G='<svg data-p189="1" data-p189c="1" class="fbgl" width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+ var OJO='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+ function abre(m){modo=m;abierto=true;var o=document.getElementById('fbx');if(!o){o=document.createElement('div');o.id='fbx';o.setAttribute('data-p110no','1');o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');(document.body||document.documentElement).appendChild(o)}
+  var dk=false;try{dk=localStorage.getItem('kt_tema110')==='oscuro'}catch(e){}o.className=dk?'dk':'';pinta();void o.offsetWidth;o.classList.add('on')}
+ function pinta(msg,ok){var o=document.getElementById('fbx');if(!o)return;var cr=modo==='crear',re=modo==='olvido';
+  o.innerHTML='<div class="fbw"><div class="fbpaso"><div class="fbm">JuanGamarraPT</div>'+
+   (re?'<h1>Cambia tu contraseña</h1><p class="fbs">Escribe tu correo y te mando un enlace para poner una contraseña nueva.</p>':
+    cr?'<h1>Crea tu cuenta</h1><p class="fbs">Así tu app es solo tuya y nadie más puede entrar con tu enlace. Solo lo tienes que hacer esta vez.</p>':
+    '<h1>Entra en tu app</h1><p class="fbs">Entra con la misma cuenta con la que la creaste.'+(st.em?' Era '+esc(st.em)+'.':'')+'</p>')+
+   '<div class="fbc">'+(re?'':'<button class="fbg" id="fbgo" type="button">'+G+'<span>Continuar con Google</span></button><div class="fbo">o con tu correo</div>')+
+   '<label for="fbem">Correo</label><input id="fbem" type="email" autocomplete="'+(cr?'email':'username')+'" inputmode="email" autocapitalize="off" spellcheck="false">'+
+   (re?'':'<label for="fbpw">Contraseña</label><div class="fbpw"><input id="fbpw" type="password" autocomplete="'+(cr?'new-password':'current-password')+'" placeholder="'+(cr?'Mínimo 6 caracteres':'')+'"><button class="fbver" id="fbver" type="button" aria-label="Ver la contraseña">'+OJO+'</button></div>')+
+   '<div class="fbe'+(ok?' ok':'')+'" id="fbe" role="status">'+esc(msg||'')+'</div>'+
+   '<button class="fbb" id="fbok" type="button">'+(re?'Mandarme el enlace':cr?'Crear mi cuenta':'Entrar')+'</button></div>'+
+   (re?'<button class="fbl" id="fbv" type="button">Volver</button>':cr?'<button class="fbl" id="fbv" type="button">Ya tengo cuenta, entrar</button>':'<button class="fbl" id="fbol" type="button">He olvidado mi contraseña</button>'+(st.link?'':'<button class="fbl" id="fbv" type="button">Todavía no tengo cuenta</button>'))+
+   '<div class="fbn">Si tienes cualquier problema para entrar, escríbeme y lo vemos.</div></div></div>';
+  var $=function(i){return document.getElementById(i)},em=$('fbem');try{if(st.mail)em.value=st.mail}catch(e){}
+  if($('fbgo'))$('fbgo').onclick=google;$('fbok').onclick=correo;
+  if($('fbver'))$('fbver').onclick=function(){var p=$('fbpw');p.type=p.type==='password'?'text':'password'};
+  if($('fbv'))$('fbv').onclick=function(){modo=re?'entrar':(cr?'entrar':'crear');pinta()};
+  if($('fbol'))$('fbol').onclick=function(){modo='olvido';pinta()};
+  [em,$('fbpw')].forEach(function(x){if(x)x.addEventListener('keydown',function(e){if(e.key==='Enter')correo()})})}
+ function err(e){var c=String(e&&e.code||''),m=String(e&&e.message||e||'');
+  if(/popup-closed|cancelled-popup|user-cancelled/.test(c))return '';
+  if(/invalid-email/.test(c))return 'Revisa el correo, no parece correcto.';
+  if(/missing-password|weak-password/.test(c))return 'La contraseña tiene que tener al menos 6 caracteres.';
+  if(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c))return 'El correo o la contraseña no son correctos.';
+  if(/email-already-in-use/.test(c))return 'Ese correo ya tiene una cuenta. Pulsa en Ya tengo cuenta y entra con ella.';
+  if(/too-many-requests/.test(c))return 'Has probado muchas veces seguidas. Espera unos minutos y vuelve a intentarlo.';
+  if(/network|NetworkError/i.test(c+m))return 'No hay conexión. Vuelve a probar cuando tengas cobertura.';
+  if(/account-exists-with-different-credential/.test(c))return 'Ese correo ya tiene cuenta con otra forma de entrar. Prueba con tu correo y tu contraseña.';
+  m=m.replace(/^Error:\s*/,'').replace(/^CUENTA_[A-Z]+:\s*/,'');return m&&m.length<200&&!/firebase|auth\//i.test(m)?m:'No ha podido ser. Vuelve a intentarlo.'}
+ function ocupa(on,b){['fbok','fbgo'].forEach(function(i){var x=document.getElementById(i);if(x)x.disabled=on});var x=document.getElementById(b);if(x&&on){x.dataset.t=x.innerHTML;x.innerHTML='<i class="fbsp"></i>'}else if(x&&x.dataset.t){x.innerHTML=x.dataset.t}}
+ // con la cuenta ya dentro, se une a este cliente en el servidor
+ function une(u,b){return u.getIdToken().then(function(t){return pwaLlamar0('appVincularCuenta',[PWA_Q.u,PWA_Q.t,t]).then(function(){gst({link:1,em:''});listo(t)})}).catch(function(e){ocupa(false,b);var m=String(e&&e.message||e);
+   if(/CUENTA_OTRA|de otra persona/.test(m)){try{firebase.auth().signOut()}catch(x){}uP=null}pinta(err(e))})}
+ function google(){ocupa(true,'fbgo');carga().then(function(a){var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+   return a.signInWithPopup(p).catch(function(e){if(/popup-blocked|operation-not-supported|web-storage/.test(String(e&&e.code))){try{sessionStorage.setItem('kt_fbred','1')}catch(x){}return a.signInWithRedirect(p)}throw e})}).then(function(r){if(r&&r.user){uP=Promise.resolve(r.user);return une(r.user,'fbgo')}}).catch(function(e){ocupa(false,'fbgo');var m=err(e);if(m)pinta(m)})}
+ function correo(){var em=(document.getElementById('fbem').value||'').trim(),pw=document.getElementById('fbpw')?document.getElementById('fbpw').value:'',e0=document.getElementById('fbe');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){e0.className='fbe';e0.textContent='Escribe tu correo.';return}gst({mail:em});
+  if(modo==='olvido'){ocupa(true,'fbok');carga().then(function(a){return a.sendPasswordResetEmail(em)}).then(function(){modo='entrar';pinta('Te he mandado un correo para cambiar la contraseña. Si no lo ves, mira en la carpeta de spam.',1)}).catch(function(e){ocupa(false,'fbok');pinta(err(e))});return}
+  if(pw.length<6){e0.className='fbe';e0.textContent='La contraseña tiene que tener al menos 6 caracteres.';return}
+  ocupa(true,'fbok');carga().then(function(a){return modo==='crear'?a.createUserWithEmailAndPassword(em,pw):a.signInWithEmailAndPassword(em,pw)}).then(function(r){uP=Promise.resolve(r.user);return une(r.user,'fbok')}).catch(function(e){ocupa(false,'fbok');pinta(err(e))})}
+ // al volver de entrar con Google por redirección
+ try{if(sessionStorage.getItem('kt_fbred')){sessionStorage.removeItem('kt_fbred');carga().then(function(a){return a.getRedirectResult()}).then(function(r){if(r&&r.user){uP=Promise.resolve(r.user);pide(st.link?'entrar':'crear');setTimeout(function(){une(r.user,'fbgo')},300)}}).catch(function(e){pide();setTimeout(function(){pinta(err(e))},300)})}}catch(e){}
+ // al abrir, se pregunta (sin parar la app) si este cliente ya usa cuenta
+ function estado(){if(!PWA_Q.u||!PWA_Q.t||!navigator.onLine)return;if(!st.on&&st.chk&&Date.now()-st.chk<6*3600e3)return;
+  pwaLlamar0('appCuentaEstado',[PWA_Q.u,PWA_Q.t]).then(function(r){if(!r)return;gst({on:r.activo?1:0,link:r.cuenta?1:0,em:r.cuenta?r.cuenta.email:'',chk:Date.now()});
+   if(r.activo)usuario().then(function(u){if(!u)pide(r.cuenta?'entrar':'crear');else if(!r.cuenta)une(u,'fbok')})}).catch(function(){})}
+ setTimeout(estado,1200);
+ return {tk:tk,pide:pide,gst:gst,st:function(){return st},
+  salir:function(){return carga().then(function(a){return a.signOut()}).then(function(){uP=null;window.FBT='';pide('entrar')})},
+  // el servidor pide la cuenta: se marca y se enseña la pantalla de entrar
+  rechazo:function(m){gst({on:1,link:1});if(/no es la de esta app/.test(m)){try{firebase.auth().signOut()}catch(e){}uP=null}pide('entrar')}};
+})();
+function pwaLlamar(fn,a,rk){return FB.tk(fn).then(function(t){return pwaLlamar0(fn,a,rk,t)}).catch(function(e){if(/^CUENTA_REQ/.test(String(e&&e.message||'')))FB.rechazo(String(e.message));throw e})}
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,800;0,900;1,700&display=swap" rel="stylesheet">
 <style>
@@ -2353,7 +2457,7 @@ body.fs97 #pg-ent{padding-top:max(10px,env(safe-area-inset-top))}
 <div class="dos"><button onclick="tAdd(-15)">− 15 s</button><button id="tpb" onclick="tPausa()">PAUSA</button><button onclick="tAdd(15)">+ 15 s</button></div><div class="dos" style="margin-top:8px"><button onclick="tMin()">MINIMIZAR</button><button class="p1" onclick="tStop()">TERMINAR</button></div><div class="small" style="margin-top:10px">Pitará al empezar y en los últimos segundos. Si lo minimizas sigue contando.</div></div></div>
 <div class="mini" id="tmini" onclick="tMax()"><span class="pt"></span><b id="tmn2">1:30</b><span class="small" id="tmn3">descanso</span><button class="pz" onclick="event.stopPropagation();tPausa()" aria-label="Pausar"><svg id="pzi" viewBox="0 0 24 24" width="14" height="14"><rect x="6" y="5" width="4" height="14" rx="1" fill="#000"/><rect x="14" y="5" width="4" height="14" rx="1" fill="#000"/></svg></button></div>
 <div class="modal" id="md"><div class="mbox" id="mb"></div></div>
-<script src="app.202612211524.js"></script><script>
+<script src="app.202612211628.js"></script><script>
 // enlaces de la app instalable (sin Google en medio)
 function urlMia(){return location.origin+location.pathname+'?u='+encodeURIComponent(ID)+'&t='+encodeURIComponent(T)}
 (function(){if(PWA_Q.u&&PWA_Q.t)return;var d=document.createElement('div');d.id='pwaini';

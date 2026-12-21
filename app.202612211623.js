@@ -2241,7 +2241,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){OCUL
  vaciar();if(OCULTA&&Date.now()-OCULTA>60000&&navigator.onLine&&D){OCULTA=0;run('datosApp').then(function(d){if(!d||!d.nombre)return;lsS('kt_D_'+ID,d);lsS('kt_Dt_'+ID,Date.now());if(SES!==null)frescoSes(d);else{var pg=(document.querySelector('.nav button.on')||{dataset:{}}).dataset.p;pintarBase(d);PROF=false;if(pg==='ent')ent();if(pg==='pro')pro()}}).catch(function(){})}});
 // al salir de la app: lo que quede por subir se manda "de despedida" (y queda en el móvil por si acaso: se reenvía al volver)
 function colaBeacon(){try{if(window.SINLOTE||typeof PWA_EXEC==='undefined'||!navigator.sendBeacon)return;var q=cola().filter(function(x){return x.f==='appGuardarSerie'});if(!q.length)return;
- navigator.sendBeacon(PWA_EXEC,new Blob([JSON.stringify({fn:'appSyncSeries',a:[ID,T,q.slice(0,200).map(function(z){return z.a}),false]})],{type:'text/plain;charset=utf-8'}))}catch(e){}}
+ navigator.sendBeacon(PWA_EXEC,new Blob([JSON.stringify({fn:'appSyncSeries',a:[ID,T,q.slice(0,200).map(function(z){return z.a}),false],fb:window.FBT||''})],{type:'text/plain;charset=utf-8'}))}catch(e){}}
 // ================= v55: los botones + y − de los kilos van por pesos reales de gimnasio (mancuernas, discos y poleas)
 var KGL=(function(){var o={};for(var c=125;c<=40000;c+=125){var x=c/100;if(x<=50||c%250===0)o[x]=1}for(var i=1;i<=10;i++)o[i]=1;for(var j=12;j<=60;j+=2)o[j]=1;return Object.keys(o).map(Number).sort(function(a,b){return a-b})})();
 function kgPaso(v,dir){v=num(v);if(dir>0){for(var i=0;i<KGL.length;i++)if(KGL[i]>v+1e-6)return KGL[i];return v+2.5}for(var j=KGL.length-1;j>=0;j--)if(KGL[j]<v-1e-6)return KGL[j];return 0}
