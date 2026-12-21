@@ -10225,6 +10225,8 @@ function p269vid(root){try{var L=root.querySelectorAll?root.querySelectorAll('if
   var quita=function(){setTimeout(function(){c.classList.add('fuera');setTimeout(function(){c.remove()},400)},280)};f.addEventListener('load',quita,{once:true});setTimeout(function(){if(c.isConnected){c.classList.add('fuera');setTimeout(function(){c.remove()},400)}},6000)})}catch(e){}}
 (function(){var k=function(){if(typeof p157barra!=='function'||typeof pintaMsg!=='function'||typeof msgs!=='function'||typeof ID==='undefined'||!document.head||!document.body){setTimeout(k,300);return}
  if(!document.getElementById('p269css')){var st=document.createElement('style');st.id='p269css';st.textContent=P269CSS;document.head.appendChild(st)}
+ // 0) guardados que también esperan si no hay cobertura (molestias y notas del chat de cada ejercicio)
+ try{if(typeof GUARDA==='object'){GUARDA.appMolestia=1;GUARDA.appNotaChat=1}}catch(e){}
  // 1) barra del modo experto
  var ob=p157barra;p157barra=function(){var r=ob.apply(this,arguments);try{var b=document.getElementById('xb157');if(b&&b.parentNode!==document.body){b.classList.add('n269');document.body.appendChild(b)}}catch(e){}return r};
  try{var b0=document.getElementById('xb157');if(b0&&b0.parentNode!==document.body)document.body.appendChild(b0)}catch(e){}
