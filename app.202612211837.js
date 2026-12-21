@@ -7098,7 +7098,7 @@ function p152rec(){var b=document.getElementById('r52r');if(!b)return;var r=P151
  if(!document.getElementById('p152css')){var st=document.createElement('style');st.id='p152css';st.textContent=P152CSS;document.head.appendChild(st)}
  var op=p151pinta;p151pinta=function(){var r=op.apply(this,arguments);try{p152extra();p152rec()}catch(e){}return r}};p241q(k,1200)})();
 // ================= v153 · FOTOS ÚNICAS, HERRAMIENTAS CON FOTO, MI PESO CON GRÁFICA, CARDIO CON BIBLIOTECA
-function p153u(f,w){return 'https://images.pexels.com/photos/'+f+'/pexels-photo-'+f+'.jpeg?auto=compress&cs=tinysrgb&w='+(w||900)+'&dpr=2'}
+function p153u(f,w){var d=Math.min(2,Math.max(1,Math.round(window.devicePixelRatio||1)));return 'https://images.pexels.com/photos/'+f+'/pexels-photo-'+f+'.jpeg?auto=compress&cs=tinysrgb&fm=webp&w='+(w||900)+'&dpr='+d}   // v267: formato ligero y tamaño justo para cada móvil
 var P153C={ent:14502821,rut:8612034,nut:4929677,seg:7580765,dis:210927};
 var P153T={rm:8611295,discos:27810162,cal:6339679,bo:13863727,int:9944852,ritmo:401896,mov:16513603,resp:40465,dia:1640771,rec:32281630,scan:278430,nut:5425794,sol:190295,mol:20890282,cor:7657397,inf:669612,med:3143082,pz:38787572,hr:19961775,mus:7772548};
 var P153F=[9545911,14502911,6339678,4753921,35567443,8611382,12250460,6388364,8533779,1010513,5563404,30635720,7890119,5861185,159865,4372403];
@@ -10104,7 +10104,7 @@ var P251CSS=[
 //   Cualquier guardado del cliente invalida estas copias, así nunca se ve algo más viejo que lo que acaba de apuntar.
 (function(){var k=function(){if(typeof run!=='function'||typeof ID==='undefined'){setTimeout(k,400);return}
  var LEE={appProgreso:1,appHoja:1,appInformeMes:1,appEvaluaciones:1,appAlimentos:1,appVideosApp:1,appVideos:1,appSolicitudes:1,appRecetas:1,appProgramasCardio:1,appMovilidad:1,appMolestias:1,appMisAlim:1,appListaFotos:1,appExpediente:1,appDiarioLista:1,appCuerpoImgs:1,appConexiones:1,appBiblioteca:1,appAvatarIlGet:1,appAgenda:1,appMicros:1,appLab:1,appCalPrefs:1,appEjDetalle:1,appComidas:1};
- var NEUTRO={appErrorApp:1,appHerramienta:1,appPushFcm:1,appPushConfig:1,appInsNuevas:1,datosApp:1,appMensajes:1,appVideoGet:1,appMediaGet:1,appAlternativas:1,appMaquina:1,appStravaUrl:1};
+ var NEUTRO={appTiempos:1,appErrorApp:1,appHerramienta:1,appPushFcm:1,appPushConfig:1,appInsNuevas:1,datosApp:1,appMensajes:1,appVideoGet:1,appMediaGet:1,appAlternativas:1,appMaquina:1,appStravaUrl:1};
  var PG={'pg-pro':'pro','pg-yo':'yo','pg-ent':'ent','pg-msg':'msgs','pg-hoy':'hoy'},vuelo={},ultRe=0;
  function ver(){try{return +(localStorage.getItem('kt_swv_'+ID)||0)}catch(e){return 0}}
  function sube(){try{localStorage.setItem('kt_swv_'+ID,String(ver()+1))}catch(e){}}
@@ -10125,7 +10125,7 @@ var P251CSS=[
  if(typeof guardaCola==='function'){var g0=guardaCola;guardaCola=function(q){sube();return g0.apply(this,arguments)}}
  };p241q(k,5)})();
 // v265: al abrir, si hay copia reciente en Firebase se espera como mucho un segundo y medio para pintar ya con ella
-(function(){if(typeof cargar!=='function')return;var c0=cargar;cargar=function(){var p=window.FBVISTA;window.FBVISTA=null;if(p&&p.then){var hecho=false,ir=function(){if(hecho)return;hecho=true;c0()};p.then(ir,ir);setTimeout(ir,2000)}else c0()}})();
+(function(){if(typeof cargar!=='function')return;var c0=cargar,mide=function(){try{requestAnimationFrame(function(){setTimeout(function(){if(window.pwaMide)pwaMide('apertura',Math.round(performance.now()),0)},0)})}catch(e){}};cargar=function(){var p=window.FBVISTA;window.FBVISTA=null;if(p&&p.then){var hecho=false,ir=function(){if(hecho)return;hecho=true;c0();mide()};p.then(ir,ir);setTimeout(ir,2000)}else{c0();mide()}}})();
 // v266: avisos al instante. Con la app abierta se mira cada 20 segundos si hay mensaje o plan nuevo (una lectura pequeña en Firebase).
 (function(){var k=function(){if(!window.FB||typeof refrescar!=='function'||typeof ID==='undefined'){setTimeout(k,500);return}
  var K='kt_avt_'+ID,ult=+(localStorage.getItem(K)||0),pend=null;
@@ -10136,5 +10136,12 @@ var P251CSS=[
    return fetch('https://firestore.googleapis.com/v1/projects/juangamarrapt-app/databases/(default)/documents/aviso/'+u,{headers:{Authorization:'Bearer '+t}}).then(function(r){return r.ok?r.json():null})})
   .then(function(d){if(!d||!d.fields)return;var tv=+((d.fields.t||{}).integerValue||0);if(!tv||tv<=ult)return;var prim=!ult;ult=tv;try{localStorage.setItem(K,String(tv))}catch(e){}if(!prim)aplica((d.fields.tipo||{}).stringValue||'plan')}).catch(function(){})}
  setInterval(mira,20000);setTimeout(mira,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(mira,800)});
+ };p241q(k,5)})();
+// v267: cada cierto tiempo se mandan al entrenador los tiempos reales de este móvil (abrir, cargar datos, guardar)
+(function(){var k=function(){if(typeof run!=='function'||typeof ID==='undefined'){setTimeout(k,600);return}
+ function manda(){try{if(!navigator.onLine)return;var L=JSON.parse(localStorage.getItem('kt_tms')||'[]'),ult=+(localStorage.getItem('kt_tmsE')||0),out=[],max=ult;
+  L.forEach(function(x){if(!x||x[3]<=ult)return;var q=String(x[0]).split(' ')[0];if(!/^(datosApp|appSyncSeries|appHoja|appProgreso|firestore|apertura|appGuardarSerie)$/.test(q))return;out.push([q,x[1],x[2]]);if(x[3]>max)max=x[3]});
+  if(!out.length)return;run('appTiempos',out.slice(-30)).then(function(){try{localStorage.setItem('kt_tmsE',String(max))}catch(e){}}).catch(function(){})}catch(e){}}
+ setTimeout(manda,90000);setInterval(manda,15*60e3);
  };p241q(k,5)})();
 cargar();
