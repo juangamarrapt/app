@@ -1,11 +1,12 @@
 // JuanGamarraPT · guarda la app en el móvil para que se abra aunque no haya cobertura
-var C='jgpt-202612210110',PRE=['./','./index.html','./manifest.webmanifest','./jg-180.png','./jg-192.png','./jg-512.png'];
+var C='jgpt-202612210139',PRE=['./','./index.html','./app.202612210139.js','./manifest.webmanifest','./jg-180.png','./jg-192.png','./jg-512.png'];
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(PRE)}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&k!=='jgpt-3d'}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);
  if(u.origin===location.origin&&/\/audio\//.test(u.pathname))return;
  if(u.origin===location.origin&&/version\.json$/.test(u.pathname))return;
  if(u.origin===location.origin&&/\/cuerpo3d\//.test(u.pathname)){if(r.mode==='navigate')return;e.respondWith(caches.open('jgpt-3d').then(function(c){return c.match(r).then(function(m){return m||fetch(r).then(function(res){if(res&&res.ok)c.put(r,res.clone());return res})})}));return}
+ if(u.origin===location.origin&&/\/app\.\d+\.js$/.test(u.pathname)){e.respondWith(caches.match(r).then(function(m){return m||fetch(r).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open(C).then(function(c){c.put(r,cp)})}return res})}));return}
  if(r.mode==='navigate'){e.respondWith(new Promise(function(ok){var hecho=false,fin=function(x){if(!hecho&&x){hecho=true;ok(x)}};
   var pag=/admin\.html$/.test(u.pathname)?'./admin.html':'./index.html';var deCache=function(){return caches.match(pag)};
   var t=setTimeout(function(){deCache().then(fin)},12000);
