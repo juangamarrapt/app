@@ -10317,4 +10317,68 @@ function p273salir(){
  new MutationObserver(function(){var a=document.querySelector('#pf127 .pf1a:not([data-f280b])'),m=document.querySelector('#ms143 .m4av');var b=document.querySelector('#pf127 .pf1a');if(a||m&&(m.dataset.f280||'')!==(lg(KC)||'').slice(-40)||b&&(b.dataset.f280||'')!==miFoto().slice(-40))p280pinta()}).observe(document.body,{childList:true,subtree:true});
  p280pinta();setTimeout(trae,4000);
 };p241q(k,5)})();
+// v281 · el menú de «Tu foto de perfil» (Inicio y Perfil) con la estética de la app: un solo botón de cerrar, botones granate y neutros, icono del avatar a su tamaño
+(function(){var k=function(){if(document.getElementById('p281css'))return;var st=document.createElement('style');st.id='p281css';st.textContent=
+ '#mb:has(.avmh) .avmh .accx{display:none!important}'+
+ '#mb:has(.avmh) .avmh b{font:400 22px/1.2 "Playfair Display",Georgia,serif!important;letter-spacing:0!important;text-transform:none!important;color:#17191A!important}html.dk110 #mb:has(.avmh) .avmh b{color:#F3EEEC!important}'+
+ '#mb:has(.avmh) .btn{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:52px!important;border-radius:99px!important;border:0!important;box-shadow:none!important;font:600 15px "DM Sans",sans-serif!important;text-transform:none!important;letter-spacing:0!important}'+
+ '#mb:has(.avmh) .btn.o{background:#6B1A25!important;color:#fff!important}html.dk110 #mb:has(.avmh) .btn.o{background:#A8323F!important}'+
+ '#mb:has(.avmh) .btn.g{background:rgba(23,25,26,.05)!important;color:#17191A!important}html.dk110 #mb:has(.avmh) .btn.g{background:rgba(255,255,255,.07)!important;color:#F3EEEC!important}'+
+ '#mb:has(.avmh) .btn.g[onclick^="borrarAvatar"]{color:#9B2C37!important}html.dk110 #mb:has(.avmh) .btn.g[onclick^="borrarAvatar"]{color:#EE8F9A!important}'+
+ '#mb:has(.avmh) .btn svg{width:20px!important;height:20px!important;flex:0 0 auto!important}'+
+ '#mb:has(.avmh) .avils .btn.o svg circle,#mb:has(.avmh) .avils .btn.o svg path{stroke:currentColor!important}#mb:has(.avmh) .avils .btn.o svg path[fill]{fill:currentColor!important}'+
+ '#mb:has(.avmh) .avadd{border-color:rgba(107,26,37,.35)!important;color:#6B1A25!important}html.dk110 #mb:has(.avmh) .avadd{border-color:rgba(238,143,154,.4)!important;color:#EE8F9A!important}'+
+ '#mb:has(.avmh) .avgr{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;overflow:visible!important;margin-bottom:16px!important}#mb:has(.avmh) .avgr>.avgi{width:auto!important;height:auto!important;aspect-ratio:1/1;margin:0!important;min-width:0!important}#mb:has(.avmh) .avgr>.avgi img{width:100%!important;height:100%!important;object-fit:cover}'+
+ '#mb:has(.avmh) .avgi.pri img{box-shadow:0 0 0 3px #6B1A25!important}html.dk110 #mb:has(.avmh) .avgi.pri img{box-shadow:0 0 0 3px #A8323F!important}'+
+ '#mb:has(.avmh) .chipb.avint button.on{background:#6B1A25!important;color:#fff!important;border-color:#6B1A25!important}html.dk110 #mb:has(.avmh) .chipb.avint button.on{background:#A8323F!important;border-color:#A8323F!important}';
+ document.head.appendChild(st)};p241q(k,5)})();
+// v282 · AVATAR Y MUÑECO EN UNO. «Crear mi avatar» ahora hace tu muñeco: con una foto la IA elige piel, pelo, ojos, peinado, barba y complexión parecidos,
+// luego se retoca a mano, y su cara es el avatar que te habla en la app. También se puede poner como foto de perfil.
+(function(){var k=function(){if(typeof p167st!=='function'||typeof p198fig!=='function'||typeof avIlMenu!=='function'||typeof PRO110==='undefined'){setTimeout(k,400);return}
+ if(!document.getElementById('p282css')){var st=document.createElement('style');st.id='p282css';st.textContent=
+ '#mb .m282{margin-top:18px;padding-top:16px;border-top:1px solid rgba(23,25,26,.1)}html.dk110 #mb .m282{border-top-color:rgba(255,255,255,.1)}'+
+ '#mb .m282r{display:flex;align-items:center;gap:14px;margin:0 0 12px}#mb .m282r img{width:84px;height:84px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 2px #6B1A25}html.dk110 #mb .m282r img{box-shadow:0 0 0 2px #A8323F}'+
+ '#mb .m282r b{display:block;font:400 20px/1.2 "Playfair Display",Georgia,serif;color:#17191A}html.dk110 #mb .m282r b{color:#F3EEEC}#mb .m282r small{display:block;margin-top:4px;font:500 13px/1.4 "DM Sans",sans-serif;color:#6d6567}html.dk110 #mb .m282r small{color:#a99ea0}'+
+ '#mb .m282 .btn{margin-top:8px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:52px!important;border-radius:99px!important;border:0!important;box-shadow:none!important;font:600 15px "DM Sans",sans-serif!important;text-transform:none!important;letter-spacing:0!important}'+
+ '#mb .m282 .btn.o{background:#6B1A25!important;color:#fff!important}html.dk110 #mb .m282 .btn.o{background:#A8323F!important}#mb .m282 .btn.g{background:rgba(23,25,26,.05)!important;color:#17191A!important}html.dk110 #mb .m282 .btn.g{background:rgba(255,255,255,.07)!important;color:#F3EEEC!important}'+
+ '#mb .m282 .btn svg{width:19px!important;height:19px!important;flex:0 0 auto}#mb .m282 .btn[disabled]{opacity:.6!important}'+
+ '#mb .m282 label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font:500 14px "DM Sans",sans-serif;color:#17191A}html.dk110 #mb .m282 label{color:#F3EEEC}#mb .m282 label input{width:22px;height:22px;accent-color:#6B1A25}html.dk110 #mb .m282 label input{accent-color:#A8323F}'+
+ '#mb .m282 .m282n{margin:8px 2px 0;font:500 12.5px/1.45 "DM Sans",sans-serif;color:#6d6567}html.dk110 #mb .m282 .m282n{color:#a99ea0}'+
+ '#mb .m282 .m282c{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:m282g .8s linear infinite}@keyframes m282g{to{transform:rotate(360deg)}}';document.head.appendChild(st)}
+ var IC={cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg>',
+  per:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3.5"/><path d="M5.5 19c1.2-3.2 3.7-4.8 6.5-4.8s5.3 1.6 6.5 4.8"/><circle cx="12" cy="12" r="9.5"/></svg>'};
+ // cara del muñeco recortada en un círculo (cabeza y hombros)
+ window.p282retrato=function(S){S=S||320;return new Promise(function(res){var s=p198fig(p167st(),{});s=s.replace(/viewBox="[^"]*"/,'viewBox="30 6 140 140"').replace('<svg ','<svg width="'+S+'" height="'+S+'" ');
+  var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=c.height=S;var g=c.getContext('2d');g.beginPath();g.arc(S/2,S/2,S/2,0,Math.PI*2);g.clip();
+   var bg=g.createLinearGradient(0,0,0,S);bg.addColorStop(0,'#F4ECE9');bg.addColorStop(1,'#E2CFCB');g.fillStyle=bg;g.fillRect(0,0,S,S);g.drawImage(im,0,0,S,S);res(c.toDataURL('image/png'))};
+  im.onerror=function(){res('')};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)})};
+ var huella=function(){try{var x=p167st();return JSON.stringify([x.fem,x.piel,x.pelo,x.ojos,x.peinado,x.barba,x.cuerpo,x.top,x.tc,x.acc,x.pecas,x.cara])}catch(e){return ''}};
+ // el avatar que habla pasa a ser la cara del muñeco (se rehace solo cuando el muñeco cambia)
+ window.p282actualiza=function(forzar){var h=huella();if(!forzar&&h&&lsG('kt_p282h_'+ID)===h&&avIl())return Promise.resolve(avIl());
+  return p282retrato(256).then(function(u){if(!u)return '';lsS('kt_avil_'+ID,u);lsS('kt_p282h_'+ID,h);if(lsG('kt_avhab_'+ID)==null)lsS('kt_avhab_'+ID,1);try{run('appAvatarIl',u.split(',')[1]).catch(function(){})}catch(e){}
+   var i=document.getElementById('m282img');if(i)i.src=u;try{if(typeof avatar==='function')avatar()}catch(e){}return u})};
+ var oG=p167guarda;p167guarda=function(){var r=oG.apply(this,arguments);setTimeout(function(){p282actualiza(true)},200);return r};
+ avIlMenu=function(){var u=avIl(),hab=lsG('kt_avhab_'+ID)!==0;
+  return '<div class="avils m282"><div class="m282r"><img id="m282img" src="'+(u||'')+'" alt="Tu muñeco"><div><b>Tu muñeco</b><small>Es tu avatar en la app. De vez en cuando te cuenta tus rachas y te anima.</small></div></div>'+
+   '<button class="btn o" type="button" id="m282f" onclick="p282foto()">'+IC.cam+'Hacerlo parecido a mí con una foto</button>'+
+   '<button class="btn g" type="button" onclick="cerrar();setTimeout(p167abre,250)">'+IC.pin+'Cambiar ropa y aspecto</button>'+
+   '<button class="btn g" type="button" onclick="p282perfil()">'+IC.per+'Ponerlo como foto de perfil</button>'+
+   '<label>Que me hable de vez en cuando<input type="checkbox"'+(hab?' checked':'')+' onchange="lsS(\'kt_avhab_'+ID+'\',this.checked?1:0)"></label>'+
+   '<p class="m282n">La foto solo sirve para elegir el parecido. No se guarda en ningún sitio.</p></div>'};
+ avIlCrear=function(){try{menuAvatar()}catch(e){}setTimeout(function(){var b=document.getElementById('m282f');if(b)b.scrollIntoView({block:'center',behavior:'smooth'})},300)};
+ window.p282perfil=function(){p282actualiza().then(function(){return p282retrato(320)}).then(function(u){if(!u)return;var L=avLista();L.unshift(u);if(L.length>AVMAX)L.length=AVMAX;avGuarda();try{vib(8)}catch(e){}menuAvatar();try{p239toast('Tu muñeco ya es tu foto de perfil')}catch(e){}})};
+ var PI=[6,0,8,3,5],PE=[0,1,6,2,7,3,4,10,8];
+ window.p282foto=function(){var i=document.createElement('input');i.type='file';i.accept='image/*';i.style.display='none';document.body.appendChild(i);
+  i.onchange=function(){var f=i.files&&i.files[0];i.remove();if(!f)return;var b=document.getElementById('m282f'),txt=b?b.innerHTML:'';if(b){b.disabled=true;b.innerHTML='<span class="m282c"></span>Mirando tu foto…'}
+   var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var M=640,sc=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    var fem=p167fem();run('appAvatarFoto',c.toDataURL('image/jpeg',.85).split(',')[1],fem).then(function(o){if(b){b.disabled=false;b.innerHTML=txt}
+     if(!o||!o.ok){try{p239toast(o&&o.nota||'No he visto bien la cara. Prueba con una foto de frente y con buena luz.')}catch(e){}return}
+     var s=p167st();s.piel=PI[o.piel]!=null?PI[o.piel]:s.piel;s.pelo=PE[o.pelo]!=null?PE[o.pelo]:s.pelo;s.ojos=o.ojos;s.cuerpo=Math.min(3,o.cuerpo);
+     s.peinado=fem?[4,1,3,2][o.peinado]:o.peinado;if(!fem)s.barba=o.barba;s.acc=(s.acc||[]).filter(function(x){return x!=='gafas'});if(o.gafas)s.acc.push('gafas');
+     lsS('kt_p167_'+ID,s);try{var a=atlAsp();a.piel=s.piel;a.pelo=s.pelo;a.peinado=s.peinado;a.barba=s.barba;a.cuerpo=s.cuerpo;lsS('kt_asp_'+ID,a)}catch(e){}
+     try{p167card()}catch(e){}p282actualiza(true).then(function(){try{vib([10,40,10])}catch(e){}try{p239toast(o.nota||'Listo. Si quieres, retócalo a tu gusto.')}catch(e){}cerrar();setTimeout(p167abre,300)})})
+    .catch(function(e){if(b){b.disabled=false;b.innerHTML=txt}try{p239toast(String(e&&e.message||'No se ha podido. Prueba cuando tengas conexión.'))}catch(x){}})};im.src=r.result};r.readAsDataURL(f)};i.click()};
+ setTimeout(function(){try{if(PRO110.on)p282actualiza()}catch(e){}},2500);
+};p241q(k,5)})();
 cargar();
