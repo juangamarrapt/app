@@ -10289,4 +10289,40 @@ function p273salir(){
  var oa=ajPinta;ajPinta=function(){var h=oa.apply(this,arguments);if(!window.FB)return h;var nom='';try{nom=String(D&&D.nombre||'')}catch(e){}
   return h+'<div class="s273"><small>Has entrado como '+esc(nom||'este cliente')+'. Si quieres entrar con otra cuenta en este móvil, cierra la sesión.</small><button type="button" onclick="p273salir()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/></svg>Cerrar sesión</button></div>'}
  };p241q(k,5)})();
+// v280 · FOTOS DE PERFIL. En Mensajes, el círculo del entrenador enseña la foto de Juan. En Perfil, el cliente toca su círculo y pone su foto (si no hay, siguen sus iniciales).
+(function(){var k=function(){
+ var KP='kt_fper_'+ID,KC='kt_fcoach',KT='kt_f280t';
+ var lg=function(x){try{return localStorage.getItem(x)||''}catch(e){return ''}},ls=function(x,v){try{if(v)localStorage.setItem(x,v);else localStorage.removeItem(x)}catch(e){}};
+ if(!document.getElementById('p280css')){var st=document.createElement('style');st.id='p280css';st.textContent=
+ '.f280{background-size:cover!important;background-position:center!important;color:transparent!important}.f280>*{opacity:0!important}'+
+ '#pf127 .pf1a{cursor:pointer;position:relative}#pf127 .pf1a .f280c{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#6B1A25;color:#fff;border:2px solid #F7F6F3;opacity:1!important}html.dk110 #pf127 .pf1a .f280c{background:#A8323F;border-color:#121011}#pf127 .pf1a .f280c svg{width:13px;height:13px}'+
+ '#w280{position:fixed;inset:0;z-index:2147483000;background:rgba(18,16,17,.45);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .22s}#w280.on{opacity:1}'+
+ '#w280 .w{width:100%;max-width:460px;background:#FFFFFF;border-radius:22px 22px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}#w280.on .w{transform:none}html.dk110 #w280 .w{background:#1C1819}'+
+ '#w280 i.g{display:block;width:38px;height:4px;border-radius:9px;background:rgba(23,25,26,.18);margin:0 auto 14px}html.dk110 #w280 i.g{background:rgba(255,255,255,.2)}'+
+ '#w280 h3{margin:0 0 12px;font:400 21px/1.2 "Playfair Display",Georgia,serif;color:#17191A}html.dk110 #w280 h3{color:#F3EEEC}'+
+ '#w280 button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;height:52px;padding:0 16px;margin-top:8px;border-radius:14px;background:rgba(23,25,26,.05);color:#17191A;font:600 15px "DM Sans",sans-serif;cursor:pointer}html.dk110 #w280 button{background:rgba(255,255,255,.07);color:#F3EEEC}'+
+ '#w280 button.p{background:#6B1A25;color:#fff}html.dk110 #w280 button.p{background:#A8323F}#w280 button.r{color:#9B2C37}html.dk110 #w280 button.r{color:#EE8F9A}#w280 button:active{transform:scale(.98)}#w280 svg{width:18px;height:18px;flex:0 0 auto}'+
+ '@media (prefers-reduced-motion:reduce){#w280,#w280 .w{transition:none}}';document.head.appendChild(st)}
+ var CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+ var pon=function(el,u){if(!el)return;if(u){if(el.dataset.f280!==u.slice(-40)){el.style.backgroundImage='url("'+u+'")';el.classList.add('f280');el.dataset.f280=u.slice(-40)}}else if(el.dataset.f280){el.style.backgroundImage='';el.classList.remove('f280');delete el.dataset.f280}};
+ window.p280pinta=function(){try{pon(document.querySelector('#ms143 .m4av'),lg(KC));var a=document.querySelector('#pf127 .pf1a');if(a){pon(a,lg(KP));if(!a.querySelector('.f280c'))a.insertAdjacentHTML('beforeend','<span class="f280c" aria-hidden="true">'+CAM+'</span>');
+  if(!a.dataset.f280b){a.dataset.f280b=1;a.setAttribute('role','button');a.setAttribute('aria-label','Tu foto de perfil');a.onclick=function(e){e.stopPropagation();p280menu()}}}}catch(e){}};
+ var cierra=function(){var w=document.getElementById('w280');if(!w)return;w.classList.remove('on');setTimeout(function(){w.remove()},300)};
+ window.p280menu=function(){var hay=!!lg(KP);var w=document.createElement('div');w.id='w280';
+  w.innerHTML='<div class="w" role="dialog" aria-label="Tu foto de perfil"><i class="g"></i><h3>Tu foto de perfil</h3><button class="p" type="button" data-a="f">'+CAM+(hay?'Cambiar foto':'Poner una foto')+'</button>'+(hay?'<button class="r" type="button" data-a="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M10 11v6M14 11v6M7 7l1 13h8l1-13M9 7V4h6v3"/></svg>Quitar la foto</button>':'')+'<button type="button" data-a="c">Cancelar</button></div>';
+  w.onclick=function(e){var b=e.target.closest('button');if(e.target===w||b&&b.dataset.a==='c')return cierra();if(!b)return;if(b.dataset.a==='f'){cierra();p280elige()}else if(b.dataset.a==='q'){cierra();var antes=lg(KP);ls(KP,'');p280pinta();run('appFotoPerfil','').catch(function(){ls(KP,antes);p280pinta();try{aviso('No se ha podido quitar. Prueba cuando tengas conexión.')}catch(x){}})}};
+  document.body.appendChild(w);requestAnimationFrame(function(){w.classList.add('on')});try{vib(8)}catch(e){}};
+ var reduce=function(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var S=320,s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=S;var x=c.getContext('2d');x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,S,S);cb(c.toDataURL('image/jpeg',.82))};im.onerror=function(){cb('')};im.src=r.result};r.onerror=function(){cb('')};r.readAsDataURL(file)};
+ window.p280elige=function(){var i=document.createElement('input');i.type='file';i.accept='image/*';i.style.display='none';document.body.appendChild(i);
+  i.onchange=function(){var f=i.files&&i.files[0];i.remove();if(!f)return;reduce(f,function(u){if(!u){try{aviso('No he podido abrir esa foto. Prueba con otra.')}catch(e){}return}
+   var antes=lg(KP);ls(KP,u);p280pinta();run('appFotoPerfil',u).then(function(){try{aviso('Foto de perfil guardada')}catch(e){}}).catch(function(){ls(KP,antes);p280pinta();try{aviso('No se ha podido guardar la foto. Prueba cuando tengas conexión.')}catch(e){}})})};i.click()};
+ // se piden al servidor una vez al día (o si aún no hay ninguna en el móvil)
+ var ok=function(u){return typeof u==='string'&&u.indexOf('data:image/')===0?u:''};
+ var trae=function(){if(!navigator.onLine)return;var hoy=new Date().toDateString();if(lg(KT)===hoy)return;ls(KT,hoy);
+  run('appFotoCoach').then(function(u){ls(KC,ok(u));p280pinta()}).catch(function(){ls(KT,'')});
+  run('appFotoPerfilGet').then(function(u){ls(KP,ok(u));p280pinta()}).catch(function(){})};
+ irHook(null,function(p){if(p==='msg'||p==='yo'){p280pinta();setTimeout(p280pinta,120)}});
+ new MutationObserver(function(){var a=document.querySelector('#pf127 .pf1a:not([data-f280b])'),m=document.querySelector('#ms143 .m4av');if(a||m&&(m.dataset.f280||'')!==(lg(KC)||'').slice(-40))p280pinta()}).observe(document.body,{childList:true,subtree:true});
+ p280pinta();setTimeout(trae,4000);
+};p241q(k,5)})();
 cargar();
