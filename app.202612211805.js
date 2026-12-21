@@ -10084,9 +10084,9 @@ var P251CSS=[
    var q2=cola();q2.splice(0,nS);guardaCola(q2);ENV=false;pintaOff();
    // y se copia a las hojas ahora mismo
    window.__RK=rk;google.script.run.withSuccessHandler(function(r){try{if(r&&r.ins&&r.ins.length)celebrar(r.ins)}catch(e){}
-     if(doc)fetch('https://firestore.googleapis.com/v1/'+doc,{method:'DELETE',headers:{Authorization:'Bearer '+(window.FBT||tk)}}).catch(function(){});
+     if(doc)FB.tk('appSyncSeries').then(function(t2){return fetch('https://firestore.googleapis.com/v1/'+doc,{method:'DELETE',headers:{Authorization:'Bearer '+(t2||tk)}})}).then(function(rr){if(rr&&!rr.ok)return rr.text().then(function(x){throw new Error('borrar '+rr.status+' '+x.slice(0,150))})}).catch(function(e){try{if(!window.__fsbo){window.__fsbo=1;run('appErrorApp',[{m:'Guardado rápido Firebase (borrar): '+String(e&&e.message||e).slice(0,200),w:'firestore',ua:navigator.userAgent,v:'pwa '+(window.PWA_V||'')}])}}catch(x){}});
      if(ins)setTimeout(function(){try{google.script.run.withSuccessHandler(function(L){try{if(L&&L.length)celebrar(L)}catch(e){}}).withFailureHandler(function(){}).appInsNuevas(ID,T)}catch(e){}},400)})
-    .withFailureHandler(function(){}).appSyncSeries(ID,T,lista,false);
+    .withFailureHandler(function(){}).appSyncSeries(ID,T,lista,false,'fs');
    setTimeout(vaciar,50)})
   .catch(function(e){fallos++;ENV=false;try{if(!window.__fsav){window.__fsav=1;run('appErrorApp',[{m:'Guardado rápido Firebase: '+String(e&&e.message||e).slice(0,200),w:'firestore',ua:navigator.userAgent,v:'pwa '+(window.PWA_V||'')}])}}catch(x){}v0()})};
  };p241q(k,5)})();
