@@ -9860,6 +9860,7 @@ p128paso=function(ts){P128.raf=requestAnimationFrame(p128paso);var dt=P128.t?Mat
 'html.pro110.dk110 body.f122-ses #f122h::after{background:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,0))}'].join('\n');document.head.appendChild(st)})();
 // ================= v248 · HERRAMIENTAS REORDENADAS: sección nueva Calculadoras (1RM, discos, calentamiento, back-off, temporizador de cardio y ritmos), lo de Rutinas y ejercicios pasa a Entrenamiento y Movilidad, respiración y yoga van juntas con su propia rueda
 var P248={calc:['rm','discos','cal','bo','int','ritmo'],tres:[{k:'mov',n:'Movilidad',d:'Las rutinas de movilidad que te asigna tu entrenador'},{k:'resp',n:'Respiración',d:'Respiración guiada para el estrés o antes de dormir'},{k:'yoga',n:'Yoga',d:'Sesiones guiadas con voz o a tu ritmo'}]};
+P248.grupos={myr:{t:'Movilidad, respiración y yoga',s:'Elige una de las tres',L:P248.tres,g:'ent'},infx:{t:'Mis informes',s:'Elige cuál quieres ver',L:[{k:'infs',n:'Semanal',d:'Tu semana en una tarjeta para ver y compartir'},{k:'inf',n:'Mensual',d:'Tu evolución del mes para ver y compartir'}],g:'seg'}};
 function p248orden(){try{if(typeof TGR==='undefined')return;var g=function(k){return TGR.filter(function(x){return x[0]===k})[0]},ent=g('ent');if(!ent)return;
  var todas={};TGR.forEach(function(x){x[3].forEach(function(q){if(!todas[q[0]])todas[q[0]]=q})});
  // calculadoras fuera de Entrenamiento, a su propia sección
@@ -9873,15 +9874,18 @@ function p248orden(){try{if(typeof TGR==='undefined')return;var g=function(k){re
  ent[3]=ent[3].filter(function(q){return q[0]!=='mov'&&q[0]!=='resp'&&q[0]!=='myr'});
  ent[3].splice(i<0?ent[3].length:i,0,['myr','MOVILIDAD, RESPIRACIÓN Y YOGA','Tus rutinas de movilidad, respiración guiada y sesiones de yoga']);
  ent[2]='Tests, protocolos, movilidad, respiración, yoga y crear tu sesión';
+ // v249: informe semanal y del mes en una sola entrada
+ var seg=g('seg');if(seg){var j=-1;seg[3].forEach(function(q,n){if(j<0&&(q[0]==='inf'||q[0]==='infs'||q[0]==='infx'))j=n});if(j>-1){seg[3]=seg[3].filter(function(q){return q[0]!=='inf'&&q[0]!=='infs'&&q[0]!=='infx'});seg[3].splice(j,0,['infx','MIS INFORMES','Tu informe de la semana y tu informe del mes'])}}
  ['maq','prot','gen','cmp','mov','resp','myr','yoga'].forEach(function(k){try{P204CAT[k]='ent'}catch(e){}})}catch(e){}}
 // la rueda de las tres, con el mismo estilo que las otras dos
-function p248tres(desde){var L=P248.tres.map(function(x){return {k:x.k,n:x.n,d:x.d,g:''}});
- p126pinta('Movilidad, respiración y yoga','Elige una de las tres',L,'Abrir',function(i){var k=L[i]&&L[i].k;if(!k)return;p126cierra();setTimeout(function(){try{herr(k)}catch(e){}},230)},function(){if(desde)p126her(desde);else p126cierra()})}
+function p248tres(desde,cual){var G=P248.grupos[cual||'myr'],L=G.L.map(function(x){return {k:x.k,n:x.n,d:x.d,g:''}});
+ p126pinta(G.t,G.s,L,'Abrir',function(i){var k=L[i]&&L[i].k;if(!k)return;p126cierra();setTimeout(function(){try{herr(k)}catch(e){}},230)},function(){if(desde)p126her(desde);else p126cierra()})}
 (function(){var k=function(){if(typeof TGR==='undefined'||typeof herr!=='function'||typeof p126her!=='function'||typeof p126pinta!=='function'||typeof P204==='undefined'||typeof p204heroHTML!=='function'){setTimeout(k,400);return}
  p248orden();
  try{P126CI.calc='<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8"/>'}catch(e){}
- try{P124IC.myr='<circle cx="12" cy="5" r="2"/><path d="M12 8v6M6 11l6 3 6-3M8 21l4-7 4 7"/>';P124IC.yoga=P124IC.myr}catch(e){}
- try{HERRN.myr='Movilidad, respiración y yoga';HERRN.yoga='Yoga';HERRN.mov='Movilidad';HERRN.resp='Respiración y yoga'}catch(e){}
+ try{P124IC.myr='<circle cx="12" cy="5" r="2"/><path d="M12 8v6M6 11l6 3 6-3M8 21l4-7 4 7"/>';P124IC.yoga=P124IC.myr;P124IC.infx=P124IC.infs||P124IC.inf}catch(e){}
+ P204CAT.infx='seg';P204FR.infx='Tu informe de la semana y tu informe del mes';
+ try{HERRN.myr='Movilidad, respiración y yoga';HERRN.yoga='Yoga';HERRN.mov='Movilidad';HERRN.infx='Mis informes';HERRN.inf='Mi informe del mes';HERRN.infs='Mi informe semanal';HERRN.resp='Respiración y yoga'}catch(e){}
  P204FR.mov=P204FR.mov||'Las rutinas de movilidad que te asigna tu entrenador';P204FR.resp='Respiración guiada y sesiones de yoga';
  P204FR.myr='Tus rutinas de movilidad, respiración guiada y yoga';P204FR.yoga='Sesiones guiadas con voz o a tu ritmo';
  // en la cabecera de cada calculadora pone Calculadoras en vez de Entrenamiento
@@ -9889,14 +9893,14 @@ function p248tres(desde){var L=P248.tres.map(function(x){return {k:x.k,n:x.n,d:x
  // al elegir Movilidad, respiración y yoga en la rueda se abre la tercera rueda en vez de cerrar
  var oHer=p126her;p126her=function(g){var r=oHer.apply(this,arguments);try{var o=document.getElementById('hr126'),ws=o?o.querySelectorAll('.h126w:not(.sale)'):[],w=ws[ws.length-1];if(!w||!g)return r;var L=g[3];
    var actual=function(){var b=w.querySelector('.p124i.on');return b?+b.getAttribute('data-i'):-1};
-   var elige=function(i){if(L[i]&&L[i][0]==='myr'){try{vib(8)}catch(e){}p248tres(g);return true}return false};
-   w.addEventListener('click',function(e){var i=actual();if(!L[i]||L[i][0]!=='myr')return;var t=e.target;if(t.closest&&t.closest('.p124ab')){if(elige(i)){e.stopImmediatePropagation();e.preventDefault()}return}
+   var elige=function(i){if(L[i]&&P248.grupos[L[i][0]]){try{vib(8)}catch(e){}p248tres(g,L[i][0]);return true}return false};
+   w.addEventListener('click',function(e){var i=actual();if(!L[i]||!P248.grupos[L[i][0]])return;var t=e.target;if(t.closest&&t.closest('.p124ab')){if(elige(i)){e.stopImmediatePropagation();e.preventDefault()}return}
     var l=w.querySelector('.p124l');if(!l||!l.contains(t))return;var y=e.clientY,best=-1,bd=1e9;[].forEach.call(w.querySelectorAll('.p124i'),function(b,j){if(parseFloat(b.style.opacity||'1')<.2)return;var r=(b.firstChild||b).getBoundingClientRect(),d=Math.abs(r.top+r.height/2-y);if(d<bd){bd=d;best=j}});
     if(best===i&&elige(i)){e.stopImmediatePropagation();e.preventDefault()}},true);
    var ab=w.querySelector('.p124ab');if(ab){var oc=ab.onclick;ab.onclick=function(){if(elige(actual()))return;return oc&&oc.apply(this,arguments)}}}catch(e){}return r};
  // las tres herramientas: movilidad y respiración como siempre; yoga entra directo a yoga
  var oH=herr;herr=function(q){
-  if(q==='myr'){if(typeof PRO110!=='undefined'&&PRO110.on&&typeof p126abre==='function'){var ent=TGR.filter(function(x){return x[0]==='ent'})[0];p126abre();setTimeout(function(){p248tres(ent)},60);return}return oH.call(this,'mov')}
+  if(P248.grupos[q]){if(typeof PRO110!=='undefined'&&PRO110.on&&typeof p126abre==='function'){var gr=TGR.filter(function(x){return x[0]===P248.grupos[q].g})[0];p126abre();setTimeout(function(){p248tres(gr,q)},60);return}return oH.call(this,P248.grupos[q].L[0].k)}
   if(q==='yoga'){var r=oH.call(this,'resp');try{if(typeof ygParar==='function')ygParar();yogaAbrir()}catch(e){}return r}
   return oH.apply(this,arguments)};
  // si algún módulo añade herramientas más tarde, se vuelve a ordenar al abrir la rueda
