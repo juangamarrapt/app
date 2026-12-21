@@ -10046,4 +10046,18 @@ var P251CSS=[
  'html.pro110 body .f102g .f102b.kc i svg [fill="#B4463A"]{fill:#B4463A!important}',
  'html.pro110.dk110 body .f102g .f102b.kc i svg [stroke="#FFFFFF"],html.pro110.dk110 body .f102g .f102b.kc i svg [stroke="#fff"],html.pro110.dk110 body .f102g .f102b.kc i svg [stroke="white"]{stroke:#E07A86!important}'
  ].join('\n');document.head.appendChild(st)};p241q(k,5)})();
+// ================= v257 · MÁS FLUIDO EN MÓVILES NORMALES (no cambia nada de lo que se ve)
+// 1) la burbuja de la barra de abajo ya no mide la barra en cada fotograma (eso obligaba al móvil a recalcular toda la página)
+(function(){var k=function(){if(typeof p125pinta!=='function'||typeof P125==='undefined'){setTimeout(k,400);return}
+ var M={w:0,h:0,t:0},mide=function(n){var a=Date.now();if(!M.w||a-M.t>1500){M.w=n.clientWidth;M.h=Math.max(40,n.clientHeight);M.t=a}return M};
+ addEventListener('resize',function(){M.t=0},{passive:true});
+ var ult={w:-1,h:-1};
+ p125pinta=function(){var n=document.querySelector('.nav'),sv=document.getElementById('nv125'),bb=document.getElementById('nb125');if(!n||!sv||!bb)return;var m=mide(n),w=m.w,H=m.h,s=Math.min(28,Math.abs(P125.v)*1.6);
+  if(ult.w!==w||ult.h!==H){ult.w=w;ult.h=H;sv.setAttribute('viewBox','0 0 '+w+' '+H);sv.setAttribute('width',w);sv.setAttribute('height',H);sv.style.setProperty('width',w+'px','important');sv.style.setProperty('height',H+'px','important')}
+  var p=sv.querySelector('path');if(p)p.setAttribute('d',p125path(P125.x,w,s,H));bb.style.transform='translateX('+(P125.x-20).toFixed(1)+'px) scale('+(1+s*.012).toFixed(3)+','+(1-s*.008).toFixed(3)+')'}};p241q(k,5)})();
+// 2) los iconos que ya se revisaron (para pintarlos en granate) no se vuelven a medir
+(function(){var k=function(){if(typeof p189cat2!=='function'){setTimeout(k,400);return}
+ var V=new Map(),o=p189cat2;
+ p189cat2=function(s){try{if(!s||s.hasAttribute('data-p189c')||s.hasAttribute('data-p189'))return;var key=(s.getAttribute('class')||'')+'|'+(s.getAttribute('viewBox')||'')+'|'+(s.getAttribute('width')||'')+'|'+s.innerHTML.length+'|'+s.innerHTML.slice(0,160);
+  if(V.has(key)){if(V.get(key))s.setAttribute('data-p189c','1');return}o(s);if(V.size<3000)V.set(key,s.hasAttribute('data-p189c'))}catch(e){try{o(s)}catch(x){}}}};p241q(k,5)})();
 cargar();
