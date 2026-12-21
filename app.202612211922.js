@@ -10205,6 +10205,8 @@ var P268CSS=[
 
 // ================= v269 · MÁS FLUIDO: barra del modo experto fija desde el principio, vídeo con portada al instante, mensajes al momento, barra de abajo y Menú acompasados
 var P269CSS=[
+// nada se sale por los lados al entrar una pantalla (si no, el móvil recoloca las barras fijas y dan un salto)
+'html,body{overflow-x:clip!important}',
 // la barra de abajo del modo experto vive fuera de la página para que no se mueva mientras entra
 'body:not(.xb157on) #xb157,body:not(:has(#pg-ent.on)) #xb157{display:none!important}',
 '#xb157.n269{animation:q269b .26s ease-out both}@keyframes q269b{from{opacity:0}to{opacity:1}}',
