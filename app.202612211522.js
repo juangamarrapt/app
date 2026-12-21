@@ -10060,4 +10060,11 @@ var P251CSS=[
  var V=new Map(),o=p189cat2;
  p189cat2=function(s){try{if(!s||s.hasAttribute('data-p189c')||s.hasAttribute('data-p189'))return;var key=(s.getAttribute('class')||'')+'|'+(s.getAttribute('viewBox')||'')+'|'+(s.getAttribute('width')||'')+'|'+s.innerHTML.length+'|'+s.innerHTML.slice(0,160);
   if(V.has(key)){if(V.get(key))s.setAttribute('data-p189c','1');return}o(s);if(V.size<3000)V.set(key,s.hasAttribute('data-p189c'))}catch(e){try{o(s)}catch(x){}}}};p241q(k,5)})();
+// v259: si llegan datos nuevos del servidor con el modo simple abierto, la pantalla se repinta con lo que hay de verdad guardado
+(function(){var k=function(){if(typeof frescoSes!=='function'||typeof pintarBase!=='function'||typeof resumen!=='function'){setTimeout(k,400);return}
+ var t=0,rep=function(n){clearTimeout(t);t=setTimeout(function(){try{var o=document.getElementById('rsm');if(!o||!o.classList.contains('on')||typeof RSI==='undefined'||!D||!D.sesiones||!D.sesiones[RSI])return;
+  var a=document.activeElement;if(a&&o.contains(a)&&/INPUT|TEXTAREA/.test(a.tagName)){if((n||0)<40)rep((n||0)+1);return}
+  try{RSCUR=null}catch(e){}resumen(RSI)}catch(e){}},n?1500:250)};
+ var f0=frescoSes;frescoSes=function(){var r=f0.apply(this,arguments);rep(0);return r};
+ var p0=pintarBase;pintarBase=function(){var r=p0.apply(this,arguments);rep(0);return r}};p241q(k,5)})();
 cargar();
