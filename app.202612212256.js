@@ -10349,9 +10349,9 @@ function p273salir(){
   pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg>',
   per:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3.5"/><path d="M5.5 19c1.2-3.2 3.7-4.8 6.5-4.8s5.3 1.6 6.5 4.8"/><circle cx="12" cy="12" r="9.5"/></svg>'};
  // cara del muñeco recortada en un círculo (cabeza y hombros)
- window.p282retrato=function(S){S=S||320;return new Promise(function(res){var s=p198fig(p167st(),{});s=s.replace(/viewBox="[^"]*"/,'viewBox="30 6 140 140"').replace('<svg ','<svg width="'+S+'" height="'+S+'" ');
+ window.p282retrato=function(S){S=S||320;return new Promise(function(res){var s=p198fig(p167st(),{});s=s.replace(/viewBox="[^"]*"/,'viewBox="30 6 140 140"').replace('<svg ','<svg width="'+S+'" height="'+S+'" ').replace(/(<svg[^>]*>)/,'$1<defs><linearGradient id="g282" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4ECE9"/><stop offset="1" stop-color="#DFCAC5"/></linearGradient></defs><rect x="30" y="6" width="140" height="140" fill="url(#g282)"/>');
   var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=c.height=S;var g=c.getContext('2d');g.beginPath();g.arc(S/2,S/2,S/2,0,Math.PI*2);g.clip();
-   var bg=g.createLinearGradient(0,0,0,S);bg.addColorStop(0,'#F4ECE9');bg.addColorStop(1,'#E2CFCB');g.fillStyle=bg;g.fillRect(0,0,S,S);g.drawImage(im,0,0,S,S);res(c.toDataURL('image/png'))};
+   g.drawImage(im,0,0,S,S);res(c.toDataURL('image/png'))};
   im.onerror=function(){res('')};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)})};
  var huella=function(){try{var x=p167st();return JSON.stringify([x.fem,x.piel,x.pelo,x.ojos,x.peinado,x.barba,x.cuerpo,x.top,x.tc,x.acc,x.pecas,x.cara])}catch(e){return ''}};
  // el avatar que habla pasa a ser la cara del muñeco (se rehace solo cuando el muñeco cambia)
