@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="jg-180.png"><link rel="icon" type="image/png" href="jg-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612211720';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612211730';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -12,7 +12,7 @@ function pwaMide(fn,t,ms){try{PWA_T.push([fn,t,ms||0,Date.now()]);PWA_T=PWA_T.sl
 function pwaLlamar0(fn,a,rk,fbt){var t0m=Date.now(),ctl=typeof AbortController!=='undefined'?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},/^(appIA|appVideo|appFoto|subirFoto|appAvatares)$/.test(fn)?150000:60000);
  var bd=JSON.stringify(rk?{fn:fn,a:a,k:rk,fb:fbt||undefined}:{fn:fn,a:a,fb:fbt||undefined});return fetch(PWA_EXEC,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:bd,redirect:'follow',keepalive:bd.length<60000,signal:ctl?ctl.signal:undefined})
   .then(function(res){clearTimeout(tm);if(!res.ok)throw new Error('NetworkError '+res.status);return res.text()},function(){clearTimeout(tm);throw new Error('NetworkError: sin conexión')})
-  .then(function(tx){var j;try{j=JSON.parse(tx)}catch(e){throw new Error('El servidor no ha respondido bien. Inténtalo en un momento.')}pwaMide(fn+(j&&j.tp?' '+JSON.stringify(j.tp):''),Date.now()-t0m,j&&j.ms);if(!j||!j.ok)throw new Error((j&&j.e)||'Error');return j.r})}
+  .then(function(tx){var j;try{j=JSON.parse(tx)}catch(e){throw new Error('El servidor no ha respondido bien. Inténtalo en un momento.')}pwaMide(fn+(j&&j.tp?' '+JSON.stringify(j.tp):''),Date.now()-t0m,j&&j.ms);if(!j||!j.ok)throw new Error((j&&j.e)||'Error');if(j.tkr&&j.tkr!==PWA_Q.t){pwaGuardaT(j.tkr);try{window.T=j.tkr}catch(e){}}return j.r})}
 window.google={script:{get run(){var ok=function(){},ko=function(e){try{console.warn(e)}catch(x){}};var P=new Proxy({},{get:function(_,fn){
  if(fn==='withSuccessHandler')return function(f){ok=f;return P};if(fn==='withFailureHandler')return function(f){ko=f;return P};if(fn==='withUserObject')return function(){return P};
  return function(){var a=[].slice.call(arguments),k1=ok,k2=ko,rk=window.__RK||'';window.__RK='';if(!PWA_Q.u)return;pwaLlamar(String(fn),a,rk).then(function(r){if(fn==='datosApp'&&r&&r.tkNuevo&&r.tkNuevo.t)pwaGuardaT(r.tkNuevo.t);k1(r)},function(e){k2(e)})}}});return P}}};
@@ -2458,10 +2458,10 @@ body.fs97 #pg-ent{padding-top:max(10px,env(safe-area-inset-top))}
 <div class="dos"><button onclick="tAdd(-15)">− 15 s</button><button id="tpb" onclick="tPausa()">PAUSA</button><button onclick="tAdd(15)">+ 15 s</button></div><div class="dos" style="margin-top:8px"><button onclick="tMin()">MINIMIZAR</button><button class="p1" onclick="tStop()">TERMINAR</button></div><div class="small" style="margin-top:10px">Pitará al empezar y en los últimos segundos. Si lo minimizas sigue contando.</div></div></div>
 <div class="mini" id="tmini" onclick="tMax()"><span class="pt"></span><b id="tmn2">1:30</b><span class="small" id="tmn3">descanso</span><button class="pz" onclick="event.stopPropagation();tPausa()" aria-label="Pausar"><svg id="pzi" viewBox="0 0 24 24" width="14" height="14"><rect x="6" y="5" width="4" height="14" rx="1" fill="#000"/><rect x="14" y="5" width="4" height="14" rx="1" fill="#000"/></svg></button></div>
 <div class="modal" id="md"><div class="mbox" id="mb"></div></div>
-<script src="app.202612211720.js"></script><script>
+<script src="app.202612211730.js"></script><script>
 // enlaces de la app instalable (sin Google en medio)
 function urlMia(){return location.origin+location.pathname+'?u='+encodeURIComponent(ID)+'&t='+encodeURIComponent(T)}
-(function(){if(PWA_Q.u&&PWA_Q.t)return;var d=document.createElement('div');d.id='pwaini';
+(function(){if(PWA_Q.u||window.FB)return;var d=document.createElement('div');d.id='pwaini';
  d.innerHTML='<div class="pwi"><img src="jg-192.png" alt=""><b>BIENVENIDO</b><p>Abre el enlace que te mandó tu entrenador por WhatsApp o correo.</p><p class="pws">¿Ya lo tienes copiado? Pégalo aquí:</p><input id="pwain" placeholder="Pega aquí tu enlace" autocomplete="off"><button id="pwabt">ENTRAR</button><div id="pwaerr"></div></div>';
  var st=document.createElement('style');st.textContent='#pwaini{position:fixed;inset:0;z-index:9999;background:radial-gradient(120% 80% at 50% 0%,#06262c,#000 60%);display:flex;align-items:center;justify-content:center;padding:24px;font-family:Montserrat,Arial,sans-serif}.pwi{max-width:360px;width:100%;text-align:center;color:#fff}.pwi img{width:96px;height:96px;border-radius:24px;box-shadow:0 0 40px rgba(0,229,255,.25)}.pwi b{display:block;margin:18px 0 8px;font-size:22px;letter-spacing:2px;color:#00e5ff}.pwi p{color:#bbb;font-size:15px;line-height:1.5;margin:6px 0}.pwi .pws{margin-top:22px;font-size:13px;color:#888}.pwi input{width:100%;box-sizing:border-box;margin-top:8px;padding:14px;border-radius:12px;border:1px solid #2a3a3d;background:#0d1314;color:#fff;font-size:15px}.pwi button{width:100%;margin-top:10px;padding:15px;border:0;border-radius:12px;background:#00e5ff;color:#000;font-weight:900;font-size:16px;letter-spacing:1px;font-family:inherit}#pwaerr{color:#ff8a8a;font-size:13px;margin-top:10px;min-height:18px}';
  document.head.appendChild(st);document.body.appendChild(d);
