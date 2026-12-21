@@ -3548,6 +3548,9 @@ function avFotoLeer(inp){var f=inp.files[0];inp.value='';if(!f)return;var r=$('a
    window.ASPT={piel:o.piel,pelo:o.pelo,ojos:o.ojos,cuerpo:o.cuerpo,peinado:o.peinado,barba:o.barba};vib([10,40,10]);aspPinta();var r3=$('avfr');if(r3)r3.innerHTML='<div class="avfok">¡Listo! Lo he hecho parecido a ti. Ajusta lo que quieras y pulsa GUARDAR.'+(o.gafas?' (Las gafas las tienes en la pestaña de ropa y accesorios.)':'')+'</div>';var p=document.querySelector('#mb .asppw');if(p){p.classList.remove('avfpop');void p.offsetWidth;p.classList.add('avfpop')}})
   .catch(function(e){var r2=$('avfr');if(r2)r2.innerHTML='<div class="avfnt">'+esc(errTxt(e))+'</div>'})};im.onerror=function(){aviso2('No puedo leer esa imagen.')};im.src=rd.result};rd.readAsDataURL(f)}
 // GUÍA DE INICIO más corta (5 pasos) y al día con los iconos nuevos. A quien ya la vio le sale solo la página de novedades.
+// v279 · lo que cada parte hace después de pintar la pantalla de entrenar se apunta en una sola lista (en el mismo orden de siempre)
+var ENTH={despues:[],on:false};function entHook(f){ENTH.despues.push(f);if(ENTH.on||typeof ent!=='function')return;ENTH.on=true;var base=ent;
+ ent=function(){var r=base.apply(this,arguments);for(var j=0;j<ENTH.despues.length;j++){try{ENTH.despues[j].call(this,r)}catch(e){}}return r}}
 var ent_v70=ent;ent=function(){try{if(SES!==null&&MODO!=='C')lista().forEach(function(x){var it=x.it;if(it&&!it.yt&&!it.video){var y=vidApp(it.ej,'MOVX');if(y)it.yt=y}})}catch(e){}return ent_v70.apply(this,arguments)};
 setTimeout(function(){var G=GUIA;if(G.length<6)return;GUIA=[G[0],
  ['Entrena a tu manera','<b>MODO EXPERTO</b>: un ejercicio por pantalla, con vídeo. Si haces la serie tal cual, <b>SERIE HECHA</b>; si no, <b>APUNTAR YO</b>.<br><b>MODO SIMPLE</b>: toda la sesión en una tabla. Ajusta con − y + y marca la sesión entera con el botón dorado.',G[1][2]],
@@ -3653,7 +3656,7 @@ serTip=function(){};
 function accTec(){vib(8);var it=cur();$('mb').innerHTML='<div class="accp c"><button class="accx" onclick="cerrar()" aria-label="Cerrar">×</button><span class="accpi">'+uid(ACCI.vid)+'</span><b>Envía tu técnica</b><p>Graba <b>10-20 segundos</b> de <b>'+esc(it.ej)+'</b> de lado o en diagonal, con todo el cuerpo en la imagen. Tu entrenador te lo corrige y lo verás en MI BIBLIOTECA → TUS VÍDEOS.</p></div><div class="dos"><button class="btn g" onclick="cerrar()">‹ VOLVER</button><label class="btn">ENVIAR VÍDEO<input type="file" accept="video/*" style="display:none" onchange="cerrar();video(this,cur().ej)"></label></div>';$('md').className='modal on'}
 var accRow_v73=accRow;accRow=function(it){var h=accRow_v73(it);h=h.replace(/<label class="accb c"([^>]*)>(<span class="acci">[\s\S]*?<span class="accl">MI TÉCNICA<\/span>)<input[^>]*><\/label>/,'<button class="accb c"$1 onclick="accTec()">$2</button>');if(it&&it.ns>1)h=h.replace('<div class="acc3">','<div class="acc3 cuatro">'+accSerie(it));return h};
 // la fila de iconos va justo encima de tus series; el botón grande antiguo de serie a serie se oculta (sigue ahí por dentro)
-var ent_v73=ent;ent=function(){var r=ent_v73.apply(this,arguments);try{var a=document.querySelector('#pg-ent .acc3'),w=$('serw');if(a&&w&&a.compareDocumentPosition(w)&Node.DOCUMENT_POSITION_PRECEDING)w.parentNode.insertBefore(a,w);var v=document.querySelector('#pg-ent .vmenu');if(v&&!v.classList.contains('v74')){v.classList.add('v74');v.innerHTML=uid(VMI)+'<span>MIS SESIONES</span>'}guiTuto()}catch(e){}return r};
+entHook(function(){var a=document.querySelector('#pg-ent .acc3'),w=$('serw');if(a&&w&&a.compareDocumentPosition(w)&Node.DOCUMENT_POSITION_PRECEDING)w.parentNode.insertBefore(a,w);var v=document.querySelector('#pg-ent .vmenu');if(v&&!v.classList.contains('v74')){v.classList.add('v74');v.innerHTML=uid(VMI)+'<span>MIS SESIONES</span>'}guiTuto()});
 var VMI='<svg viewBox="0 0 28 28" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="vm1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8fbff"/><stop offset="1" stop-color="#00b8d4"/></linearGradient></defs><rect x="9" y="4" width="15" height="11" rx="3" fill="#0d2226" stroke="url(#vm1)" stroke-width="1.6" opacity=".55"/><rect x="6" y="8" width="15" height="11" rx="3" fill="#0d2226" stroke="url(#vm1)" stroke-width="1.6" opacity=".8"/><rect x="3" y="12" width="15" height="11" rx="3" fill="#0f2a2f" stroke="url(#vm1)" stroke-width="1.9"/><path class="vma" d="M12.5 15l-3 2.5 3 2.5" stroke="#e6fdff" stroke-width="1.9"/></svg>';
 // mini tutorial del MODO EXPERTO (se puede quitar y se vuelve a leer en PERFIL → MÁS OPCIONES → MENSAJES DE AYUDA)
 var GUTI=['<svg viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="28" height="22" rx="5" stroke="#2c5a62" stroke-width="2"/><path class="rtk" d="M13 20.5l5 5 9-10" stroke="#59e68c" stroke-width="3"/></svg>','<svg viewBox="0 0 40 40" fill="none" stroke-linecap="round"><circle cx="12" cy="20" r="6" stroke="#ff5a6e" stroke-width="2"/><circle cx="28" cy="20" r="6" stroke="#00e5ff" stroke-width="2"/><circle class="rtp" cx="20" cy="20" r="13" stroke="#ffb020" stroke-width="1.5"/></svg>','<svg viewBox="0 0 40 40" fill="none" stroke-linecap="round"><circle cx="20" cy="22" r="12" stroke="#00e5ff" stroke-width="2.2"/><path class="rtn" d="M20 22v-7M17 6h6" stroke="#b6ffd5" stroke-width="2.4"/></svg>','<svg viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="rtf" d="M8 20h24M26 14l6 6-6 6" stroke="#b880ff" stroke-width="2.4"/><path d="M14 14l-6 6 6 6" stroke="#4f3a7a" stroke-width="2"/></svg>'];
@@ -3741,7 +3744,7 @@ function swBind(){var p=$('pg-ent');if(!p||!document.querySelector('#pg-ent [onc
   var s=dx<0?-1:1;p.style.transition='transform .2s cubic-bezier(.4,0,1,1),opacity .2s';p.style.transform='translate3d('+(s*W)+'px,0,0) rotateY('+(s*-10)+'deg)';p.style.opacity='0';
   setTimeout(function(){p.style.transition='none';p.style.transform='';p.style.opacity='';p.classList.remove('swd');mover(s<0?1:-1)},190)};
  p.ontouchcancel=function(){x0=null;p.style.transform='';p.style.opacity=''}}
-var ent_v80=ent;ent=function(){var r=ent_v80.apply(this,arguments);try{swBind()}catch(e){}return r};
+entHook(function(){swBind()});
 // modo simple: la marca de serie hecha y el botón de completar la sesión, rediseñados
 var CK2='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="ck2" d="M5 12.5l4.4 4.4L19 7.5"/></svg>';
 var resumen_v80=resumen;resumen=function(i){resumen_v80.apply(this,arguments);var o=$('rsm'),s=D.sesiones[i];if(!o||!s)return;
@@ -4225,8 +4228,8 @@ var todasHTML_v95=todasHTML;todasHTML=function(it){if(!it||tipoIt(it)!=='N'||!it
 function apx95(t){var P=String(t||'').split(/\s*·\s*/).map(function(x){var m=/([\d.,]+)\s*kg\s*[×x]\s*(\d+)/i.exec(x);return m?[m[1],m[2]]:null}).filter(Boolean);if(!P.length)return '';var mx=Math.max.apply(null,P.map(function(p){return num(p[0])}))||1;
  return '<div class="apx95"><div class="apx95h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h5v-5h5v-5h5V5h3"/></svg><b>APROXIMACIÓN</b><small>sube poco a poco · no cuenta</small></div><div class="apx95s">'+
   P.map(function(p,i){return (i?'<i class="apx95a"></i>':'')+'<div class="apx95i" style="--h:'+Math.round(35+65*num(p[0])/mx)+'%"><span class="apx95b"></span><b>'+esc(p[0])+'<small>kg</small></b><em>× '+esc(p[1])+'</em></div>'}).join('')+'</div></div>'}
-var ent_v95=ent;ent=function(){var r=ent_v95.apply(this,arguments);try{var pg=$('pg-ent');if(pg){var it=null;try{it=cur()}catch(e){}pg.classList.toggle('tu95on',!!(it&&MODO==='F'&&tipoIt(it)==='N'&&it.ns));
-  pg.querySelectorAll('.sug').forEach(function(s){var b=s.querySelector('b');if(b&&/^APROXIMACI/.test(b.textContent)){var sp=s.querySelector('span');var h=apx95(sp?sp.textContent:s.textContent.replace(b.textContent,''));if(h)s.outerHTML=h}})}}catch(e){}return r};
+entHook(function(){var pg=$('pg-ent');if(pg){var it=null;try{it=cur()}catch(e){}pg.classList.toggle('tu95on',!!(it&&MODO==='F'&&tipoIt(it)==='N'&&it.ns));
+  pg.querySelectorAll('.sug').forEach(function(s){var b=s.querySelector('b');if(b&&/^APROXIMACI/.test(b.textContent)){var sp=s.querySelector('span');var h=apx95(sp?sp.textContent:s.textContent.replace(b.textContent,''));if(h)s.outerHTML=h}})}});
 
 // ================= v95 · PERFIL → MÁS OPCIONES: «Mensajes de ayuda» y «Repetir ¿Cómo estás hoy?» juntos en un desplegable
 (function(){var sub=[],keep=[];PACC.forEach(function(p){if(p[0]==='chk'||p[0]==='ayu')sub.push(p);else keep.push(p)});if(sub.length<2)return;window.PAC95S=sub;PACC.length=0;keep.forEach(function(p){PACC.push(p)});
@@ -5234,8 +5237,8 @@ tu95HTML=function(it){var n=0,p=0;for(var k=0;k<it.ns;k++){if(serieHecha(it.logs
  for(var k2=0;k2<it.ns;k2++)h+=tu95Row(it,k2);
  return h+'</div></div>'};
 // el cronómetro grande: si todas las series descansan lo mismo, solo el grande; si cambia, los pequeños (y el grande se queda solo si también hay tempo)
-var ent_v96=ent;ent=function(){var r=ent_v96.apply(this,arguments);try{var it=cur(),pg=$('pg-ent');if(pg&&it&&MODO==='F'&&tipoIt(it)==='N'&&it.ns){var ig=tu96Igual(it);pg.classList.toggle('tu96dif',!ig);var w=$('crw');if(w)w.style.display=(!ig&&crOps(it).every(function(x){return x.t==='d'}))?'none':'';
-  var g=$('tip_gui'),t=pg.querySelector('.tu95');if(g&&t){var gw=g.parentNode&&g.parentNode.children.length===1?g.parentNode:g;if(t.compareDocumentPosition(gw)&Node.DOCUMENT_POSITION_PRECEDING)t.insertAdjacentElement('afterend',gw)}}}catch(e){}return r};
+entHook(function(){var it=cur(),pg=$('pg-ent');if(pg&&it&&MODO==='F'&&tipoIt(it)==='N'&&it.ns){var ig=tu96Igual(it);pg.classList.toggle('tu96dif',!ig);var w=$('crw');if(w)w.style.display=(!ig&&crOps(it).every(function(x){return x.t==='d'}))?'none':'';
+  var g=$('tip_gui'),t=pg.querySelector('.tu95');if(g&&t){var gw=g.parentNode&&g.parentNode.children.length===1?g.parentNode:g;if(t.compareDocumentPosition(gw)&Node.DOCUMENT_POSITION_PRECEDING)t.insertAdjacentElement('afterend',gw)}}});
 
 // ================= v96 · TECLADO: Enter lo cierra y, en el móvil, un botón LISTO encima del teclado
 (function(){var bt=null,cur=null;var pos=function(){if(!bt)return;var vv=window.visualViewport;var y=vv?vv.offsetTop+vv.height:innerHeight;bt.style.top=(y-50)+'px'};
@@ -5295,14 +5298,14 @@ var resumen_v96=resumen;resumen=function(i){resumen_v96.apply(this,arguments);va
 
 // ================= v97 · MODO EXPERTO a pantalla completa: sin cabecera ni barra de abajo (como el MODO SIMPLE)
 function fs97(){var pg=$('pg-ent'),on=!!(pg&&/\bon\b/.test(pg.className)&&SES!==null&&MODO==='F');if(document.body.classList.contains('fs97')!==on){document.body.classList.toggle('fs97',on);if(on)try{window.scrollTo({top:0})}catch(e){}}}
-var ent_v97=ent;ent=function(){var r=ent_v97.apply(this,arguments);try{fs97()}catch(e){}return r};
+entHook(function(){fs97()});
 var ir_v97=ir;ir=function(){var r=ir_v97.apply(this,arguments);try{fs97()}catch(e){}return r};
 (function(){var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){try{fs97()}catch(e){}},30)}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']})})();
 
 
 // ================= v97 · el cronómetro del descanso va dentro de TUS SERIES (modo experto)
 function crw97(){var w=$('crw'),t=document.querySelector('#pg-ent .tu95 .tu95hd');if(!w||!t)return;var ok=t.querySelector('.tu96ok');if(w.parentNode!==t){if(ok)t.insertBefore(w,ok);else t.appendChild(w)}w.classList.add('crw97')}
-var ent_v97b=ent;ent=function(){var r=ent_v97b.apply(this,arguments);try{crw97()}catch(e){}return r};
+entHook(function(){crw97()});
 var tu95Ref_v97=tu95Ref;tu95Ref=function(){var w=$('crw'),pg=$('pg-ent');if(w&&pg)pg.appendChild(w);var r=tu95Ref_v97.apply(this,arguments);try{crw97()}catch(e){}return r};
 // ================= v97 · MODO SIMPLE: el descanso de cada ejercicio, en pequeño junto a sus series
 var resumen_v97=resumen;resumen=function(i){resumen_v97.apply(this,arguments);var o=$('rsm'),s=D.sesiones[i];if(!o||!s)return;var L=rsItems(s);
@@ -5715,20 +5718,7 @@ function auParar(){var a=AU.a;if(a){a.pause();try{a.currentTime=0}catch(e){}}auS
 var evApuntarF0=evApuntarF;evApuntarF=function(){var r=evApuntarF0.apply(this,arguments);try{var s=$('eat'),f=$('eaf');if(s&&f&&s.value==='IFT3015'&&!document.getElementById('au3015')){var d=document.createElement('div');d.id='au3015';d.className='au3015';
  d.innerHTML='<b>AUDIO DEL TEST</b><small>Campo de 40 metros, en español y con salida a 8 km/h. Cuando le des, sonará aunque cierres esta ventana o te salga otra, y podrás seguir usando la app. Lo controlas con el reproductor que te sale abajo, donde puedes pausarlo, moverlo adelante o atrás, pararlo o quitarlo.</small><button type="button" class="aubt" id="au3015b">'+AUIC.play+'EMPEZAR EL AUDIO</button><a href="'+AUD3015+'" download>Descargar el audio</a>';
  f.insertBefore(d,f.firstChild);document.getElementById('au3015b').onclick=function(e){e.preventDefault();auTog()};if(AU.a)auPinta()}}catch(e){}return r};
-// ================= v277 · CAMBIAR DE PANTALLA EN UN SOLO SITIO: cada módulo apunta aquí lo que tiene que hacer antes y después de ir(p)
-// (antes eran 9 capas de envoltorios aquí encima). El orden es el mismo de siempre: lo último que se apunta, primero antes y último después.
-var IRH={antes:[],despues:[],on:false};
-function irHook(antes,despues){if(antes)IRH.antes.push(antes);if(despues)IRH.despues.push(despues);
- if(IRH.on||typeof ir!=='function')return;IRH.on=true;var base=ir;
- ir=function(p){var A=arguments;for(var i=IRH.antes.length-1;i>=0;i--){try{IRH.antes[i].apply(this,A)}catch(e){}}
-  var r=base.apply(this,A);for(var j=0;j<IRH.despues.length;j++){try{IRH.despues[j].call(this,p,r)}catch(e){}}return r}}
-// ================= v277 · CAMBIAR DE PANTALLA EN UN SOLO SITIO: cada módulo apunta aquí lo que tiene que hacer antes y después de ir(p)
-// (antes eran 9 capas de envoltorios aquí encima). El orden es el mismo de siempre: lo último que se apunta, primero antes y último después.
-var IRH={antes:[],despues:[],on:false};
-function irHook(antes,despues){if(antes)IRH.antes.push(antes);if(despues)IRH.despues.push(despues);
- if(IRH.on||typeof ir!=='function')return;IRH.on=true;var base=ir;
- ir=function(p){var A=arguments;for(var i=IRH.antes.length-1;i>=0;i--){try{IRH.antes[i].apply(this,A)}catch(e){}}
-  var r=base.apply(this,A);for(var j=0;j<IRH.despues.length;j++){try{IRH.despues[j].call(this,p,r)}catch(e){}}return r}}
+// ================= v110 · ESTILO PROFESIONAL «CUADERNO» (activo para todos los clientes desde el 20-12-2026) =================
 // ================= v277 · CAMBIAR DE PANTALLA EN UN SOLO SITIO: cada módulo apunta aquí lo que tiene que hacer antes y después de ir(p)
 // (antes eran 9 capas de envoltorios aquí encima). El orden es el mismo de siempre: lo último que se apunta, primero antes y último después.
 var IRH={antes:[],despues:[],on:false};
@@ -5737,10 +5727,10 @@ function irHook(antes,despues){if(antes)IRH.antes.push(antes);if(despues)IRH.des
  ir=function(p){var A=arguments;for(var i=IRH.antes.length-1;i>=0;i--){try{IRH.antes[i].apply(this,A)}catch(e){}}
   var r=base.apply(this,A);for(var j=0;j<IRH.despues.length;j++){try{IRH.despues[j].call(this,p,r)}catch(e){}}return r}}
 // v278 · PINTAR LA PANTALLA DE ENTRENAR EN UN SOLO SITIO: lo que cada módulo hace después de ent() se apunta aquí, en el mismo orden de antes.
-var ENTH={despues:[],on:false};
-function entHook(f){ENTH.despues.push(f);if(ENTH.on||typeof ent!=='function')return;ENTH.on=true;var base=ent;
- ent=function(){var r=base.apply(this,arguments);for(var j=0;j<ENTH.despues.length;j++){try{ENTH.despues[j].call(this,r)}catch(e){}}return r}}
-// ================= v110 · ESTILO PROFESIONAL «CUADERNO» (activo para todos los clientes desde el 20-12-2026) =================
+// (la lista se crea antes, junto a la pantalla de entrenar; aquí solo se usa la misma)
+var ENTH=window.ENTH||{despues:[],on:false};
+var entHook=window.entHook||function(f){ENTH.despues.push(f);if(ENTH.on||typeof ent!=='function')return;ENTH.on=true;var base=ent;
+ ent=function(){var r=base.apply(this,arguments);for(var j=0;j<ENTH.despues.length;j++){try{ENTH.despues[j].call(this,r)}catch(e){}}return r}};
 // ================= v241 · arranque de una vez: todos los módulos se instalan juntos antes de pintar (sin ver versiones antiguas)
 var P241={q:[],n:0,ok:false};
 function p241q(f,ms){if(P241.ok)return setTimeout(f,ms);P241.q.push({f:f,ms:+ms||0,i:P241.n++})}
