@@ -10124,4 +10124,17 @@ var P251CSS=[
   return Promise.resolve(x.d)};
  if(typeof guardaCola==='function'){var g0=guardaCola;guardaCola=function(q){sube();return g0.apply(this,arguments)}}
  };p241q(k,5)})();
+// v265: al abrir, si hay copia reciente en Firebase se espera como mucho un segundo y medio para pintar ya con ella
+(function(){if(typeof cargar!=='function')return;var c0=cargar;cargar=function(){var p=window.FBVISTA;window.FBVISTA=null;if(p&&p.then){var hecho=false,ir=function(){if(hecho)return;hecho=true;c0()};p.then(ir,ir);setTimeout(ir,2000)}else c0()}})();
+// v266: avisos al instante. Con la app abierta se mira cada 20 segundos si hay mensaje o plan nuevo (una lectura pequeña en Firebase).
+(function(){var k=function(){if(!window.FB||typeof refrescar!=='function'||typeof ID==='undefined'){setTimeout(k,500);return}
+ var K='kt_avt_'+ID,ult=+(localStorage.getItem(K)||0),pend=null;
+ function libre(){try{return !document.querySelector('.modal.on,#md.on,input:focus,textarea:focus,select:focus')}catch(e){return false}}
+ function aplica(tipo){if(!libre()){pend=tipo;return}pend=null;try{if(tipo==='msg'&&document.querySelector('#pg-msg.on')&&typeof msgs==='function')msgs();else refrescar(true)}catch(e){}}
+ function mira(){var st={};try{st=FB.st()}catch(e){}if(document.visibilityState!=='visible'||!navigator.onLine||!st.on||!st.link)return;if(pend)aplica(pend);
+  FB.tk('appMensajes').then(function(t){if(!t)return;var u=JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).user_id;
+   return fetch('https://firestore.googleapis.com/v1/projects/juangamarrapt-app/databases/(default)/documents/aviso/'+u,{headers:{Authorization:'Bearer '+t}}).then(function(r){return r.ok?r.json():null})})
+  .then(function(d){if(!d||!d.fields)return;var tv=+((d.fields.t||{}).integerValue||0);if(!tv||tv<=ult)return;var prim=!ult;ult=tv;try{localStorage.setItem(K,String(tv))}catch(e){}if(!prim)aplica((d.fields.tipo||{}).stringValue||'plan')}).catch(function(){})}
+ setInterval(mira,20000);setTimeout(mira,4000);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(mira,800)});
+ };p241q(k,5)})();
 cargar();

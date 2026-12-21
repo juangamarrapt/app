@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="jg-180.png"><link rel="icon" type="image/png" href="jg-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612211829';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612211833';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -131,6 +131,15 @@ var FB=(function(){
   // el servidor pide la cuenta: se marca y se enseña la pantalla de entrar
   rechazo:function(m){gst({on:1,link:1});if(/no es la de esta app/.test(m)){try{firebase.auth().signOut()}catch(e){}uP=null}pide('entrar')}};
 })();
+// v265: si este móvil no tiene datos recientes, se leen de la copia en Firebase (menos de un segundo) antes de pintar la app
+window.FBVISTA=(function(){try{var st=FB.st(),u=PWA_Q.u;if(!u||!st.on||!st.link||!navigator.onLine)return null;var dt=+(localStorage.getItem('kt_Dt_'+u)||0);
+ if(localStorage.getItem('kt_D_'+u)&&Date.now()-dt<10*60e3)return null;
+ var p=FB.tk('datosApp').then(function(t){if(!t)return;var pl=JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
+  return fetch('https://firestore.googleapis.com/v1/projects/juangamarrapt-app/databases/(default)/documents/vista/'+pl.user_id,{headers:{Authorization:'Bearer '+t}}).then(function(r){return r.ok?r.json():null})})
+ .then(function(d){if(!d||!d.fields)return;var tv=+((d.fields.t||{}).integerValue||0);if(tv<=dt||(d.fields.id||{}).stringValue!==u||typeof DecompressionStream==='undefined')return;
+  var b=atob(d.fields.j.stringValue),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
+  return new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).text().then(function(tx){var o=JSON.parse(tx);if(o&&o.nombre){localStorage.setItem('kt_D_'+u,tx);localStorage.setItem('kt_Dt_'+u,String(tv))}})}).catch(function(){});
+ return Promise.race([p,new Promise(function(ok){setTimeout(ok,1800)})])}catch(e){return null}})();
 function pwaLlamar(fn,a,rk){return FB.tk(fn).then(function(t){return pwaLlamar0(fn,a,rk,t)}).catch(function(e){if(/^CUENTA_REQ/.test(String(e&&e.message||'')))FB.rechazo(String(e.message));throw e})}
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,800;0,900;1,700&display=swap" rel="stylesheet">
@@ -2458,7 +2467,7 @@ body.fs97 #pg-ent{padding-top:max(10px,env(safe-area-inset-top))}
 <div class="dos"><button onclick="tAdd(-15)">− 15 s</button><button id="tpb" onclick="tPausa()">PAUSA</button><button onclick="tAdd(15)">+ 15 s</button></div><div class="dos" style="margin-top:8px"><button onclick="tMin()">MINIMIZAR</button><button class="p1" onclick="tStop()">TERMINAR</button></div><div class="small" style="margin-top:10px">Pitará al empezar y en los últimos segundos. Si lo minimizas sigue contando.</div></div></div>
 <div class="mini" id="tmini" onclick="tMax()"><span class="pt"></span><b id="tmn2">1:30</b><span class="small" id="tmn3">descanso</span><button class="pz" onclick="event.stopPropagation();tPausa()" aria-label="Pausar"><svg id="pzi" viewBox="0 0 24 24" width="14" height="14"><rect x="6" y="5" width="4" height="14" rx="1" fill="#000"/><rect x="14" y="5" width="4" height="14" rx="1" fill="#000"/></svg></button></div>
 <div class="modal" id="md"><div class="mbox" id="mb"></div></div>
-<script src="app.202612211829.js"></script><script>
+<script src="app.202612211833.js"></script><script>
 // enlaces de la app instalable (sin Google en medio)
 function urlMia(){return location.origin+location.pathname+'?u='+encodeURIComponent(ID)+'&t='+encodeURIComponent(T)}
 (function(){if(PWA_Q.u||window.FB)return;var d=document.createElement('div');d.id='pwaini';
