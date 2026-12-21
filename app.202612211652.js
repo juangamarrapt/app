@@ -10067,4 +10067,27 @@ var P251CSS=[
   try{RSCUR=null}catch(e){}resumen(RSI)}catch(e){}},n?1500:250)};
  var f0=frescoSes;frescoSes=function(){var r=f0.apply(this,arguments);rep(0);return r};
  var p0=pintarBase;pintarBase=function(){var r=p0.apply(this,arguments);rep(0);return r}};p241q(k,5)})();
+// v260: guardado rápido. Si el cliente tiene cuenta, las series se dejan primero en Firebase (medio segundo) y luego se copian a las hojas.
+//   Si Firebase no responde, se guarda por el camino de siempre. Si la copia directa falla, el servidor la recoge de Firebase en unos minutos.
+(function(){var k=function(){if(typeof vaciar!=='function'||typeof cola!=='function'||typeof guardaCola!=='function'||!window.FB){setTimeout(k,400);return}
+ var FS='https://firestore.googleapis.com/v1/projects/juangamarrapt-app/databases/(default)/documents/cola',v0=vaciar,fallos=0;
+ function uidDe(t){try{var p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');while(p.length%4)p+='=';return JSON.parse(atob(p)).user_id||''}catch(e){return ''}}
+ function conTiempo(pr,ms){return Promise.race([pr,new Promise(function(_,ko){setTimeout(function(){ko(new Error('NetworkError: tiempo'))},ms)})])}
+ vaciar=function(){var st={};try{st=FB.st()}catch(e){}var q=cola();
+  if(!st.on||!st.link||ENV||!q.length||!navigator.onLine||window.SINLOTE||q[0].f!=='appGuardarSerie'||fallos>2)return v0.apply(this,arguments);
+  ENV=true;var nS=0;while(nS<q.length&&nS<200&&q[nS].f==='appGuardarSerie')nS++;var lote=q.slice(0,nS),x=q[0],ins=nS===q.length&&Date.now()-INSV>45000;if(ins)INSV=Date.now();
+  var lista=lote.map(function(z){var a=(z.a||[]).slice(0,5);while(a.length<5)a.push('');a.push(z.t||Date.now());return a}),rk=x.k?(x.k+'n'+nS.toString(36)).slice(0,40):'',tk='',doc='';
+  conTiempo(FB.tk('appSyncSeries'),6000).then(function(t){tk=t;var uid=uidDe(t);if(!uid)throw new Error('sin cuenta');
+   return conTiempo(fetch(FS,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({fields:{uid:{stringValue:uid},id:{stringValue:String(ID)},l:{stringValue:JSON.stringify(lista)},t:{integerValue:String(Date.now())}}})}),6000)})
+  .then(function(r){if(!r.ok)throw new Error('firestore '+r.status);return r.json()}).then(function(j){doc=j&&j.name||'';fallos=0;
+   // ya está a salvo en Firebase: sale de la cola del móvil
+   var q2=cola();q2.splice(0,nS);guardaCola(q2);ENV=false;pintaOff();
+   // y se copia a las hojas ahora mismo
+   window.__RK=rk;google.script.run.withSuccessHandler(function(r){try{if(r&&r.ins&&r.ins.length)celebrar(r.ins)}catch(e){}
+     if(doc)fetch('https://firestore.googleapis.com/v1/'+doc,{method:'DELETE',headers:{Authorization:'Bearer '+(window.FBT||tk)}}).catch(function(){});
+     if(ins)setTimeout(function(){try{google.script.run.withSuccessHandler(function(L){try{if(L&&L.length)celebrar(L)}catch(e){}}).withFailureHandler(function(){}).appInsNuevas(ID,T)}catch(e){}},400)})
+    .withFailureHandler(function(){}).appSyncSeries(ID,T,lista,false);
+   setTimeout(vaciar,50)})
+  .catch(function(){fallos++;ENV=false;v0()})};
+ };p241q(k,5)})();
 cargar();

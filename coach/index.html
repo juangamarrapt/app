@@ -519,14 +519,17 @@ function tCue(){var id=ST.c.id;$('cn').innerHTML='<div class="card" style="color
  (CUE?Promise.resolve(CUE):api('appAdmCuentas')).then(function(L){CUE=L;if(ST.tab!=='cue'||!ST.c||ST.c.id!==id)return;pintaCue()}).catch(function(e){$('cn').innerHTML='<div class="card">'+esc(e.message)+'</div>'})}
 function pintaCue(){var id=ST.c.id,x=(CUE||[]).filter(function(c){return c.id===id})[0]||{activo:0,cuenta:null},k=x.cuenta,h='<div class="card">';
  h+='<b style="display:block;margin-bottom:6px">CUENTA DE LA APP</b>';
- if(k)h+='<div>Tiene cuenta creada con <b>'+esc(k.metodo)+'</b></div><div style="color:var(--mu);margin-top:4px">'+esc(k.email)+' · desde '+esc(k.fecha||'')+'</div><div style="color:var(--mu);margin-top:8px">Su enlace solo ya no abre la app. Para entrar necesita su cuenta.</div>';
- else if(x.activo)h+='<div>Activada, pero todavía no ha creado la cuenta.</div><div style="color:var(--mu);margin-top:8px">La próxima vez que abra la app con su enlace le saldrá la pantalla para crearla.</div>';
- else h+='<div>Sin activar. Entra solo con su enlace, como hasta ahora.</div>';
+ h+='<div style="color:var(--mu);margin-bottom:8px">Correo en tu hoja CLIENTES: <b style="color:inherit">'+(x.correo?esc(x.correo):'sin poner')+'</b></div>';
+ if(k)h+='<div>Tiene cuenta con <b>'+esc(k.metodo)+'</b></div><div style="color:var(--mu);margin-top:4px">'+esc(k.email)+' · desde '+esc(k.fecha||'')+'</div><div style="color:var(--mu);margin-top:8px">Entra con su correo desde la app. Su enlace solo ya no la abre.</div>';
+ else if(x.activo)h+='<div>Activada con su enlace, pero todavía no ha entrado con su cuenta.</div>';
+ else h+='<div>Todavía sin cuenta. Si tiene el correo puesto, puede entrar en la app con él cuando quiera, o mándale la invitación.</div>';
  h+='</div>';
- if(!k)h+='<button class="btn" onclick="cueAct('+(x.activo?0:1)+')">'+(x.activo?'DESACTIVAR LA CUENTA':'ACTIVAR LA CUENTA PARA ESTE CLIENTE')+'</button>';
- if(k)h+='<button class="btn" onclick="cueQuitar()">QUITAR SU CUENTA (PODRÁ CREAR OTRA CON SU ENLACE)</button>';
+ if(x.correo)h+='<button class="btn" onclick="cueInv()">'+(k?'MANDARLE EL CORREO PARA CAMBIAR SU CONTRASEÑA':'MANDARLE LA INVITACIÓN PARA CREAR SU CONTRASEÑA')+'</button>';
+ if(!k)h+='<button class="btn" onclick="cueAct('+(x.activo?0:1)+')">'+(x.activo?'QUE SIGA ENTRANDO SOLO CON SU ENLACE':'PEDIRLE LA CUENTA AL ABRIR SU ENLACE')+'</button>';
+ if(k)h+='<button class="btn" onclick="cueQuitar()">QUITAR SU CUENTA (PODRÁ VOLVER A ENTRAR CON SU CORREO)</button>';
  h+='<button class="btn" onclick="cueEnlace()">DARLE UN ENLACE NUEVO</button><div id="cuel"></div>';
  $('cn').innerHTML=h}
+function cueInv(){if(!confirm('¿Mandarle el correo para crear su contraseña?'))return;api('appAdmCuentaInvitar',ST.c.id).then(function(r){CUE=r.cuentas;pintaCue();toast('Correo mandado a '+r.email)}).catch(function(e){toast(e.message)})}
 function cueAct(on){if(!on&&!confirm('¿Desactivar? Volverá a entrar solo con su enlace.'))return;api('appAdmCuentaActivar',ST.c.id,!!on).then(function(L){CUE=L;pintaCue();toast(on?'Activada. Le pedirá crear la cuenta al abrir la app':'Desactivada')}).catch(function(e){toast(e.message)})}
 function cueQuitar(){if(!confirm('¿Quitar su cuenta? Con su enlace podrá crear una nueva.'))return;api('appAdmCuentaQuitar',ST.c.id).then(function(L){CUE=L;pintaCue();toast('Cuenta quitada')}).catch(function(e){toast(e.message)})}
 function cueEnlace(){if(!confirm('¿Crear un enlace nuevo? El enlace que tiene ahora deja de valer y, si tenía cuenta, se le quita para que cree otra con el nuevo.'))return;

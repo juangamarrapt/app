@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#000000"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="JuanGamarraPT"><link rel="apple-touch-icon" href="jg-180.png"><link rel="icon" type="image/png" href="jg-192.png"><title>JuanGamarraPT</title>
 <script>
 // App instalable: la app vive en esta web y pide los datos a Google Sheets por internet
-var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612211634';
+var PWA_EXEC='https://script.google.com/macros/s/AKfycbx8nazGEL1mNHPzSUfO3vhAKuGP8zh8rxMdTN98NPa_iW1f2mwdw7trTqriI7dk6Z_JuA/exec',PWA_V='202612211652';
 var PWA_Q=(function(){var q={},g={};try{new URLSearchParams(location.search).forEach(function(v,k){q[k]=v})}catch(e){}
  try{g=JSON.parse(localStorage.getItem('kt_pwa')||'{}')||{}}catch(e){}
  if(q.u&&q.t&&(g.u!==q.u||g.t!==q.t)){g={u:q.u,t:q.t};try{localStorage.setItem('kt_pwa',JSON.stringify(g))}catch(e){}}
@@ -15,7 +15,7 @@ function pwaLlamar0(fn,a,rk,fbt){var t0m=Date.now(),ctl=typeof AbortController!=
   .then(function(tx){var j;try{j=JSON.parse(tx)}catch(e){throw new Error('El servidor no ha respondido bien. Inténtalo en un momento.')}pwaMide(fn+(j&&j.tp?' '+JSON.stringify(j.tp):''),Date.now()-t0m,j&&j.ms);if(!j||!j.ok)throw new Error((j&&j.e)||'Error');return j.r})}
 window.google={script:{get run(){var ok=function(){},ko=function(e){try{console.warn(e)}catch(x){}};var P=new Proxy({},{get:function(_,fn){
  if(fn==='withSuccessHandler')return function(f){ok=f;return P};if(fn==='withFailureHandler')return function(f){ko=f;return P};if(fn==='withUserObject')return function(){return P};
- return function(){var a=[].slice.call(arguments),k1=ok,k2=ko,rk=window.__RK||'';window.__RK='';if(!PWA_Q.u||!PWA_Q.t)return;pwaLlamar(String(fn),a,rk).then(function(r){if(fn==='datosApp'&&r&&r.tkNuevo&&r.tkNuevo.t)pwaGuardaT(r.tkNuevo.t);k1(r)},function(e){k2(e)})}}});return P}}};
+ return function(){var a=[].slice.call(arguments),k1=ok,k2=ko,rk=window.__RK||'';window.__RK='';if(!PWA_Q.u)return;pwaLlamar(String(fn),a,rk).then(function(r){if(fn==='datosApp'&&r&&r.tkNuevo&&r.tkNuevo.t)pwaGuardaT(r.tkNuevo.t);k1(r)},function(e){k2(e)})}}});return P}}};
 if(/[?&]diag=1/.test(location.search))window.pwaDiag=function(){var d=document.getElementById('pwadiag');if(!d){if(!document.body)return;d=document.createElement('pre');d.id='pwadiag';d.style.cssText='position:fixed;left:6px;bottom:90px;z-index:99999;max-width:94vw;max-height:40vh;overflow:auto;margin:0;padding:8px 10px;background:rgba(0,0,0,.82);color:#9f9;font:11px/1.35 monospace;border-radius:10px;pointer-events:none';document.body.appendChild(d)}d.textContent='llamada | total | servidor\n'+PWA_T.slice(-14).map(function(x){return x[0]+' | '+x[1]+' ms | '+x[2]+' ms'}).join('\n')};
 if(window.pwaDiag)setInterval(function(){try{pwaDiag()}catch(e){}},2000);
 if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
@@ -62,40 +62,39 @@ var FB_CFG={apiKey:'AIzaSyA6MNBUz8O-KaW3D0WYa4ZRy6cp_FafIMc',authDomain:'juangam
 var FB=(function(){
  var K='kt_fb_'+(PWA_Q.u||''),st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
  function gst(o){for(var k in o)st[k]=o[k];try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
- var LIBRE={appCuentaEstado:1,appVincularCuenta:1,appErrorApp:1,appFbServidor:1};
+ var LIBRE={appCuentaEstado:1,appVincularCuenta:1,appErrorApp:1,appFbServidor:1,appEntrarCorreo:1,appInvitacion:1};
  var sdk=null,uP=null,espera=null,abierto=false,modo='crear';
  function carga(){if(sdk)return sdk;sdk=new Promise(function(ok,ko){var n=0,L=['https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js','https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js'];
   (function sig(){if(n>=L.length){try{if(!firebase.apps.length)firebase.initializeApp(FB_CFG);var a=firebase.auth();a.languageCode='es';ok(a)}catch(e){sdk=null;ko(e)}return}
    var x=document.createElement('script');x.src=L[n++];x.onload=sig;x.onerror=function(){sdk=null;ko(new Error('NetworkError: sin conexión'))};document.head.appendChild(x)})()});return sdk}
  function usuario(){if(uP)return uP;uP=carga().then(function(a){return new Promise(function(ok){var u=a.onAuthStateChanged(function(us){u();ok(us)})})}).catch(function(){uP=null;return null});return uP}
  // el token que acompaña a cada petición
- function tk(fn){if(!st.on||LIBRE[fn]||!PWA_Q.u)return Promise.resolve('');
+ function tk(fn){if(LIBRE[fn]||!PWA_Q.u||(!st.on&&PWA_Q.t))return Promise.resolve('');
   return usuario().then(function(u){if(u)return u.getIdToken().then(function(t){window.FBT=t;return t},function(){return window.FBT||''});
-   if(!navigator.onLine&&!sdk)return '';return pide(st.link?'entrar':'crear')})}
- function pide(m){if(!espera){var ok;espera=new Promise(function(r){ok=r});espera.ok=ok}if(!abierto)abre(m||(st.link?'entrar':'crear'));return espera}
+   if(!navigator.onLine&&!sdk)return '';return pide('entrar')})}
+ function pide(m){if(!espera){var ok;espera=new Promise(function(r){ok=r});espera.ok=ok}if(!abierto)abre(m==='correo'?'correo':'entrar');return espera}
  function listo(t){abierto=false;var o=document.getElementById('fbx');if(o){o.classList.remove('on');setTimeout(function(){try{o.remove()}catch(e){}},50)}window.FBT=t;if(espera){var e=espera;espera=null;e.ok(t)}}
  function esc(x){return String(x||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  var G='<svg data-p189="1" data-p189c="1" class="fbgl" width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
  var OJO='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
  function abre(m){modo=m;abierto=true;var o=document.getElementById('fbx');if(!o){o=document.createElement('div');o.id='fbx';o.setAttribute('data-p110no','1');o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');(document.body||document.documentElement).appendChild(o)}
   var dk=false;try{dk=localStorage.getItem('kt_tema110')==='oscuro'}catch(e){}o.className=dk?'dk':'';pinta();void o.offsetWidth;o.classList.add('on')}
- function pinta(msg,ok){var o=document.getElementById('fbx');if(!o)return;var cr=modo==='crear',re=modo==='olvido';
+ function pinta(msg,ok){var o=document.getElementById('fbx');if(!o)return;var re=modo==='correo';
   o.innerHTML='<div class="fbw"><div class="fbpaso"><div class="fbm">JuanGamarraPT</div>'+
-   (re?'<h1>Cambia tu contraseña</h1><p class="fbs">Escribe tu correo y te mando un enlace para poner una contraseña nueva.</p>':
-    cr?'<h1>Crea tu cuenta</h1><p class="fbs">Así tu app es solo tuya y nadie más puede entrar con tu enlace. Solo lo tienes que hacer esta vez.</p>':
-    '<h1>Entra en tu app</h1><p class="fbs">Entra con la misma cuenta con la que la creaste.'+(st.em?' Era '+esc(st.em)+'.':'')+'</p>')+
+   (re?'<h1>Crea tu contraseña</h1><p class="fbs">Escribe el correo que me diste y te mando un enlace para crear tu contraseña. Te sirve también si la has olvidado.</p>':
+    '<h1>Entra en tu app</h1><p class="fbs">Entra con el correo que me diste. Si es de Gmail, lo más rápido es Continuar con Google.</p>')+
    '<div class="fbc">'+(re?'':'<button class="fbg" id="fbgo" type="button">'+G+'<span>Continuar con Google</span></button><div class="fbo">o con tu correo</div>')+
-   '<label for="fbem">Correo</label><input id="fbem" type="email" autocomplete="'+(cr?'email':'username')+'" inputmode="email" autocapitalize="off" spellcheck="false">'+
-   (re?'':'<label for="fbpw">Contraseña</label><div class="fbpw"><input id="fbpw" type="password" autocomplete="'+(cr?'new-password':'current-password')+'" placeholder="'+(cr?'Mínimo 6 caracteres':'')+'"><button class="fbver" id="fbver" type="button" aria-label="Ver la contraseña">'+OJO+'</button></div>')+
+   '<label for="fbem">Correo</label><input id="fbem" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false">'+
+   (re?'':'<label for="fbpw">Contraseña</label><div class="fbpw"><input id="fbpw" type="password" autocomplete="current-password"><button class="fbver" id="fbver" type="button" aria-label="Ver la contraseña">'+OJO+'</button></div>')+
    '<div class="fbe'+(ok?' ok':'')+'" id="fbe" role="status">'+esc(msg||'')+'</div>'+
-   '<button class="fbb" id="fbok" type="button">'+(re?'Mandarme el enlace':cr?'Crear mi cuenta':'Entrar')+'</button></div>'+
-   (re?'<button class="fbl" id="fbv" type="button">Volver</button>':cr?'<button class="fbl" id="fbv" type="button">Ya tengo cuenta, entrar</button>':'<button class="fbl" id="fbol" type="button">He olvidado mi contraseña</button>'+(st.link?'':'<button class="fbl" id="fbv" type="button">Todavía no tengo cuenta</button>'))+
+   '<button class="fbb" id="fbok" type="button">'+(re?'Mandarme el enlace':'Entrar')+'</button></div>'+
+   (re?'<button class="fbl" id="fbv" type="button">Volver</button>':'<button class="fbl" id="fbol" type="button">Es mi primera vez o he olvidado la contraseña</button>')+
    '<div class="fbn">Si tienes cualquier problema para entrar, escríbeme y lo vemos.</div></div></div>';
   var $=function(i){return document.getElementById(i)},em=$('fbem');try{if(st.mail)em.value=st.mail}catch(e){}
   if($('fbgo'))$('fbgo').onclick=google;$('fbok').onclick=correo;
   if($('fbver'))$('fbver').onclick=function(){var p=$('fbpw');p.type=p.type==='password'?'text':'password'};
-  if($('fbv'))$('fbv').onclick=function(){modo=re?'entrar':(cr?'entrar':'crear');pinta()};
-  if($('fbol'))$('fbol').onclick=function(){modo='olvido';pinta()};
+  if($('fbv'))$('fbv').onclick=function(){modo='entrar';pinta()};
+  if($('fbol'))$('fbol').onclick=function(){modo='correo';pinta()};
   [em,$('fbpw')].forEach(function(x){if(x)x.addEventListener('keydown',function(e){if(e.key==='Enter')correo()})})}
  function err(e){var c=String(e&&e.code||''),m=String(e&&e.message||e||'');
   if(/popup-closed|cancelled-popup|user-cancelled/.test(c))return '';
@@ -109,24 +108,26 @@ var FB=(function(){
   m=m.replace(/^Error:\s*/,'').replace(/^CUENTA_[A-Z]+:\s*/,'');return m&&m.length<200&&!/firebase|auth\//i.test(m)?m:'No ha podido ser. Vuelve a intentarlo.'}
  function ocupa(on,b){['fbok','fbgo'].forEach(function(i){var x=document.getElementById(i);if(x)x.disabled=on});var x=document.getElementById(b);if(x&&on){x.dataset.t=x.innerHTML;x.innerHTML='<i class="fbsp"></i>'}else if(x&&x.dataset.t){x.innerHTML=x.dataset.t}}
  // con la cuenta ya dentro, se une a este cliente en el servidor
- function une(u,b){return u.getIdToken().then(function(t){return pwaLlamar0('appVincularCuenta',[PWA_Q.u,PWA_Q.t,t]).then(function(){gst({link:1,em:''});listo(t)})}).catch(function(e){ocupa(false,b);var m=String(e&&e.message||e);
-   if(/CUENTA_OTRA|de otra persona/.test(m)){try{firebase.auth().signOut()}catch(x){}uP=null}pinta(err(e))})}
+ function une(u,b){var t0='';return u.getIdToken().then(function(t){t0=t;return pwaLlamar0('appEntrarCorreo',[t]).then(function(r){
+    if(r&&r.id&&r.id!==PWA_Q.u){try{localStorage.setItem('kt_fb_'+r.id,JSON.stringify({on:1,link:1}));localStorage.setItem('kt_pwa',JSON.stringify({u:r.id,t:''}))}catch(e){}window.FBT=t;location.replace(location.pathname);return new Promise(function(){})}
+    gst({on:1,link:1,em:''});listo(t)},function(e){if(PWA_Q.t&&/no está en mi lista|créala desde el correo/.test(String(e&&e.message||e)))return pwaLlamar0('appVincularCuenta',[PWA_Q.u,PWA_Q.t,t]).then(function(){gst({on:1,link:1,em:''});listo(t)});throw e})})
+  .catch(function(e){ocupa(false,b);try{firebase.auth().signOut()}catch(x){}uP=null;pinta(err(e))})}
  function google(){ocupa(true,'fbgo');carga().then(function(a){var p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
    return a.signInWithPopup(p).catch(function(e){if(/popup-blocked|operation-not-supported|web-storage/.test(String(e&&e.code))){try{sessionStorage.setItem('kt_fbred','1')}catch(x){}return a.signInWithRedirect(p)}throw e})}).then(function(r){if(r&&r.user){uP=Promise.resolve(r.user);return une(r.user,'fbgo')}}).catch(function(e){ocupa(false,'fbgo');var m=err(e);if(m)pinta(m)})}
- function correo(){var em=(document.getElementById('fbem').value||'').trim(),pw=document.getElementById('fbpw')?document.getElementById('fbpw').value:'',e0=document.getElementById('fbe');
+ function correo(){var em=(document.getElementById('fbem').value||'').trim().toLowerCase(),pw=document.getElementById('fbpw')?document.getElementById('fbpw').value:'',e0=document.getElementById('fbe');
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){e0.className='fbe';e0.textContent='Escribe tu correo.';return}gst({mail:em});
-  if(modo==='olvido'){ocupa(true,'fbok');carga().then(function(a){return a.sendPasswordResetEmail(em)}).then(function(){modo='entrar';pinta('Te he mandado un correo para cambiar la contraseña. Si no lo ves, mira en la carpeta de spam.',1)}).catch(function(e){ocupa(false,'fbok');pinta(err(e))});return}
-  if(pw.length<6){e0.className='fbe';e0.textContent='La contraseña tiene que tener al menos 6 caracteres.';return}
-  ocupa(true,'fbok');carga().then(function(a){return modo==='crear'?a.createUserWithEmailAndPassword(em,pw):a.signInWithEmailAndPassword(em,pw)}).then(function(r){uP=Promise.resolve(r.user);return une(r.user,'fbok')}).catch(function(e){ocupa(false,'fbok');pinta(err(e))})}
+  if(modo==='correo'){ocupa(true,'fbok');pwaLlamar0('appInvitacion',[em]).then(function(){modo='entrar';pinta('Listo. Si ese correo está en mi lista, te llega en un momento un enlace para crear tu contraseña. Mira también en spam.',1)}).catch(function(e){ocupa(false,'fbok');pinta(err(e))});return}
+  if(!pw){e0.className='fbe';e0.textContent='Escribe tu contraseña.';return}
+  ocupa(true,'fbok');carga().then(function(a){return a.signInWithEmailAndPassword(em,pw)}).then(function(r){uP=Promise.resolve(r.user);return une(r.user,'fbok')}).catch(function(e){ocupa(false,'fbok');pinta(err(e))})}
  // al volver de entrar con Google por redirección
- try{if(sessionStorage.getItem('kt_fbred')){sessionStorage.removeItem('kt_fbred');carga().then(function(a){return a.getRedirectResult()}).then(function(r){if(r&&r.user){uP=Promise.resolve(r.user);pide(st.link?'entrar':'crear');setTimeout(function(){une(r.user,'fbgo')},300)}}).catch(function(e){pide();setTimeout(function(){pinta(err(e))},300)})}}catch(e){}
+ try{if(sessionStorage.getItem('kt_fbred')){sessionStorage.removeItem('kt_fbred');carga().then(function(a){return a.getRedirectResult()}).then(function(r){if(r&&r.user){uP=Promise.resolve(r.user);pide('entrar');setTimeout(function(){une(r.user,'fbgo')},300)}}).catch(function(e){pide();setTimeout(function(){pinta(err(e))},300)})}}catch(e){}
  // al abrir, se pregunta (sin parar la app) si este cliente ya usa cuenta
  function estado(){if(!PWA_Q.u||!PWA_Q.t||!navigator.onLine)return;if(!st.on&&st.chk&&Date.now()-st.chk<6*3600e3)return;
   pwaLlamar0('appCuentaEstado',[PWA_Q.u,PWA_Q.t]).then(function(r){if(!r)return;gst({on:r.activo?1:0,link:r.cuenta?1:0,em:r.cuenta?r.cuenta.email:'',chk:Date.now()});
-   if(r.activo)usuario().then(function(u){if(!u)pide(r.cuenta?'entrar':'crear');else if(!r.cuenta)une(u,'fbok')})}).catch(function(){})}
- setTimeout(estado,1200);
+   if(r.activo)usuario().then(function(u){if(!u)pide('entrar');else if(!r.cuenta)une(u,'fbok')})}).catch(function(){})}
+ if(!PWA_Q.u)setTimeout(function(){pide('entrar');usuario().then(function(u){if(u)une(u,'fbok')})},0);else if(PWA_Q.t)setTimeout(estado,1200);
  return {tk:tk,pide:pide,gst:gst,st:function(){return st},
-  salir:function(){return carga().then(function(a){return a.signOut()}).then(function(){uP=null;window.FBT='';pide('entrar')})},
+  salir:function(){return carga().then(function(a){return a.signOut()}).then(function(){uP=null;window.FBT='';try{localStorage.removeItem('kt_pwa')}catch(e){}location.replace(location.pathname)})},
   // el servidor pide la cuenta: se marca y se enseña la pantalla de entrar
   rechazo:function(m){gst({on:1,link:1});if(/no es la de esta app/.test(m)){try{firebase.auth().signOut()}catch(e){}uP=null}pide('entrar')}};
 })();
@@ -2457,7 +2458,7 @@ body.fs97 #pg-ent{padding-top:max(10px,env(safe-area-inset-top))}
 <div class="dos"><button onclick="tAdd(-15)">− 15 s</button><button id="tpb" onclick="tPausa()">PAUSA</button><button onclick="tAdd(15)">+ 15 s</button></div><div class="dos" style="margin-top:8px"><button onclick="tMin()">MINIMIZAR</button><button class="p1" onclick="tStop()">TERMINAR</button></div><div class="small" style="margin-top:10px">Pitará al empezar y en los últimos segundos. Si lo minimizas sigue contando.</div></div></div>
 <div class="mini" id="tmini" onclick="tMax()"><span class="pt"></span><b id="tmn2">1:30</b><span class="small" id="tmn3">descanso</span><button class="pz" onclick="event.stopPropagation();tPausa()" aria-label="Pausar"><svg id="pzi" viewBox="0 0 24 24" width="14" height="14"><rect x="6" y="5" width="4" height="14" rx="1" fill="#000"/><rect x="14" y="5" width="4" height="14" rx="1" fill="#000"/></svg></button></div>
 <div class="modal" id="md"><div class="mbox" id="mb"></div></div>
-<script src="app.202612211634.js"></script><script>
+<script src="app.202612211652.js"></script><script>
 // enlaces de la app instalable (sin Google en medio)
 function urlMia(){return location.origin+location.pathname+'?u='+encodeURIComponent(ID)+'&t='+encodeURIComponent(T)}
 (function(){if(PWA_Q.u&&PWA_Q.t)return;var d=document.createElement('div');d.id='pwaini';
