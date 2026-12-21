@@ -10239,4 +10239,18 @@ function p269vid(root){try{var L=root.querySelectorAll?root.querySelectorAll('if
  // 4) burbuja granate de la barra de abajo: un poco más pausada para llegar a la vez que la página
  if(typeof p125anim==='function'){p125anim=function(){var k2=function(){P125.v+=(P125.t-P125.x)*.11;P125.v*=.68;P125.x+=P125.v;p125pinta();if(Math.abs(P125.t-P125.x)>.3||Math.abs(P125.v)>.3)P125.raf=requestAnimationFrame(k2);else{P125.x=P125.t;P125.v=0;p125pinta();P125.raf=0}};if(!P125.raf)P125.raf=requestAnimationFrame(k2)}}
  };p241q(k,5)})();
+
+// ================= v273 · CERRAR SESIÓN (en Ajustes): para entrar con otra cuenta en el mismo móvil
+function p273salir(){var q=[];try{q=cola()}catch(e){}
+ if(q&&q.length){try{aviso('<b>Espera un momento</b><br>Aún hay '+q.length+(q.length===1?' cambio':' cambios')+' sin enviar. Conéctate a internet y vuelve a intentarlo cuando se hayan guardado.')}catch(e){}return}
+ if(!confirm('¿Cerrar sesión en este móvil?\n\nTus datos se quedan guardados. Para volver a entrar, usa tu cuenta de Google o tu correo y contraseña.'))return;
+ try{vib(10)}catch(e){}
+ try{var id=String(typeof ID!=='undefined'?ID:''),borra=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k)continue;if((id&&k.indexOf(id)>-1)||/^kt_sw/.test(k)||k==='kt_pwa')borra.push(k)}borra.forEach(function(k){try{localStorage.removeItem(k)}catch(e){}})}catch(e){}
+ try{if(window.caches)caches.delete('jgpt-fotos')}catch(e){}
+ if(window.FB&&FB.salir){FB.salir().catch(function(){location.replace(location.pathname)})}else location.replace(location.pathname)}
+(function(){var k=function(){if(typeof ajPinta!=='function'||typeof ID==='undefined'){setTimeout(k,500);return}
+ if(!document.getElementById('p273css')){var st=document.createElement('style');st.id='p273css';st.textContent='.s273{margin:18px 0 4px;padding-top:14px;border-top:1px solid rgba(23,25,26,.1)}html.dk110 .s273{border-top-color:rgba(255,255,255,.1)}.s273 small{display:block;margin:0 0 10px;font:500 13px/1.4 "DM Sans",sans-serif;color:#6d6567}html.dk110 .s273 small{color:#a99ea0}.s273 button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;border-radius:99px;border:1px solid rgba(107,26,37,.35);color:#6B1A25;font:600 15px "DM Sans",sans-serif;cursor:pointer}html.dk110 .s273 button{border-color:rgba(224,122,134,.4);color:#E07A86}.s273 button:active{transform:scale(.98)}.s273 svg{width:18px;height:18px}';document.head.appendChild(st)}
+ var oa=ajPinta;ajPinta=function(){var h=oa.apply(this,arguments);if(!window.FB)return h;var nom='';try{nom=String(D&&D.nombre||'')}catch(e){}
+  return h+'<div class="s273"><small>Has entrado como '+esc(nom||'este cliente')+'. Si quieres entrar con otra cuenta en este móvil, cierra la sesión.</small><button type="button" onclick="p273salir()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/></svg>Cerrar sesión</button></div>'}
+ };p241q(k,5)})();
 cargar();
