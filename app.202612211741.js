@@ -10077,9 +10077,9 @@ var P251CSS=[
   if(!st.on||!st.link||ENV||!q.length||!navigator.onLine||window.SINLOTE||q[0].f!=='appGuardarSerie'||fallos>2)return v0.apply(this,arguments);
   ENV=true;var nS=0;while(nS<q.length&&nS<200&&q[nS].f==='appGuardarSerie')nS++;var lote=q.slice(0,nS),x=q[0],ins=nS===q.length&&Date.now()-INSV>45000;if(ins)INSV=Date.now();
   var lista=lote.map(function(z){var a=(z.a||[]).slice(0,5);while(a.length<5)a.push('');a.push(z.t||Date.now());return a}),rk=x.k?(x.k+'n'+nS.toString(36)).slice(0,40):'',tk='',doc='';
-  conTiempo(FB.tk('appSyncSeries'),6000).then(function(t){tk=t;var uid=uidDe(t);if(!uid)throw new Error('sin cuenta');
+  var t0f=Date.now();conTiempo(FB.tk('appSyncSeries'),6000).then(function(t){tk=t;var uid=uidDe(t);if(!uid)throw new Error('sin cuenta');
    return conTiempo(fetch(FS,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({fields:{uid:{stringValue:uid},id:{stringValue:String(ID)},l:{stringValue:JSON.stringify(lista)},t:{integerValue:String(Date.now())}}})}),6000)})
-  .then(function(r){if(!r.ok)throw new Error('firestore '+r.status);return r.json()}).then(function(j){doc=j&&j.name||'';fallos=0;
+  .then(function(r){if(!r.ok)return r.text().then(function(x){throw new Error('firestore '+r.status+' '+x.slice(0,150))});return r.json()}).then(function(j){doc=j&&j.name||'';fallos=0;try{pwaMide('firestore',Date.now()-t0f,0);localStorage.setItem('kt_fsok',String(+(localStorage.getItem('kt_fsok')||0)+1))}catch(x){}
    // ya está a salvo en Firebase: sale de la cola del móvil
    var q2=cola();q2.splice(0,nS);guardaCola(q2);ENV=false;pintaOff();
    // y se copia a las hojas ahora mismo
@@ -10088,6 +10088,6 @@ var P251CSS=[
      if(ins)setTimeout(function(){try{google.script.run.withSuccessHandler(function(L){try{if(L&&L.length)celebrar(L)}catch(e){}}).withFailureHandler(function(){}).appInsNuevas(ID,T)}catch(e){}},400)})
     .withFailureHandler(function(){}).appSyncSeries(ID,T,lista,false);
    setTimeout(vaciar,50)})
-  .catch(function(){fallos++;ENV=false;v0()})};
+  .catch(function(e){fallos++;ENV=false;try{if(!window.__fsav){window.__fsav=1;run('appErrorApp',[{m:'Guardado rápido Firebase: '+String(e&&e.message||e).slice(0,200),w:'firestore',ua:navigator.userAgent,v:'pwa '+(window.PWA_V||'')}])}}catch(x){}v0()})};
  };p241q(k,5)})();
 cargar();
