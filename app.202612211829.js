@@ -10091,4 +10091,37 @@ var P251CSS=[
    setTimeout(vaciar,50)})
   .catch(function(e){fallos++;ENV=false;try{if(!window.__fsav){window.__fsav=1;run('appErrorApp',[{m:'Guardado rápido Firebase: '+String(e&&e.message||e).slice(0,200),w:'firestore',ua:navigator.userAgent,v:'pwa '+(window.PWA_V||'')}])}}catch(x){}v0()})};
  };p241q(k,5)})();
+// v264: Mi ficha se pinta al momento con lo último que se vio en este móvil, y se actualiza por detrás
+(function(){var k=function(){if(typeof ficha!=='function'||typeof fichaPinta!=='function'||typeof run!=='function'||typeof lsG!=='function'){setTimeout(k,400);return}
+ var K=function(){return 'kt_fic_'+ID};
+ ficha=function(dest){var el=$(dest);if(!el)return;window.FPD=null;var c=null;try{c=lsG(K())}catch(e){}
+  if(c&&c.length){FROWS=c;try{fichaPinta(dest)}catch(e){}}
+  else el.innerHTML=dest==='fic'?fchCab(0,0,0,true):'<div class="ft">MI FICHA</div>'+skel(3);
+  run('appHoja','MI FICHA').then(function(rows){if(!rows)return;try{lsS(K(),rows)}catch(e){}var igual=false;try{igual=!!(c&&JSON.stringify(rows)===JSON.stringify(c))}catch(e){}
+   FROWS=rows;var w=$(dest);if(!w||igual)return;var a=document.activeElement;if(a&&w.contains(a)&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))return;try{fichaPinta(dest)}catch(e){}}).catch(function(){})};
+ };p241q(k,5)})();
+// v265: pantallas al instante. Lo que la app lee del servidor se guarda en el móvil; al volver a abrir se enseña al momento y se actualiza por detrás.
+//   Cualquier guardado del cliente invalida estas copias, así nunca se ve algo más viejo que lo que acaba de apuntar.
+(function(){var k=function(){if(typeof run!=='function'||typeof ID==='undefined'){setTimeout(k,400);return}
+ var LEE={appProgreso:1,appHoja:1,appInformeMes:1,appEvaluaciones:1,appAlimentos:1,appVideosApp:1,appVideos:1,appSolicitudes:1,appRecetas:1,appProgramasCardio:1,appMovilidad:1,appMolestias:1,appMisAlim:1,appListaFotos:1,appExpediente:1,appDiarioLista:1,appCuerpoImgs:1,appConexiones:1,appBiblioteca:1,appAvatarIlGet:1,appAgenda:1,appMicros:1,appLab:1,appCalPrefs:1,appEjDetalle:1,appComidas:1};
+ var NEUTRO={appErrorApp:1,appHerramienta:1,appPushFcm:1,appPushConfig:1,appInsNuevas:1,datosApp:1,appMensajes:1,appVideoGet:1,appMediaGet:1,appAlternativas:1,appMaquina:1,appStravaUrl:1};
+ var PG={'pg-pro':'pro','pg-yo':'yo','pg-ent':'ent','pg-msg':'msgs','pg-hoy':'hoy'},vuelo={},ultRe=0;
+ function ver(){try{return +(localStorage.getItem('kt_swv_'+ID)||0)}catch(e){return 0}}
+ function sube(){try{localStorage.setItem('kt_swv_'+ID,String(ver()+1))}catch(e){}}
+ function clave(fn,a){return 'kt_sw_'+ID+'_'+fn+'_'+JSON.stringify(a).slice(0,160)}
+ function lee(c){try{var x=JSON.parse(localStorage.getItem(c)||'null');if(x&&x.v===ver()&&Date.now()-x.t<864e5*2)return x}catch(e){}return null}
+ function pon(c,d){try{var s=JSON.stringify({v:ver(),t:Date.now(),d:d});if(s.length>250000)return;localStorage.setItem(c,s);
+   var L=[];try{L=JSON.parse(localStorage.getItem('kt_swl_'+ID)||'[]')}catch(e){}L=L.filter(function(x){return x!==c});L.push(c);while(L.length>40){try{localStorage.removeItem(L.shift())}catch(e){}}localStorage.setItem('kt_swl_'+ID,JSON.stringify(L))}catch(e){}}
+ function ocupado(){try{return !!document.querySelector('.modal.on,#md.on,input:focus,textarea:focus,select:focus')}catch(e){return true}}
+ var o=run;run=function(fn){var a=[].slice.call(arguments,1),self=this,args=arguments;
+  if(!LEE[fn]){if(!NEUTRO[fn])sube();return o.apply(self,args)}
+  var c=clave(fn,a),x=lee(c),pg=(document.querySelector('.pg.on')||{}).id||'';
+  var red=vuelo[c]||(vuelo[c]=o.apply(self,args).then(function(d){delete vuelo[c];return d},function(e){delete vuelo[c];throw e}));
+  if(!x){return red.then(function(d){pon(c,d);return d})}
+  red.then(function(d){var antes='';try{antes=JSON.stringify(x.d)}catch(e){}var nuevo='';try{nuevo=JSON.stringify(d)}catch(e){}pon(c,d);
+   if(antes===nuevo)return;var ahora=(document.querySelector('.pg.on')||{}).id||'';
+   if(ahora===pg&&PG[pg]&&!ocupado()&&Date.now()-ultRe>3000&&typeof window[PG[pg]]==='function'){ultRe=Date.now();try{var y=window.scrollY;window[PG[pg]]();window.scrollTo(0,y)}catch(e){}}}).catch(function(){});
+  return Promise.resolve(x.d)};
+ if(typeof guardaCola==='function'){var g0=guardaCola;guardaCola=function(q){sube();return g0.apply(this,arguments)}}
+ };p241q(k,5)})();
 cargar();
