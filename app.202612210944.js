@@ -25,16 +25,16 @@ window.addEventListener('pagehide',function(){colaBeacon()});
 var ENV=false,INSV=0;function vaciar(){var q=cola();if(ENV||!q.length||!navigator.onLine){pintaOff();return}ENV=true;var x=q[0];
  if(x.f==='appGuardarSerie'&&!window.SINLOTE){var nS=0;while(nS<q.length&&nS<200&&q[nS].f==='appGuardarSerie')nS++;var lote=q.slice(0,nS),ins=nS===q.length&&Date.now()-INSV>45000;if(ins)INSV=Date.now();
   google.script.run.withSuccessHandler(function(r){var q2=cola();q2.splice(0,nS);guardaCola(q2);ENV=false;try{if(r&&r.ins&&r.ins.length)celebrar(r.ins)}catch(e){}vaciar()}).withFailureHandler(function(e){ENV=false;if(/no permitida|is not a function|not defined/i.test(String(e&&e.message||e))){window.SINLOTE=1;vaciar();return}if(!esRed(e)){var q2=cola();q2.splice(0,nS);guardaCola(q2);try{aviso2('No se han podido guardar unas series: '+(e&&e.message||''))}catch(z){}}pintaOff()}).appSyncSeries(ID,T,lote.map(function(z){return z.a}),ins);return}
- google.script.run.withSuccessHandler(function(){var q2=cola();q2.shift();guardaCola(q2);ENV=false;vaciar()}).withFailureHandler(function(e){ENV=false;if(!esRed(e)){var q2=cola();q2.shift();guardaCola(q2)}pintaOff()})[x.f].apply(null,[ID,T].concat(x.a))}
+ window.__RK=x.k||'';google.script.run.withSuccessHandler(function(){var q2=cola();q2.shift();guardaCola(q2);ENV=false;vaciar()}).withFailureHandler(function(e){ENV=false;if(!esRed(e)){var q2=cola();q2.shift();guardaCola(q2)}pintaOff()})[x.f].apply(null,[ID,T].concat(x.a))}
 window.addEventListener('online',function(){pintaOff();vaciar()});window.addEventListener('offline',function(){pintaOff();try{vib([80,60,80])}catch(e){}});setInterval(vaciar,20000);
 // al abrir la app: si quedó algo guardado sin enviar de otro día, se envía ahora
 setTimeout(function(){if(cola().length){OFFAV=1;pintaOff();vaciar()}},1500);
 function run(fn){var a=[].slice.call(arguments,1);if(GUARDA[fn])guardaD();return new Promise(function(ok,ko){
  if(fn==='datosApp'){var t0=Date.now(),ok0=ok;ok=function(r){try{if(r&&typeof r==='object')r._t0=t0}catch(e){}ok0(r)}}
  if(fn==='appGuardarSerie'){LMOD[a[0]+'|'+a[1]]={t:Date.now(),v:[a[2],a[3],a[4]]};var q0=cola();q0.push({f:fn,a:a,t:Date.now()});guardaCola(q0);clearTimeout(window._vq);window._vq=setTimeout(vaciar,250);ok([]);return}
- var encolar=function(){var q=cola();q.push({f:fn,a:a,t:Date.now()});guardaCola(q);ok(fn==='appCheckin'?{punt:0,bajo:false,insignias:[]}:[])};
+ var rk=GUARDA[fn]?('k'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)):'';var encolar=function(){var q=cola();q.push({f:fn,a:a,t:Date.now(),k:rk});guardaCola(q);ok(fn==='appCheckin'?{punt:0,bajo:false,insignias:[]}:[])};
  if(GUARDA[fn]&&(!navigator.onLine||cola().length)){encolar();vaciar();return}
- var t0r=Date.now(),r=google.script.run.withSuccessHandler(function(x){try{redBien(Date.now()-t0r)}catch(z){}ok(x)}).withFailureHandler(function(e){if(esCuentas(e)){cuentasAviso();ko(e);return}if(esRed(e)){try{redMal()}catch(z){}if(GUARDA[fn]){encolar();return}ko(e);return}aviso('No se ha podido completar: '+errTxt(e).replace(/^(Exception|Error|TypeError):\s*/,''));ko(e)});r[fn].apply(r,[ID,T].concat(a))})}
+ window.__RK=rk;var t0r=Date.now(),r=google.script.run.withSuccessHandler(function(x){try{redBien(Date.now()-t0r)}catch(z){}ok(x)}).withFailureHandler(function(e){if(esCuentas(e)){cuentasAviso();ko(e);return}if(esRed(e)){try{redMal()}catch(z){}if(GUARDA[fn]){encolar();return}ko(e);return}aviso('No se ha podido completar: '+errTxt(e).replace(/^(Exception|Error|TypeError):\s*/,''));ko(e)});r[fn].apply(r,[ID,T].concat(a))})}
 function num(x){var n=parseFloat(String(x).replace(',','.'));return isNaN(n)?0:n}function fk(x){return String(Math.round(x*100)/100).replace('.',',')}
 function aviso(t){$('mb').innerHTML='<div style="text-align:center;font-size:17px;line-height:1.5">'+t+'</div><button class="btn g" onclick="cerrar()">OK</button>';$('md').className='modal on'}
 function cerrar(){$('md').className='modal';popCerrar&&popCerrar(true)}
@@ -9840,8 +9840,8 @@ p128paso=function(ts){P128.raf=requestAnimationFrame(p128paso);var dt=P128.t?Mat
 
 // ================= v244 · barras del móvil: arriba toma también el color de los fondos degradados (herramientas, mi ficha) y abajo deja de salir negra en modo claro
 (function(){var st=document.createElement('style');st.id='p244css';st.textContent=[
-'html.pro110:not(.dk110){background-color:#EFEFEB}',
-'html.pro110:not(.dk110):has(body.hr126on){background-color:#F2F2EF}'].join('\n');document.head.appendChild(st);
+'html.pro110:not(.dk110) body{background-color:#EFEFEB!important}',
+'html.pro110:not(.dk110) body.hr126on{background-color:#F2F2EF!important}'].join('\n');document.head.appendChild(st);
  var mc=null,ult='',tm=0,hx=function(r,g,b){return '#'+[r,g,b].map(function(x){return ('0'+Math.round(+x).toString(16)).slice(-2)}).join('')};
  var mide=function(){tm=0;try{if(typeof PRO110==='undefined'||!PRO110.on)return;mc=mc||document.querySelector('meta[name="theme-color"]');if(!mc)return;var col=null,dk=PRO110.dk;
   if(document.body.classList.contains('f129-fic'))col=dk?'#3A161C':'#EDD9DB';
