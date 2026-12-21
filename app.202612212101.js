@@ -10239,4 +10239,39 @@ function p269vid(root){try{var L=root.querySelectorAll?root.querySelectorAll('if
  // 4) burbuja granate de la barra de abajo: un poco más pausada para llegar a la vez que la página
  if(typeof p125anim==='function'){p125anim=function(){var k2=function(){P125.v+=(P125.t-P125.x)*.11;P125.v*=.68;P125.x+=P125.v;p125pinta();if(Math.abs(P125.t-P125.x)>.3||Math.abs(P125.v)>.3)P125.raf=requestAnimationFrame(k2);else{P125.x=P125.t;P125.v=0;p125pinta();P125.raf=0}};if(!P125.raf)P125.raf=requestAnimationFrame(k2)}}
  };p241q(k,5)})();
+
+// ================= v273 · CERRAR SESIÓN (en Ajustes): para entrar con otra cuenta en el mismo móvil
+function p273fin(){try{vib(10)}catch(e){}
+ try{var id=String(typeof ID!=='undefined'?ID:''),borra=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!k)continue;if((id&&k.indexOf(id)>-1)||/^kt_sw/.test(k)||k==='kt_pwa')borra.push(k)}borra.forEach(function(k){try{localStorage.removeItem(k)}catch(e){}})}catch(e){}
+ try{if(window.caches)caches.delete('jgpt-fotos')}catch(e){}
+ if(window.FB&&FB.salir){FB.salir().catch(function(){location.replace(location.pathname)})}else location.replace(location.pathname)}
+// si quedan cambios sin enviar, primero se mandan con una barra de progreso y luego se cierra la sesión sola
+function p273espera(){var q0=0;try{q0=cola().length}catch(e){}var total=Math.max(1,q0),t0=Date.now(),cancel=false;
+ var ms=1500;try{var T=JSON.parse(localStorage.getItem('kt_tms')||'[]').filter(function(x){return /^(appSyncSeries|firestore|appGuardarSerie)/.test(String(x[0]))}).map(function(x){return +x[1]||0}).filter(function(x){return x>0}).sort(function(a,b){return a-b});if(T.length)ms=Math.max(400,Math.min(8000,T[Math.floor(T.length/2)]))}catch(e){}
+ var d=document.createElement('div');d.id='w273';d.setAttribute('data-p110no','1');
+ d.innerHTML='<div class="w273c" role="alertdialog" aria-live="polite"><b>Guardando tus cambios</b><p class="w273t">Espera un momento antes de salir. Estoy enviando lo que has apuntado para que no se pierda nada.</p><div class="w273b"><i></i></div><small class="w273n"></small><button type="button" class="w273x">Cancelar</button></div>';
+ document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add('on')});
+ var bar=d.querySelector('.w273b i'),txt=d.querySelector('.w273n'),par=d.querySelector('.w273t');
+ d.querySelector('.w273x').onclick=function(){cancel=true;d.classList.remove('on');setTimeout(function(){d.remove()},300)};
+ var tick=function(){if(cancel)return;var n=0;try{n=cola().length}catch(e){}
+  if(!n){bar.style.width='100%';txt.textContent='Todo guardado. Cerrando sesión…';setTimeout(p273fin,700);return}
+  if(!navigator.onLine){par.textContent='No tienes conexión. En cuanto vuelva internet se enviarán solos y saldrás de la app.';txt.textContent=n+(n===1?' cambio pendiente':' cambios pendientes');setTimeout(tick,1000);return}
+  par.textContent='Espera un momento antes de salir. Estoy enviando lo que has apuntado para que no se pierda nada.';
+  var hechos=Math.max(0,total-n),seg=Math.max(1,Math.round(n*ms/1000));
+  bar.style.width=Math.max(6,Math.round(hechos/total*100))+'%';
+  txt.textContent=(n===1?'Queda 1 cambio':'Quedan '+n+' cambios')+' · unos '+seg+(seg===1?' segundo':' segundos');
+  try{vaciar()}catch(e){}
+  if(Date.now()-t0>120000){par.textContent='Está tardando más de lo normal. Puedes esperar o cancelar y probar más tarde.'}
+  setTimeout(tick,700)};
+ tick()}
+function p273salir(){
+ if(!confirm('¿Cerrar sesión en este móvil?\n\nTus datos se quedan guardados. Para volver a entrar, usa tu cuenta de Google o tu correo y contraseña.'))return;
+ var q=[];try{q=cola()}catch(e){}
+ if(q&&q.length){p273espera();return}
+ p273fin()}
+(function(){var k=function(){if(typeof ajPinta!=='function'||typeof ID==='undefined'){setTimeout(k,500);return}
+ if(!document.getElementById('p273css')){var st=document.createElement('style');st.id='p273css';st.textContent='.w273{position:fixed;inset:0;z-index:9999;background:rgba(18,16,17,.45);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .25s}.w273.on,#w273.on{opacity:1!important}#w273{position:fixed!important;inset:0!important;z-index:2147483000!important;background:rgba(18,16,17,.45)!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:24px!important;opacity:0!important;transition:opacity .25s!important}#w273 .w273c{width:min(100%,360px)!important;background:#fff!important;color:#17191A!important;border-radius:22px!important;padding:22px 20px 16px!important;box-shadow:0 20px 60px rgba(0,0,0,.25)!important;transform:translateY(12px) scale(.98)!important;transition:transform .32s cubic-bezier(.22,1,.36,1)!important}#w273.on .w273c{transform:none!important}html.dk110 #w273 .w273c{background:#1C1819!important;color:#F3ECEE!important}#w273 b{display:block!important;font:500 22px/1.2 "Playfair Display",Georgia,serif!important}#w273 p{margin:8px 0 16px!important;font:400 14.5px/1.45 "DM Sans",sans-serif!important;color:#5A5F62!important}html.dk110 #w273 p{color:#B3A9AB!important}#w273 .w273b{height:8px!important;border-radius:99px!important;background:rgba(23,25,26,.08)!important;overflow:hidden!important}html.dk110 #w273 .w273b{background:rgba(255,255,255,.1)!important}#w273 .w273b i{display:block!important;height:100%!important;width:6%!important;border-radius:99px!important;background:#6B1A25!important;transition:width .5s cubic-bezier(.22,1,.36,1)!important}html.dk110 #w273 .w273b i{background:#E07A86!important}#w273 small{display:block!important;margin-top:10px!important;font:500 13px "DM Sans",sans-serif!important;color:#5A5F62!important}html.dk110 #w273 small{color:#B3A9AB!important}#w273 .w273x{all:unset!important;display:block!important;margin:14px auto 0!important;padding:8px 14px!important;font:600 14px "DM Sans",sans-serif!important;color:#6B1A25!important;cursor:pointer!important}html.dk110 #w273 .w273x{color:#E07A86!important}@media (prefers-reduced-motion:reduce){#w273,#w273 .w273c,#w273 .w273b i{transition:none!important}}.s273{margin:18px 0 4px;padding-top:14px;border-top:1px solid rgba(23,25,26,.1)}html.dk110 .s273{border-top-color:rgba(255,255,255,.1)}.s273 small{display:block;margin:0 0 10px;font:500 13px/1.4 "DM Sans",sans-serif;color:#6d6567}html.dk110 .s273 small{color:#a99ea0}.s273 button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;border-radius:99px;border:1px solid rgba(107,26,37,.35);color:#6B1A25;font:600 15px "DM Sans",sans-serif;cursor:pointer}html.dk110 .s273 button{border-color:rgba(224,122,134,.4);color:#E07A86}.s273 button:active{transform:scale(.98)}.s273 svg{width:18px;height:18px}';document.head.appendChild(st)}
+ var oa=ajPinta;ajPinta=function(){var h=oa.apply(this,arguments);if(!window.FB)return h;var nom='';try{nom=String(D&&D.nombre||'')}catch(e){}
+  return h+'<div class="s273"><small>Has entrado como '+esc(nom||'este cliente')+'. Si quieres entrar con otra cuenta en este móvil, cierra la sesión.</small><button type="button" onclick="p273salir()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/></svg>Cerrar sesión</button></div>'}
+ };p241q(k,5)})();
 cargar();
