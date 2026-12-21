@@ -8,7 +8,7 @@
  "display": "standalone",
  "orientation": "portrait",
  "background_color": "#000000",
- "theme_color": "#06090a",
+ "theme_color": "#F7F6F3",
  "icons": [
   {
    "src": "coach-192.png",
